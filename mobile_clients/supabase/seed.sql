@@ -1,0 +1,1 @@
+-- Seed data file for ArtisanHub Supabase Local Setup

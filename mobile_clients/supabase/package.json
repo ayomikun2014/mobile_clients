@@ -1,0 +1,17 @@
+{
+  "name": "artisan-hub-supabase",
+  "version": "1.0.0",
+  "description": "Supabase backend functions and notification triggers for ArtisanHub",
+  "scripts": {
+    "supabase:start": "npx supabase start",
+    "supabase:stop": "npx supabase stop",
+    "supabase:deploy:functions": "npx supabase functions deploy push-notification",
+    "supabase:set:secret": "npx supabase secrets set FIREBASE_SERVER_KEY=YOUR_FIREBASE_SERVER_KEY"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0"
+  },
+  "devDependencies": {
+    "supabase": "^1.192.0"
+  }
+}

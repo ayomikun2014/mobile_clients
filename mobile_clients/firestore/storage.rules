@@ -1,0 +1,52 @@
+rules_version = '2';
+
+/**
+ * ArtisanHub Firebase Storage Security Rules
+ * Deploy with: firebase deploy --only storage
+ */
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isImage() {
+      return request.resource.contentType.matches('image/.*');
+    }
+
+    function underSizeLimit() {
+      return request.resource.size < 5 * 1024 * 1024; // 5 MB
+    }
+
+    function isOwnerPath(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Profile photos: profiles/{uid}/...
+    match /profiles/{userId}/{fileName} {
+      allow read: if true;
+      allow write: if isOwnerPath(userId) && isImage() && underSizeLimit();
+      allow delete: if isOwnerPath(userId);
+    }
+
+    // Portfolio: portfolio/{artisanId}/...
+    match /portfolio/{artisanId}/{fileName} {
+      allow read: if true;
+      allow write: if isOwnerPath(artisanId) && isImage() && underSizeLimit();
+      allow delete: if isOwnerPath(artisanId);
+    }
+
+    // Booking images: bookings/{bookingId}/...
+    match /bookings/{bookingId}/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isImage() && underSizeLimit();
+    }
+
+    // Review photos: reviews/{reviewId}/...
+    match /reviews/{reviewId}/{fileName} {
+      allow read: if true;
+      allow write: if isSignedIn() && isImage() && underSizeLimit();
+    }
+  }
+}

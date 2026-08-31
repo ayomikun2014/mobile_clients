@@ -1,0 +1,25 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "artisan_hub (Debug)",
+      "cwd": "mobile_clients",
+      "request": "launch",
+      "type": "dart"
+    },
+    {
+      "name": "artisan_hub (Profile Mode)",
+      "cwd": "mobile_clients",
+      "request": "launch",
+      "type": "dart",
+      "flutterMode": "profile"
+    },
+    {
+      "name": "artisan_hub (Release Mode)",
+      "cwd": "mobile_clients",
+      "request": "launch",
+      "type": "dart",
+      "flutterMode": "release"
+    }
+  ]
+}
