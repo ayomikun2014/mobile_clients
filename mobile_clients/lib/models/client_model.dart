@@ -50,7 +50,8 @@ class ClientModel extends Equatable {
       state: map['state'] as String?,
       latitude: (map['latitude'] as num?)?.toDouble(),
       longitude: (map['longitude'] as num?)?.toDouble(),
-      totalBookings: (map['total_bookings'] ?? map['totalBookings']) as int? ?? 0,
+      totalBookings:
+          (map['total_bookings'] ?? map['totalBookings']) as int? ?? 0,
       favoriteArtisanIds: List<String>.from(
         map['favorite_artisan_ids'] ?? map['favoriteArtisanIds'] ?? [],
       ),

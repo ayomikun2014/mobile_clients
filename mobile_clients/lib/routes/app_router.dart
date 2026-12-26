@@ -82,7 +82,10 @@ class AppRouter {
       case AppRoutes.createBooking:
         final artisan = settings.arguments as ArtisanModel?;
         if (artisan == null) {
-          return _page(const _RouteError('Missing artisan for booking'), settings);
+          return _page(
+            const _RouteError('Missing artisan for booking'),
+            settings,
+          );
         }
         return _page(CreateBookingScreen(artisan: artisan), settings);
       case AppRoutes.bookingDetails:
@@ -120,7 +123,10 @@ class AppRouter {
       case AppRoutes.reviews:
         final artisanId = _stringArg(settings.arguments);
         if (artisanId == null) {
-          return _page(const _RouteError('Missing artisan ID for reviews'), settings);
+          return _page(
+            const _RouteError('Missing artisan ID for reviews'),
+            settings,
+          );
         }
         return _page(ReviewsScreen(artisanId: artisanId), settings);
       case AppRoutes.writeReview:
@@ -174,7 +180,10 @@ class AppRouter {
         return _page(const AdminNotificationsScreen(), settings);
 
       default:
-        return _page(_RouteError('Route not found: ${settings.name}'), settings);
+        return _page(
+          _RouteError('Route not found: ${settings.name}'),
+          settings,
+        );
     }
   }
 
@@ -188,7 +197,10 @@ class AppRouter {
     return null;
   }
 
-  static MaterialPageRoute<dynamic> _page(Widget child, RouteSettings settings) {
+  static MaterialPageRoute<dynamic> _page(
+    Widget child,
+    RouteSettings settings,
+  ) {
     return MaterialPageRoute(settings: settings, builder: (_) => child);
   }
 }

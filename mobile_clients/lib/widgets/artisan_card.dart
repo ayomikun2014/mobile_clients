@@ -75,7 +75,9 @@ class ArtisanCard extends StatelessWidget {
                           Icon(
                             Icons.location_on_outlined,
                             size: 14,
-                            color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
+                            color: theme.colorScheme.onSurface.withValues(
+                              alpha: 0.5,
+                            ),
                           ),
                           const SizedBox(width: 2),
                           Text(
@@ -87,7 +89,9 @@ class ArtisanCard extends StatelessWidget {
                         Icon(
                           Icons.payments_outlined,
                           size: 14,
-                          color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
+                          color: theme.colorScheme.onSurface.withValues(
+                            alpha: 0.5,
+                          ),
                         ),
                         const SizedBox(width: 2),
                         Expanded(
@@ -154,7 +158,9 @@ class _AvailabilityBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = isAvailable ? AppColors.success : AppColors.lightTextSecondary;
+    final color = isAvailable
+        ? AppColors.success
+        : AppColors.lightTextSecondary;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(

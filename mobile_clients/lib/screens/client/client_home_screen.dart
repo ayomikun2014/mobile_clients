@@ -94,10 +94,10 @@ class _ClientHomeScreenState extends State<ClientHomeScreen> {
     ];
 
     // Live counts so the tabs show activity without opening them.
-    final unreadMessages = context.watch<MessageProvider>().conversations.fold<int>(
-          0,
-          (sum, c) => sum + c.unreadFor(auth.user?.uid ?? ''),
-        );
+    final unreadMessages = context
+        .watch<MessageProvider>()
+        .conversations
+        .fold<int>(0, (sum, c) => sum + c.unreadFor(auth.user?.uid ?? ''));
     final activeBookings = context
         .watch<BookingProvider>()
         .clientBookings
@@ -112,26 +112,41 @@ class _ClientHomeScreenState extends State<ClientHomeScreen> {
         onDestinationSelected: _onTabSelected,
         destinations: [
           const NavigationDestination(
-              icon: Icon(Icons.home_outlined),
-              selectedIcon: Icon(Icons.home),
-              label: 'Home'),
-          const NavigationDestination(icon: Icon(Icons.search), label: 'Search'),
-          NavigationDestination(
-              icon: TabIcon(
-                  icon: Icons.calendar_month_outlined, count: activeBookings),
-              selectedIcon:
-                  TabIcon(icon: Icons.calendar_month, count: activeBookings),
-              label: 'Bookings'),
-          NavigationDestination(
-              icon: TabIcon(
-                  icon: Icons.chat_bubble_outline, count: unreadMessages),
-              selectedIcon:
-                  TabIcon(icon: Icons.chat_bubble, count: unreadMessages),
-              label: 'Messages'),
+            icon: Icon(Icons.home_outlined),
+            selectedIcon: Icon(Icons.home),
+            label: 'Home',
+          ),
           const NavigationDestination(
-              icon: Icon(Icons.person_outline),
-              selectedIcon: Icon(Icons.person),
-              label: 'Profile'),
+            icon: Icon(Icons.search),
+            label: 'Search',
+          ),
+          NavigationDestination(
+            icon: TabIcon(
+              icon: Icons.calendar_month_outlined,
+              count: activeBookings,
+            ),
+            selectedIcon: TabIcon(
+              icon: Icons.calendar_month,
+              count: activeBookings,
+            ),
+            label: 'Bookings',
+          ),
+          NavigationDestination(
+            icon: TabIcon(
+              icon: Icons.chat_bubble_outline,
+              count: unreadMessages,
+            ),
+            selectedIcon: TabIcon(
+              icon: Icons.chat_bubble,
+              count: unreadMessages,
+            ),
+            label: 'Messages',
+          ),
+          const NavigationDestination(
+            icon: Icon(Icons.person_outline),
+            selectedIcon: Icon(Icons.person),
+            label: 'Profile',
+          ),
         ],
       ),
     );
@@ -172,7 +187,8 @@ class _HomeTab extends StatelessWidget {
             floating: true,
             title: Consumer<AuthProvider>(
               builder: (_, auth, __) {
-                final name = auth.clientProfile?.fullName ??
+                final name =
+                    auth.clientProfile?.fullName ??
                     auth.user?.fullName ??
                     'there';
                 return Column(
@@ -222,8 +238,10 @@ class _HomeTab extends StatelessWidget {
                     decoration: InputDecoration(
                       hintText: 'Search plumbers, electricians…',
                       prefixIcon: const Icon(Icons.search),
-                      suffixIcon: Icon(Icons.mic_none,
-                          color: AppColors.primary.withValues(alpha: 0.7)),
+                      suffixIcon: Icon(
+                        Icons.mic_none,
+                        color: AppColors.primary.withValues(alpha: 0.7),
+                      ),
                       filled: true,
                     ),
                   ),
@@ -233,12 +251,18 @@ class _HomeTab extends StatelessWidget {
           ),
           SliverToBoxAdapter(child: _CategoriesSection()),
           SliverToBoxAdapter(
-              child: _ArtisanSection(
-                  title: 'Top Rated', artisansGetter: (p) => p.topRated)),
+            child: _ArtisanSection(
+              title: 'Top Rated',
+              artisansGetter: (p) => p.topRated,
+            ),
+          ),
           SliverToBoxAdapter(child: _NearbySection()),
           SliverToBoxAdapter(
-              child: _ArtisanSection(
-                  title: 'Popular Services', artisansGetter: (p) => p.popular)),
+            child: _ArtisanSection(
+              title: 'Popular Services',
+              artisansGetter: (p) => p.popular,
+            ),
+          ),
           SliverToBoxAdapter(child: _EmergencyCta()),
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
         ],
@@ -270,8 +294,9 @@ class _CategoriesSection extends StatelessWidget {
                   separatorBuilder: (_, __) => const SizedBox(width: 10),
                   itemBuilder: (_, __) => Shimmer.fromColors(
                     baseColor: AppColors.lightBorder,
-                    highlightColor:
-                        AppColors.lightBorder.withValues(alpha: 0.5),
+                    highlightColor: AppColors.lightBorder.withValues(
+                      alpha: 0.5,
+                    ),
                     child: Container(
                       width: 110,
                       height: 40,
@@ -337,8 +362,10 @@ class _ArtisanSection extends StatelessWidget {
               if (artisanProvider.isLoading && artisans.isEmpty)
                 const ArtisanListShimmer(count: 2)
               else if (artisans.isEmpty)
-                Text('No artisans found',
-                    style: Theme.of(context).textTheme.bodySmall)
+                Text(
+                  'No artisans found',
+                  style: Theme.of(context).textTheme.bodySmall,
+                )
               else
                 ...artisans.take(5).map((artisan) {
                   double? dist;
@@ -357,8 +384,9 @@ class _ArtisanSection extends StatelessWidget {
                     child: ArtisanCard(
                       artisan: artisan,
                       distanceKm: dist,
-                      onTap: () => context
-                          .push(ArtisanDetailsScreen(artisanId: artisan.uid)),
+                      onTap: () => context.push(
+                        ArtisanDetailsScreen(artisanId: artisan.uid),
+                      ),
                     ),
                   );
                 }),
@@ -391,26 +419,29 @@ class _NearbySection extends StatelessWidget {
               if (provider.isLoadingNearby)
                 const ArtisanListShimmer(count: 2)
               else if (artisans.isEmpty)
-                Text('No nearby artisans',
-                    style: Theme.of(context).textTheme.bodySmall)
+                Text(
+                  'No nearby artisans',
+                  style: Theme.of(context).textTheme.bodySmall,
+                )
               else
                 ...artisans.take(5).map((artisan) {
                   final dist =
                       location.latitude != null && artisan.latitude != null
-                          ? Helpers.distanceKm(
-                              location.latitude!,
-                              location.longitude!,
-                              artisan.latitude!,
-                              artisan.longitude!,
-                            )
-                          : null;
+                      ? Helpers.distanceKm(
+                          location.latitude!,
+                          location.longitude!,
+                          artisan.latitude!,
+                          artisan.longitude!,
+                        )
+                      : null;
                   return Padding(
                     padding: const EdgeInsets.only(bottom: 12),
                     child: ArtisanCard(
                       artisan: artisan,
                       distanceKm: dist,
-                      onTap: () => context
-                          .push(ArtisanDetailsScreen(artisanId: artisan.uid)),
+                      onTap: () => context.push(
+                        ArtisanDetailsScreen(artisanId: artisan.uid),
+                      ),
                     ),
                   );
                 }),
@@ -438,7 +469,7 @@ class _EmergencyCta extends StatelessWidget {
               gradient: LinearGradient(
                 colors: [
                   AppColors.error,
-                  AppColors.error.withValues(alpha: 0.85)
+                  AppColors.error.withValues(alpha: 0.85),
                 ],
               ),
               borderRadius: BorderRadius.circular(16),
@@ -452,8 +483,11 @@ class _EmergencyCta extends StatelessWidget {
                     color: Colors.white.withValues(alpha: 0.2),
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(Icons.emergency_rounded,
-                      color: Colors.white, size: 28),
+                  child: const Icon(
+                    Icons.emergency_rounded,
+                    color: Colors.white,
+                    size: 28,
+                  ),
                 ),
                 const SizedBox(width: 16),
                 Expanded(
@@ -462,24 +496,27 @@ class _EmergencyCta extends StatelessWidget {
                     children: [
                       Text(
                         'Emergency Service',
-                        style:
-                            Theme.of(context).textTheme.titleMedium?.copyWith(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w700,
-                                ),
+                        style: Theme.of(context).textTheme.titleMedium
+                            ?.copyWith(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w700,
+                            ),
                       ),
                       const SizedBox(height: 4),
                       Text(
                         'Find artisans available for urgent requests',
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              color: Colors.white.withValues(alpha: 0.9),
-                            ),
+                          color: Colors.white.withValues(alpha: 0.9),
+                        ),
                       ),
                     ],
                   ),
                 ),
-                const Icon(Icons.arrow_forward_ios_rounded,
-                    color: Colors.white, size: 18),
+                const Icon(
+                  Icons.arrow_forward_ios_rounded,
+                  color: Colors.white,
+                  size: 18,
+                ),
               ],
             ),
           ),
@@ -499,25 +536,24 @@ class _ClientDrawer extends StatelessWidget {
         padding: EdgeInsets.zero,
         children: [
           DrawerHeader(
-            decoration:
-                const BoxDecoration(gradient: AppColors.primaryGradient),
+            decoration: const BoxDecoration(
+              gradient: AppColors.primaryGradient,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 Text(
                   AppConfig.appName,
-                  style: Theme.of(context)
-                      .textTheme
-                      .headlineSmall
-                      ?.copyWith(color: Colors.white),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.headlineSmall?.copyWith(color: Colors.white),
                 ),
                 Text(
                   AppConfig.appTagline,
-                  style: Theme.of(context)
-                      .textTheme
-                      .bodySmall
-                      ?.copyWith(color: Colors.white70),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodySmall?.copyWith(color: Colors.white70),
                 ),
               ],
             ),
@@ -549,9 +585,13 @@ class _ClientDrawer extends StatelessWidget {
           const Divider(),
           ListTile(
             leading: const Icon(Icons.logout_rounded, color: AppColors.error),
-            title: const Text('Log out',
-                style: TextStyle(
-                    color: AppColors.error, fontWeight: FontWeight.w600)),
+            title: const Text(
+              'Log out',
+              style: TextStyle(
+                color: AppColors.error,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
             onTap: () async {
               final nav = Navigator.of(context);
               final auth = context.read<AuthProvider>();

@@ -18,7 +18,11 @@ class AccessDeniedScreen extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(Icons.lock_outline_rounded, size: 72, color: AppColors.error.withValues(alpha: 0.8)),
+              Icon(
+                Icons.lock_outline_rounded,
+                size: 72,
+                color: AppColors.error.withValues(alpha: 0.8),
+              ),
               const SizedBox(height: 24),
               Text(
                 'Access Denied',

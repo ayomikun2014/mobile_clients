@@ -21,7 +21,8 @@ class EditArtisanProfileScreen extends StatefulWidget {
   const EditArtisanProfileScreen({super.key});
 
   @override
-  State<EditArtisanProfileScreen> createState() => _EditArtisanProfileScreenState();
+  State<EditArtisanProfileScreen> createState() =>
+      _EditArtisanProfileScreenState();
 }
 
 class _EditArtisanProfileScreenState extends State<EditArtisanProfileScreen> {
@@ -51,13 +52,25 @@ class _EditArtisanProfileScreenState extends State<EditArtisanProfileScreen> {
     final artisan = context.read<AuthProvider>().artisanProfile!;
     _businessNameController = TextEditingController(text: artisan.businessName);
     _tradeController = TextEditingController(text: artisan.trade);
-    _descriptionController = TextEditingController(text: artisan.serviceDescription);
+    _descriptionController = TextEditingController(
+      text: artisan.serviceDescription,
+    );
     _skillsController = TextEditingController(text: artisan.skills.join(', '));
-    _certificationsController = TextEditingController(text: artisan.certifications.join(', '));
-    _areasController = TextEditingController(text: artisan.operatingAreas.join(', '));
-    _minPriceController = TextEditingController(text: artisan.minPrice?.toStringAsFixed(0) ?? '');
-    _maxPriceController = TextEditingController(text: artisan.maxPrice?.toStringAsFixed(0) ?? '');
-    _experienceController = TextEditingController(text: '${artisan.yearsOfExperience}');
+    _certificationsController = TextEditingController(
+      text: artisan.certifications.join(', '),
+    );
+    _areasController = TextEditingController(
+      text: artisan.operatingAreas.join(', '),
+    );
+    _minPriceController = TextEditingController(
+      text: artisan.minPrice?.toStringAsFixed(0) ?? '',
+    );
+    _maxPriceController = TextEditingController(
+      text: artisan.maxPrice?.toStringAsFixed(0) ?? '',
+    );
+    _experienceController = TextEditingController(
+      text: '${artisan.yearsOfExperience}',
+    );
     _categoryId = artisan.categoryId;
     _acceptsEmergency = artisan.acceptsEmergency;
 
@@ -84,7 +97,10 @@ class _EditArtisanProfileScreenState extends State<EditArtisanProfileScreen> {
       value.split(',').map((s) => s.trim()).where((s) => s.isNotEmpty).toList();
 
   Future<void> _pickPhoto() async {
-    final picked = await _picker.pickImage(source: ImageSource.gallery, imageQuality: 80);
+    final picked = await _picker.pickImage(
+      source: ImageSource.gallery,
+      imageQuality: 80,
+    );
     if (picked != null) setState(() => _photoFile = File(picked.path));
   }
 
@@ -99,7 +115,10 @@ class _EditArtisanProfileScreenState extends State<EditArtisanProfileScreen> {
     try {
       String? photoUrl = artisan.photoUrl;
       if (_photoFile != null) {
-        photoUrl = await _storage.uploadProfileImage(userId: uid, file: _photoFile!);
+        photoUrl = await _storage.uploadProfileImage(
+          userId: uid,
+          file: _photoFile!,
+        );
       }
 
       final updated = artisan.copyWith(
@@ -126,7 +145,8 @@ class _EditArtisanProfileScreenState extends State<EditArtisanProfileScreen> {
         Navigator.of(context).pop();
       }
     } catch (e) {
-      if (mounted) Helpers.showSnack(context, AppError.message(e), isError: true);
+      if (mounted)
+        Helpers.showSnack(context, AppError.message(e), isError: true);
     } finally {
       if (mounted) setState(() => _saving = false);
     }
@@ -142,7 +162,10 @@ class _EditArtisanProfileScreenState extends State<EditArtisanProfileScreen> {
         backgroundImage: CachedNetworkImageProvider(artisan!.photoUrl!),
       );
     }
-    return const CircleAvatar(radius: 48, child: Icon(Icons.camera_alt, size: 32));
+    return const CircleAvatar(
+      radius: 48,
+      child: Icon(Icons.camera_alt, size: 32),
+    );
   }
 
   @override
@@ -158,41 +181,85 @@ class _EditArtisanProfileScreenState extends State<EditArtisanProfileScreen> {
           key: _formKey,
           child: Column(
             children: [
-              GestureDetector(
-                onTap: _pickPhoto,
-                child: _buildAvatar(artisan),
-              ),
+              GestureDetector(onTap: _pickPhoto, child: _buildAvatar(artisan)),
               const SizedBox(height: 8),
-              TextButton(onPressed: _pickPhoto, child: const Text('Change Photo')),
+              TextButton(
+                onPressed: _pickPhoto,
+                child: const Text('Change Photo'),
+              ),
               const SizedBox(height: 16),
-              CustomTextField(controller: _businessNameController, label: 'Business Name', validator: (v) => Validators.required(v, 'Business name')),
+              CustomTextField(
+                controller: _businessNameController,
+                label: 'Business Name',
+                validator: (v) => Validators.required(v, 'Business name'),
+              ),
               const SizedBox(height: 12),
-              CustomTextField(controller: _tradeController, label: 'Trade', validator: (v) => Validators.required(v, 'Trade')),
+              CustomTextField(
+                controller: _tradeController,
+                label: 'Trade',
+                validator: (v) => Validators.required(v, 'Trade'),
+              ),
               const SizedBox(height: 12),
               DropdownButtonFormField<String>(
                 initialValue: _categoryId,
                 decoration: const InputDecoration(labelText: 'Category'),
-                items: categories.map((c) => DropdownMenuItem(value: c.id, child: Text(c.name))).toList(),
+                items: categories
+                    .map(
+                      (c) => DropdownMenuItem(value: c.id, child: Text(c.name)),
+                    )
+                    .toList(),
                 onChanged: (v) => setState(() => _categoryId = v),
               ),
               const SizedBox(height: 12),
-              CustomTextField(controller: _descriptionController, label: 'Description', maxLines: 4),
+              CustomTextField(
+                controller: _descriptionController,
+                label: 'Description',
+                maxLines: 4,
+              ),
               const SizedBox(height: 12),
-              CustomTextField(controller: _skillsController, label: 'Skills (comma-separated)'),
+              CustomTextField(
+                controller: _skillsController,
+                label: 'Skills (comma-separated)',
+              ),
               const SizedBox(height: 12),
-              CustomTextField(controller: _certificationsController, label: 'Certifications (comma-separated)'),
+              CustomTextField(
+                controller: _certificationsController,
+                label: 'Certifications (comma-separated)',
+              ),
               const SizedBox(height: 12),
-              CustomTextField(controller: _areasController, label: 'Operating Areas (comma-separated)'),
+              CustomTextField(
+                controller: _areasController,
+                label: 'Operating Areas (comma-separated)',
+              ),
               const SizedBox(height: 12),
               Row(
                 children: [
-                  Expanded(child: CustomTextField(controller: _minPriceController, label: 'Min Price (₦)', keyboardType: TextInputType.number, validator: Validators.price)),
+                  Expanded(
+                    child: CustomTextField(
+                      controller: _minPriceController,
+                      label: 'Min Price (₦)',
+                      keyboardType: TextInputType.number,
+                      validator: Validators.price,
+                    ),
+                  ),
                   const SizedBox(width: 12),
-                  Expanded(child: CustomTextField(controller: _maxPriceController, label: 'Max Price (₦)', keyboardType: TextInputType.number, validator: Validators.price)),
+                  Expanded(
+                    child: CustomTextField(
+                      controller: _maxPriceController,
+                      label: 'Max Price (₦)',
+                      keyboardType: TextInputType.number,
+                      validator: Validators.price,
+                    ),
+                  ),
                 ],
               ),
               const SizedBox(height: 12),
-              CustomTextField(controller: _experienceController, label: 'Years of Experience', keyboardType: TextInputType.number, validator: Validators.yearsOfExperience),
+              CustomTextField(
+                controller: _experienceController,
+                label: 'Years of Experience',
+                keyboardType: TextInputType.number,
+                validator: Validators.yearsOfExperience,
+              ),
               const SizedBox(height: 12),
               SwitchListTile(
                 title: const Text('Accept Emergency Requests'),
@@ -200,7 +267,11 @@ class _EditArtisanProfileScreenState extends State<EditArtisanProfileScreen> {
                 onChanged: (v) => setState(() => _acceptsEmergency = v),
               ),
               const SizedBox(height: 24),
-              CustomButton(label: 'Save Changes', isLoading: _saving, onPressed: _save),
+              CustomButton(
+                label: 'Save Changes',
+                isLoading: _saving,
+                onPressed: _save,
+              ),
             ],
           ),
         ),

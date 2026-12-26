@@ -36,9 +36,7 @@ class CategoryChip extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(24),
             border: Border.all(
-              color: selected
-                  ? AppColors.primary
-                  : AppColors.lightBorder,
+              color: selected ? AppColors.primary : AppColors.lightBorder,
             ),
           ),
           child: Row(

@@ -11,8 +11,8 @@ class SearchProvider extends ChangeNotifier {
   SearchProvider({
     ArtisanProvider? artisanProvider,
     LocationProvider? locationProvider,
-  })  : _artisanProvider = artisanProvider ?? ArtisanProvider(),
-        _locationProvider = locationProvider;
+  }) : _artisanProvider = artisanProvider ?? ArtisanProvider(),
+       _locationProvider = locationProvider;
 
   final ArtisanProvider _artisanProvider;
   LocationProvider? _locationProvider;

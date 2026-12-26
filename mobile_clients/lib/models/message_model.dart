@@ -31,7 +31,8 @@ class MessageModel extends Equatable {
 
     return MessageModel(
       id: docId,
-      conversationId: (map['conversation_id'] ?? map['conversationId'] as String?) ?? '',
+      conversationId:
+          (map['conversation_id'] ?? map['conversationId'] as String?) ?? '',
       senderId: (map['sender_id'] ?? map['senderId'] as String?) ?? '',
       senderName: (map['sender_name'] ?? map['senderName'] as String?) ?? '',
       receiverId: (map['recipient_id'] ?? map['receiverId'] as String?) ?? '',
@@ -100,19 +101,26 @@ class ConversationModel extends Equatable {
     final artisanId = (map['artisan_id'] ?? map['artisanId'] as String?) ?? '';
 
     final participantIds = List<String>.from(
-      map['participantIds'] ?? (clientId.isNotEmpty && artisanId.isNotEmpty ? [clientId, artisanId] : []),
+      map['participantIds'] ??
+          (clientId.isNotEmpty && artisanId.isNotEmpty
+              ? [clientId, artisanId]
+              : []),
     );
 
-    final clientName = (map['client_name'] ?? map['clientName'] as String?) ?? '';
-    final artisanName = (map['artisan_name'] ?? map['artisanName'] as String?) ?? '';
+    final clientName =
+        (map['client_name'] ?? map['clientName'] as String?) ?? '';
+    final artisanName =
+        (map['artisan_name'] ?? map['artisanName'] as String?) ?? '';
     final participantNames = <String, String>{
       if (clientId.isNotEmpty) clientId: clientName,
       if (artisanId.isNotEmpty) artisanId: artisanName,
       ...Map<String, String>.from(map['participantNames'] ?? {}),
     };
 
-    final clientPhoto = (map['client_photo_url'] ?? map['clientPhotoUrl']) as String?;
-    final artisanPhoto = (map['artisan_photo_url'] ?? map['artisanPhotoUrl']) as String?;
+    final clientPhoto =
+        (map['client_photo_url'] ?? map['clientPhotoUrl']) as String?;
+    final artisanPhoto =
+        (map['artisan_photo_url'] ?? map['artisanPhotoUrl']) as String?;
     final participantPhotos = <String, String?>{
       if (clientId.isNotEmpty) clientId: clientPhoto,
       if (artisanId.isNotEmpty) artisanId: artisanPhoto,
@@ -123,8 +131,14 @@ class ConversationModel extends Equatable {
       ),
     };
 
-    final unreadClient = (map['unread_count_client'] ?? map['unreadCountClient'] as num?)?.toInt() ?? 0;
-    final unreadArtisan = (map['unread_count_artisan'] ?? map['unreadCountArtisan'] as num?)?.toInt() ?? 0;
+    final unreadClient =
+        (map['unread_count_client'] ?? map['unreadCountClient'] as num?)
+            ?.toInt() ??
+        0;
+    final unreadArtisan =
+        (map['unread_count_artisan'] ?? map['unreadCountArtisan'] as num?)
+            ?.toInt() ??
+        0;
     final unreadCounts = <String, int>{
       if (clientId.isNotEmpty) clientId: unreadClient,
       if (artisanId.isNotEmpty) artisanId: unreadArtisan,
@@ -141,8 +155,12 @@ class ConversationModel extends Equatable {
       participantNames: participantNames,
       participantPhotos: participantPhotos,
       lastMessage: (map['last_message'] ?? map['lastMessage'] as String?) ?? '',
-      lastSenderId: (map['last_message_sender_id'] ?? map['lastSenderId'] as String?) ?? '',
-      lastMessageAt: _parseDate(map['last_message_time'] ?? map['lastMessageAt']),
+      lastSenderId:
+          (map['last_message_sender_id'] ?? map['lastSenderId'] as String?) ??
+          '',
+      lastMessageAt: _parseDate(
+        map['last_message_time'] ?? map['lastMessageAt'],
+      ),
       unreadCounts: unreadCounts,
       bookingId: (map['booking_id'] ?? map['bookingId']) as String?,
     );

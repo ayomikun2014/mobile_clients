@@ -10,7 +10,7 @@ import '../utils/error_messages.dart';
 /// Weekly schedule and blocked dates for an artisan.
 class AvailabilityProvider extends ChangeNotifier {
   AvailabilityProvider({AvailabilityRepository? repository})
-      : _repository = repository ?? AvailabilityRepository();
+    : _repository = repository ?? AvailabilityRepository();
 
   final AvailabilityRepository _repository;
   StreamSubscription<AvailabilityModel?>? _subscription;
@@ -40,21 +40,25 @@ class AvailabilityProvider extends ChangeNotifier {
 
   void listen(String artisanId) {
     _subscription?.cancel();
-    _subscription = _repository.streamByArtisan(artisanId).listen(
-      (model) {
-        if (model != null) _availability = model;
-        notifyListeners();
-      },
-      onError: (Object e) {
-        _errorMessage = AppError.message(e);
-        notifyListeners();
-      },
-    );
+    _subscription = _repository
+        .streamByArtisan(artisanId)
+        .listen(
+          (model) {
+            if (model != null) _availability = model;
+            notifyListeners();
+          },
+          onError: (Object e) {
+            _errorMessage = AppError.message(e);
+            notifyListeners();
+          },
+        );
   }
 
   void updateDaySchedule(String day, DaySchedule schedule) {
     if (_availability == null) return;
-    final scheduleMap = Map<String, DaySchedule>.from(_availability!.weeklySchedule);
+    final scheduleMap = Map<String, DaySchedule>.from(
+      _availability!.weeklySchedule,
+    );
     scheduleMap[day] = schedule;
     _availability = AvailabilityModel(
       id: _availability!.id,

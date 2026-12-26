@@ -39,7 +39,9 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
           final reviews = provider.artisanReviews;
 
           Future<void> onRefresh() async {
-            context.read<ReviewProvider>().listenArtisanReviews(widget.artisanId);
+            context.read<ReviewProvider>().listenArtisanReviews(
+              widget.artisanId,
+            );
           }
 
           if (provider.isLoading && reviews.isEmpty) {
@@ -83,7 +85,9 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                   canEdit: canEdit,
                   canReport: !canEdit,
                   onEdit: canEdit
-                      ? () => context.push(WriteReviewScreen(existingReview: review))
+                      ? () => context.push(
+                          WriteReviewScreen(existingReview: review),
+                        )
                       : null,
                   onReport: !canEdit
                       ? () async {

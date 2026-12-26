@@ -8,7 +8,7 @@ import '../utils/error_messages.dart';
 /// Artisan discovery, search results, and filter state.
 class ArtisanProvider extends ChangeNotifier {
   ArtisanProvider({ArtisanRepository? repository})
-      : _repository = repository ?? ArtisanRepository();
+    : _repository = repository ?? ArtisanRepository();
 
   final ArtisanRepository _repository;
 

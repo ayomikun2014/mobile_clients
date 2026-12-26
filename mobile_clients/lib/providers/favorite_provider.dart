@@ -13,8 +13,8 @@ class FavoriteProvider extends ChangeNotifier {
   FavoriteProvider({
     FavoriteRepository? favoriteRepository,
     ArtisanRepository? artisanRepository,
-  })  : _favoriteRepository = favoriteRepository ?? FavoriteRepository(),
-        _artisanRepository = artisanRepository ?? ArtisanRepository();
+  }) : _favoriteRepository = favoriteRepository ?? FavoriteRepository(),
+       _artisanRepository = artisanRepository ?? ArtisanRepository();
 
   final FavoriteRepository _favoriteRepository;
   final ArtisanRepository _artisanRepository;
@@ -33,17 +33,19 @@ class FavoriteProvider extends ChangeNotifier {
 
   void listenFavorites(String clientId) {
     _subscription?.cancel();
-    _subscription = _favoriteRepository.streamFavorites(clientId).listen(
-      (list) async {
-        _favorites = list;
-        await _loadArtisanDetails(list);
-        notifyListeners();
-      },
-      onError: (Object e) {
-        _errorMessage = AppError.message(e);
-        notifyListeners();
-      },
-    );
+    _subscription = _favoriteRepository
+        .streamFavorites(clientId)
+        .listen(
+          (list) async {
+            _favorites = list;
+            await _loadArtisanDetails(list);
+            notifyListeners();
+          },
+          onError: (Object e) {
+            _errorMessage = AppError.message(e);
+            notifyListeners();
+          },
+        );
   }
 
   Future<void> _loadArtisanDetails(List<FavoriteModel> favorites) async {

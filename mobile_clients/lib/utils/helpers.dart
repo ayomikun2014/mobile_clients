@@ -14,8 +14,10 @@ class Helpers {
   static final dateFormat = DateFormat('dd MMM yyyy');
   static final dateTimeFormat = DateFormat('dd MMM yyyy, hh:mm a');
   static final timeFormat = DateFormat('hh:mm a');
-  static final currencyFormat =
-      NumberFormat.currency(symbol: '₦', decimalDigits: 0);
+  static final currencyFormat = NumberFormat.currency(
+    symbol: '₦',
+    decimalDigits: 0,
+  );
 
   static String formatDate(DateTime date) => dateFormat.format(date);
 
@@ -24,16 +26,12 @@ class Helpers {
   static String formatCurrency(double amount) => currencyFormat.format(amount);
 
   /// Haversine distance in kilometres between two coordinates.
-  static double distanceKm(
-    double lat1,
-    double lon1,
-    double lat2,
-    double lon2,
-  ) {
+  static double distanceKm(double lat1, double lon1, double lat2, double lon2) {
     const earthRadius = 6371.0;
     final dLat = _toRadians(lat2 - lat1);
     final dLon = _toRadians(lon2 - lon1);
-    final a = sin(dLat / 2) * sin(dLat / 2) +
+    final a =
+        sin(dLat / 2) * sin(dLat / 2) +
         cos(_toRadians(lat1)) *
             cos(_toRadians(lat2)) *
             sin(dLon / 2) *
@@ -67,8 +65,11 @@ class Helpers {
     }
   }
 
-  static Future<void> openMapsNavigation(double lat, double lng,
-      [String? label]) async {
+  static Future<void> openMapsNavigation(
+    double lat,
+    double lng, [
+    String? label,
+  ]) async {
     final uri = Uri.parse(
       'https://www.google.com/maps/dir/?api=1&destination=$lat,$lng'
       '${label != null ? '&destination_place_id=$label' : ''}',
@@ -91,8 +92,8 @@ class Helpers {
         backgroundColor: isError
             ? AppColors.error
             : isSuccess
-                ? AppColors.success
-                : AppColors.primary,
+            ? AppColors.success
+            : AppColors.primary,
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         margin: const EdgeInsets.all(16),
@@ -116,8 +117,9 @@ class Helpers {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: Text(cancelLabel)),
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(cancelLabel),
+          ),
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, true),
             style: isDestructive

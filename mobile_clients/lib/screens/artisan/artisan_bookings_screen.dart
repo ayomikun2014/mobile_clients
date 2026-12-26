@@ -53,10 +53,15 @@ class _ArtisanBookingsScreenState extends State<ArtisanBookingsScreen> {
       builder: (ctx) => AlertDialog(
         title: const Text('Reject Booking'),
         content: CustomTextField(
-            controller: reasonController, label: 'Reason', maxLines: 3),
+          controller: reasonController,
+          label: 'Reason',
+          maxLines: 3,
+        ),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Cancel'),
+          ),
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, reasonController.text.trim()),
             style: ElevatedButton.styleFrom(backgroundColor: AppColors.error),
@@ -72,8 +77,11 @@ class _ArtisanBookingsScreenState extends State<ArtisanBookingsScreen> {
     final ok = await provider.rejectBooking(booking.id, reason: reason);
     if (mounted)
       Helpers.showSnack(
-          context, ok ? 'Rejected' : provider.errorMessage ?? 'Failed',
-          isSuccess: ok, isError: !ok);
+        context,
+        ok ? 'Rejected' : provider.errorMessage ?? 'Failed',
+        isSuccess: ok,
+        isError: !ok,
+      );
   }
 
   /// Accepting always quotes a price — the client can't be left guessing what
@@ -101,8 +109,9 @@ class _ArtisanBookingsScreenState extends State<ArtisanBookingsScreen> {
           ),
           actions: [
             TextButton(
-                onPressed: () => Navigator.pop(ctx),
-                child: const Text('Cancel')),
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('Cancel'),
+            ),
             ElevatedButton(
               onPressed: () {
                 final value = double.tryParse(priceController.text.trim());
@@ -125,8 +134,11 @@ class _ArtisanBookingsScreenState extends State<ArtisanBookingsScreen> {
     final ok = await provider.acceptBooking(booking.id, estimatedCost: price);
     if (mounted) {
       Helpers.showSnack(
-          context, ok ? 'Accepted' : provider.errorMessage ?? 'Failed',
-          isSuccess: ok, isError: !ok);
+        context,
+        ok ? 'Accepted' : provider.errorMessage ?? 'Failed',
+        isSuccess: ok,
+        isError: !ok,
+      );
     }
   }
 
@@ -145,36 +157,42 @@ class _ArtisanBookingsScreenState extends State<ArtisanBookingsScreen> {
             child: Row(
               children: [
                 _FilterChip(
-                    label: 'Pending',
-                    value: AppConstants.bookingPending,
-                    selected: _filter,
-                    onSelected: (v) => setState(() => _filter = v)),
+                  label: 'Pending',
+                  value: AppConstants.bookingPending,
+                  selected: _filter,
+                  onSelected: (v) => setState(() => _filter = v),
+                ),
                 _FilterChip(
-                    label: 'Accepted',
-                    value: AppConstants.bookingAccepted,
-                    selected: _filter,
-                    onSelected: (v) => setState(() => _filter = v)),
+                  label: 'Accepted',
+                  value: AppConstants.bookingAccepted,
+                  selected: _filter,
+                  onSelected: (v) => setState(() => _filter = v),
+                ),
                 _FilterChip(
-                    label: 'In Progress',
-                    value: AppConstants.bookingInProgress,
-                    selected: _filter,
-                    onSelected: (v) => setState(() => _filter = v)),
+                  label: 'In Progress',
+                  value: AppConstants.bookingInProgress,
+                  selected: _filter,
+                  onSelected: (v) => setState(() => _filter = v),
+                ),
                 _FilterChip(
-                    label: 'Completed',
-                    value: AppConstants.bookingCompleted,
-                    selected: _filter,
-                    onSelected: (v) => setState(() => _filter = v)),
+                  label: 'Completed',
+                  value: AppConstants.bookingCompleted,
+                  selected: _filter,
+                  onSelected: (v) => setState(() => _filter = v),
+                ),
                 _FilterChip(
-                    label: 'Unpaid',
-                    value: _unpaidFilter,
-                    count: all.where((b) => b.awaitsPaymentSettlement).length,
-                    selected: _filter,
-                    onSelected: (v) => setState(() => _filter = v)),
+                  label: 'Unpaid',
+                  value: _unpaidFilter,
+                  count: all.where((b) => b.awaitsPaymentSettlement).length,
+                  selected: _filter,
+                  onSelected: (v) => setState(() => _filter = v),
+                ),
                 _FilterChip(
-                    label: 'All',
-                    value: 'all',
-                    selected: _filter,
-                    onSelected: (v) => setState(() => _filter = v)),
+                  label: 'All',
+                  value: 'all',
+                  selected: _filter,
+                  onSelected: (v) => setState(() => _filter = v),
+                ),
               ],
             ),
           ),
@@ -191,9 +209,11 @@ class _ArtisanBookingsScreenState extends State<ArtisanBookingsScreen> {
                       physics: const AlwaysScrollableScrollPhysics(),
                       children: const [
                         SizedBox(
-                            height: 120,
-                            child: Center(
-                                child: Text('No bookings in this category'))),
+                          height: 120,
+                          child: Center(
+                            child: Text('No bookings in this category'),
+                          ),
+                        ),
                       ],
                     )
                   : ListView.separated(
@@ -212,65 +232,76 @@ class _ArtisanBookingsScreenState extends State<ArtisanBookingsScreen> {
                                 Row(
                                   children: [
                                     Expanded(
-                                      child: Text(booking.clientName,
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .titleMedium),
+                                      child: Text(
+                                        booking.clientName,
+                                        style: Theme.of(
+                                          context,
+                                        ).textTheme.titleMedium,
+                                      ),
                                     ),
                                     StatusBadge(
-                                        status: booking.status,
-                                        label: booking.statusLabel,
-                                        compact: true),
+                                      status: booking.status,
+                                      label: booking.statusLabel,
+                                      compact: true,
+                                    ),
                                   ],
                                 ),
                                 const SizedBox(height: 4),
                                 Text(
-                                    '${booking.trade} · ${Helpers.formatDate(booking.preferredDate)} ${booking.preferredTime}'),
-                                Text(booking.address,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style:
-                                        Theme.of(context).textTheme.bodySmall),
+                                  '${booking.trade} · ${Helpers.formatDate(booking.preferredDate)} ${booking.preferredTime}',
+                                ),
+                                Text(
+                                  booking.address,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: Theme.of(context).textTheme.bodySmall,
+                                ),
                                 if (booking.estimatedCost != null)
                                   Text(
                                     'Price: ${Helpers.formatCurrency(booking.estimatedCost!)}',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .bodySmall
+                                    style: Theme.of(context).textTheme.bodySmall
                                         ?.copyWith(fontWeight: FontWeight.w700),
                                   ),
                                 if (booking.hasPendingReschedule) ...[
                                   const SizedBox(height: 8),
                                   Container(
                                     padding: const EdgeInsets.symmetric(
-                                        horizontal: 10, vertical: 8),
+                                      horizontal: 10,
+                                      vertical: 8,
+                                    ),
                                     decoration: BoxDecoration(
-                                      color: AppColors.warning
-                                          .withValues(alpha: 0.1),
+                                      color: AppColors.warning.withValues(
+                                        alpha: 0.1,
+                                      ),
                                       borderRadius: BorderRadius.circular(8),
                                       border: Border.all(
-                                          color: AppColors.warning
-                                              .withValues(alpha: 0.4)),
+                                        color: AppColors.warning.withValues(
+                                          alpha: 0.4,
+                                        ),
+                                      ),
                                     ),
                                     child: Row(
                                       children: [
-                                        const Icon(Icons.event_repeat_rounded,
-                                            size: 15, color: AppColors.warning),
+                                        const Icon(
+                                          Icons.event_repeat_rounded,
+                                          size: 15,
+                                          color: AppColors.warning,
+                                        ),
                                         const SizedBox(width: 8),
                                         Expanded(
                                           child: Text(
                                             booking.awaitingRescheduleResponseFrom(
-                                                    context
-                                                            .read<
-                                                                AuthProvider>()
-                                                            .user
-                                                            ?.uid ??
-                                                        '')
+                                                  context
+                                                          .read<AuthProvider>()
+                                                          .user
+                                                          ?.uid ??
+                                                      '',
+                                                )
                                                 ? 'Client proposed ${Helpers.formatDate(booking.proposedDate!)} at ${booking.proposedTime} — open details to respond'
                                                 : 'Reschedule request sent — awaiting client response',
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .bodySmall,
+                                            style: Theme.of(
+                                              context,
+                                            ).textTheme.bodySmall,
                                           ),
                                         ),
                                       ],
@@ -281,9 +312,11 @@ class _ArtisanBookingsScreenState extends State<ArtisanBookingsScreen> {
                                 Row(
                                   children: [
                                     TextButton(
-                                      onPressed: () => Navigator.of(context)
-                                          .pushNamed(AppRoutes.bookingDetails,
-                                              arguments: booking.id),
+                                      onPressed: () =>
+                                          Navigator.of(context).pushNamed(
+                                            AppRoutes.bookingDetails,
+                                            arguments: booking.id,
+                                          ),
                                       child: const Text('Details'),
                                     ),
                                     if (booking.isPending) ...[
@@ -322,12 +355,13 @@ class _ArtisanBookingsScreenState extends State<ArtisanBookingsScreen> {
 }
 
 class _FilterChip extends StatelessWidget {
-  const _FilterChip(
-      {required this.label,
-      required this.value,
-      required this.selected,
-      required this.onSelected,
-      this.count = 0});
+  const _FilterChip({
+    required this.label,
+    required this.value,
+    required this.selected,
+    required this.onSelected,
+    this.count = 0,
+  });
 
   final String label;
   final String value;

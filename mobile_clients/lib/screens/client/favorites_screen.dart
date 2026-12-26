@@ -81,7 +81,9 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                 final artisan = provider.favoriteArtisans[i];
                 return ArtisanCard(
                   artisan: artisan,
-                  onTap: () => context.push(ArtisanDetailsScreen(artisanId: artisan.uid)),
+                  onTap: () => context.push(
+                    ArtisanDetailsScreen(artisanId: artisan.uid),
+                  ),
                 );
               },
             ),

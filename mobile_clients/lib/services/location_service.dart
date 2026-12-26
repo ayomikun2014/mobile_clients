@@ -158,7 +158,12 @@ class LocationService {
     required double targetLng,
     double? radiusKm,
   }) {
-    final distance = calculateDistanceKm(originLat, originLng, targetLat, targetLng);
+    final distance = calculateDistanceKm(
+      originLat,
+      originLng,
+      targetLat,
+      targetLng,
+    );
     return distance <= (radiusKm ?? AppConfig.defaultSearchRadiusKm);
   }
 

@@ -76,7 +76,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
     }
 
     if (_isArtisan && _selectedCategoryId == null) {
-      Helpers.showSnack(context, 'Please select a trade category.', isError: true);
+      Helpers.showSnack(
+        context,
+        'Please select a trade category.',
+        isError: true,
+      );
       return;
     }
 
@@ -113,7 +117,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
     if (!mounted) return;
 
     if (success) {
-      Helpers.showSnack(context, 'Account created successfully!', isSuccess: true);
+      Helpers.showSnack(
+        context,
+        'Account created successfully!',
+        isSuccess: true,
+      );
       AppRoutes.navigateToRoleHome(context, auth);
     } else {
       Helpers.showSnack(
@@ -135,7 +143,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
           children: [
             const AuthBrandedHeader(
               title: 'Create account',
-              subtitle: 'Join ArtisanHub as a client or register your artisan business.',
+              subtitle:
+                  'Join ArtisanHub as a client or register your artisan business.',
               showBackButton: true,
             ),
             Padding(
@@ -193,10 +202,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       label: 'Confirm password',
                       obscureText: true,
                       enableObscureToggle: true,
-                      textInputAction: _isArtisan ? TextInputAction.next : TextInputAction.done,
+                      textInputAction: _isArtisan
+                          ? TextInputAction.next
+                          : TextInputAction.done,
                       prefixIcon: const Icon(Icons.lock_outline),
-                      validator: (value) =>
-                          Validators.confirmPassword(value, _passwordController.text),
+                      validator: (value) => Validators.confirmPassword(
+                        value,
+                        _passwordController.text,
+                      ),
                     ),
                     if (_isArtisan) ...[
                       const SizedBox(height: 24),
@@ -210,7 +223,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         label: 'Business name',
                         textInputAction: TextInputAction.next,
                         prefixIcon: const Icon(Icons.store_outlined),
-                        validator: (value) => Validators.required(value, 'Business name'),
+                        validator: (value) =>
+                            Validators.required(value, 'Business name'),
                       ),
                       const SizedBox(height: 16),
                       DropdownButtonFormField<String>(
@@ -228,7 +242,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         }).toList(),
                         onChanged: auth.isLoading
                             ? null
-                            : (value) => setState(() => _selectedCategoryId = value),
+                            : (value) =>
+                                  setState(() => _selectedCategoryId = value),
                         validator: (value) {
                           if (!_isArtisan) return null;
                           if (value == null || value.isEmpty) {
@@ -243,7 +258,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         label: 'Years of experience',
                         keyboardType: TextInputType.number,
                         textInputAction: TextInputAction.done,
-                        inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                        ],
                         prefixIcon: const Icon(Icons.work_history_outlined),
                         validator: Validators.yearsOfExperience,
                       ),
@@ -256,7 +273,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           value: _acceptedTerms,
                           onChanged: auth.isLoading
                               ? null
-                              : (value) => setState(() => _acceptedTerms = value ?? false),
+                              : (value) => setState(
+                                  () => _acceptedTerms = value ?? false,
+                                ),
                         ),
                         Expanded(
                           child: Padding(
@@ -271,7 +290,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     ),
                     const SizedBox(height: 16),
                     CustomButton(
-                      label: _isArtisan ? 'Register as Artisan' : 'Register as Client',
+                      label: _isArtisan
+                          ? 'Register as Artisan'
+                          : 'Register as Client',
                       isLoading: auth.isLoading,
                       onPressed: _register,
                     ),
@@ -284,7 +305,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           style: context.textTheme.bodyMedium,
                         ),
                         TextButton(
-                          onPressed: auth.isLoading ? null : () => context.pop(),
+                          onPressed: auth.isLoading
+                              ? null
+                              : () => context.pop(),
                           child: const Text('Sign In'),
                         ),
                       ],
@@ -301,10 +324,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 }
 
 class _RoleToggle extends StatelessWidget {
-  const _RoleToggle({
-    required this.isArtisan,
-    required this.onChanged,
-  });
+  const _RoleToggle({required this.isArtisan, required this.onChanged});
 
   final bool isArtisan;
   final ValueChanged<bool>? onChanged;

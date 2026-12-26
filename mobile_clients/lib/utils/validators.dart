@@ -29,7 +29,8 @@ class Validators {
   }
 
   static String? phone(String? value) {
-    if (value == null || value.trim().isEmpty) return 'Phone number is required';
+    if (value == null || value.trim().isEmpty)
+      return 'Phone number is required';
     final cleaned = value.replaceAll(RegExp(r'[\s\-\(\)]'), '');
     if (cleaned.length < 10 || cleaned.length > 15) {
       return 'Enter a valid phone number';

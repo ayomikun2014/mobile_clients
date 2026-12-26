@@ -31,9 +31,14 @@ class SettingsScreen extends StatelessWidget {
           ),
           Consumer<ThemeProvider>(
             builder: (context, theme, _) => SwitchListTile(
-              secondary: const Icon(Icons.dark_mode_outlined, color: AppColors.primary),
+              secondary: const Icon(
+                Icons.dark_mode_outlined,
+                color: AppColors.primary,
+              ),
               title: const Text('Dark mode'),
-              subtitle: Text(theme.isDarkMode ? 'Dark theme active' : 'Light theme active'),
+              subtitle: Text(
+                theme.isDarkMode ? 'Dark theme active' : 'Light theme active',
+              ),
               value: theme.isDarkMode,
               onChanged: (v) => theme.toggleTheme(),
             ),
@@ -56,14 +61,20 @@ class SettingsScreen extends StatelessWidget {
             subtitle: Text(AppConfig.appVersion),
           ),
           ListTile(
-            leading: const Icon(Icons.handyman_outlined, color: AppColors.primary),
+            leading: const Icon(
+              Icons.handyman_outlined,
+              color: AppColors.primary,
+            ),
             title: Text(AppConfig.appName),
             subtitle: Text(AppConfig.appTagline),
           ),
           const Divider(),
           ListTile(
             leading: const Icon(Icons.logout, color: AppColors.error),
-            title: const Text('Log out', style: TextStyle(color: AppColors.error)),
+            title: const Text(
+              'Log out',
+              style: TextStyle(color: AppColors.error),
+            ),
             onTap: () async {
               final confirm = await Helpers.showConfirmDialog(
                 context,
@@ -75,10 +86,7 @@ class SettingsScreen extends StatelessWidget {
               if (confirm && context.mounted) {
                 final nav = Navigator.of(context);
                 final auth = context.read<AuthProvider>();
-                nav.pushNamedAndRemoveUntil(
-                  AppRoutes.login,
-                  (route) => false,
-                );
+                nav.pushNamedAndRemoveUntil(AppRoutes.login, (route) => false);
                 await auth.logout();
               }
             },
@@ -111,7 +119,9 @@ class _SectionHeader extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
       child: Text(
         title,
-        style: Theme.of(context).textTheme.labelLarge?.copyWith(color: AppColors.primary),
+        style: Theme.of(
+          context,
+        ).textTheme.labelLarge?.copyWith(color: AppColors.primary),
       ),
     );
   }

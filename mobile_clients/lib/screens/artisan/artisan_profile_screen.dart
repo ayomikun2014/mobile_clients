@@ -19,7 +19,10 @@ class ArtisanProfileScreen extends StatelessWidget {
   final bool embedded;
 
   Future<void> _toggleAvailability(
-      BuildContext context, AuthProvider auth, bool value) async {
+    BuildContext context,
+    AuthProvider auth,
+    bool value,
+  ) async {
     final uid = auth.user?.uid;
     if (uid == null) return;
     try {
@@ -27,8 +30,10 @@ class ArtisanProfileScreen extends StatelessWidget {
       await auth.refreshProfile();
       if (context.mounted) {
         Helpers.showSnack(
-            context, value ? 'You are now available' : 'You are offline',
-            isSuccess: true);
+          context,
+          value ? 'You are now available' : 'You are offline',
+          isSuccess: true,
+        );
       }
     } catch (e) {
       if (context.mounted) {
@@ -84,12 +89,15 @@ class ArtisanProfileScreen extends StatelessWidget {
                     color: AppColors.warning.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
-                        color: AppColors.warning.withValues(alpha: 0.4)),
+                      color: AppColors.warning.withValues(alpha: 0.4),
+                    ),
                   ),
                   child: Row(
                     children: [
-                      Icon(Icons.hourglass_top_rounded,
-                          color: AppColors.warning),
+                      Icon(
+                        Icons.hourglass_top_rounded,
+                        color: AppColors.warning,
+                      ),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Text(
@@ -111,34 +119,44 @@ class ArtisanProfileScreen extends StatelessWidget {
                             ? CachedNetworkImageProvider(artisan.photoUrl!)
                             : null,
                         child: artisan.photoUrl == null
-                            ? Text(Helpers.initials(artisan.businessName),
-                                style: const TextStyle(fontSize: 28))
+                            ? Text(
+                                Helpers.initials(artisan.businessName),
+                                style: const TextStyle(fontSize: 28),
+                              )
                             : null,
                       ),
                       const SizedBox(height: 12),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text(artisan.businessName,
-                              style: Theme.of(context).textTheme.headlineSmall),
+                          Text(
+                            artisan.businessName,
+                            style: Theme.of(context).textTheme.headlineSmall,
+                          ),
                           IconButton(
                             visualDensity: VisualDensity.compact,
                             icon: const Icon(Icons.edit_outlined, size: 20),
-                            onPressed: () => Navigator.of(context)
-                                .pushNamed(AppRoutes.editArtisanProfile),
+                            onPressed: () => Navigator.of(
+                              context,
+                            ).pushNamed(AppRoutes.editArtisanProfile),
                           ),
                         ],
                       ),
-                      Text(artisan.trade,
-                          style: Theme.of(context).textTheme.bodyMedium),
+                      Text(
+                        artisan.trade,
+                        style: Theme.of(context).textTheme.bodyMedium,
+                      ),
                       const SizedBox(height: 8),
                       RatingDisplay(
-                          rating: artisan.averageRating,
-                          reviewCount: artisan.totalReviews),
+                        rating: artisan.averageRating,
+                        reviewCount: artisan.totalReviews,
+                      ),
                       if (artisan.serviceDescription.isNotEmpty) ...[
                         const SizedBox(height: 12),
-                        Text(artisan.serviceDescription,
-                            textAlign: TextAlign.center),
+                        Text(
+                          artisan.serviceDescription,
+                          textAlign: TextAlign.center,
+                        ),
                       ],
                     ],
                   ),
@@ -154,18 +172,21 @@ class ArtisanProfileScreen extends StatelessWidget {
                 childAspectRatio: 0.95,
                 children: [
                   StatCard(
-                      label: 'Bookings',
-                      value: '${artisan.totalBookings}',
-                      icon: Icons.calendar_month),
+                    label: 'Bookings',
+                    value: '${artisan.totalBookings}',
+                    icon: Icons.calendar_month,
+                  ),
                   StatCard(
-                      label: 'Rating',
-                      value: artisan.averageRating.toStringAsFixed(1),
-                      icon: Icons.star_rounded,
-                      color: AppColors.secondary),
+                    label: 'Rating',
+                    value: artisan.averageRating.toStringAsFixed(1),
+                    icon: Icons.star_rounded,
+                    color: AppColors.secondary,
+                  ),
                   StatCard(
-                      label: 'Earnings',
-                      value: Helpers.formatCurrency(artisan.totalEarnings),
-                      icon: Icons.payments),
+                    label: 'Earnings',
+                    value: Helpers.formatCurrency(artisan.totalEarnings),
+                    icon: Icons.payments,
+                  ),
                 ],
               ),
               const SizedBox(height: 16),
@@ -174,13 +195,16 @@ class ArtisanProfileScreen extends StatelessWidget {
                   artisan.isAvailable
                       ? Icons.toggle_on_outlined
                       : Icons.toggle_off_outlined,
-                  color:
-                      artisan.isAvailable ? AppColors.success : AppColors.error,
+                  color: artisan.isAvailable
+                      ? AppColors.success
+                      : AppColors.error,
                 ),
                 title: const Text('Available for bookings'),
-                subtitle: Text(artisan.isAvailable
-                    ? 'Clients can book you now'
-                    : "You're hidden from new booking requests"),
+                subtitle: Text(
+                  artisan.isAvailable
+                      ? 'Clients can book you now'
+                      : "You're hidden from new booking requests",
+                ),
                 value: artisan.isAvailable,
                 onChanged: (v) => _toggleAvailability(context, auth, v),
               ),
@@ -211,17 +235,21 @@ class ArtisanProfileScreen extends StatelessWidget {
                   padding: const EdgeInsets.all(16),
                   child: Column(
                     children: [
-                      Text('Share Your Profile',
-                          style: Theme.of(context).textTheme.titleMedium),
+                      Text(
+                        'Share Your Profile',
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
                       const SizedBox(height: 12),
                       QrImageView(
-                          data: profileUrl,
-                          size: 140,
-                          backgroundColor: Colors.white),
+                        data: profileUrl,
+                        size: 140,
+                        backgroundColor: Colors.white,
+                      ),
                       const SizedBox(height: 12),
                       FilledButton.icon(
                         onPressed: () => Share.share(
-                            'Book ${artisan.businessName} on ArtisanHub: $profileUrl'),
+                          'Book ${artisan.businessName} on ArtisanHub: $profileUrl',
+                        ),
                         icon: const Icon(Icons.share),
                         label: const Text('Share QR / Link'),
                       ),
@@ -232,9 +260,13 @@ class ArtisanProfileScreen extends StatelessWidget {
               const SizedBox(height: 16),
               ListTile(
                 leading: Icon(Icons.logout_rounded, color: AppColors.error),
-                title: Text('Log out',
-                    style: TextStyle(
-                        color: AppColors.error, fontWeight: FontWeight.w600)),
+                title: Text(
+                  'Log out',
+                  style: TextStyle(
+                    color: AppColors.error,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
                 onTap: () => _logout(context, auth),
               ),
             ],

@@ -36,8 +36,8 @@ class AdminRepository {
   AdminRepository({
     SupabaseService? supabase,
     CategoryRepository? categoryRepository,
-  })  : _supabase = supabase ?? SupabaseService(),
-        _categoryRepository = categoryRepository ?? CategoryRepository();
+  }) : _supabase = supabase ?? SupabaseService(),
+       _categoryRepository = categoryRepository ?? CategoryRepository();
 
   final SupabaseService _supabase;
   final CategoryRepository _categoryRepository;
@@ -47,18 +47,22 @@ class AdminRepository {
 
   Future<DashboardStats> getDashboardStats() async {
     final usersRes = await _client.from(AppConfig.usersCollection).select('id');
-    final clientsRes =
-        await _client.from(AppConfig.clientsCollection).select('id');
-    final artisansRes =
-        await _client.from(AppConfig.artisansCollection).select('id');
+    final clientsRes = await _client
+        .from(AppConfig.clientsCollection)
+        .select('id');
+    final artisansRes = await _client
+        .from(AppConfig.artisansCollection)
+        .select('id');
     final pendingRes = await _client
         .from(AppConfig.artisansCollection)
         .select('id')
         .eq('status', AppConstants.artisanPending);
-    final bookingsRes =
-        await _client.from(AppConfig.bookingsCollection).select('id');
-    final reviewsRes =
-        await _client.from(AppConfig.reviewsCollection).select('id');
+    final bookingsRes = await _client
+        .from(AppConfig.bookingsCollection)
+        .select('id');
+    final reviewsRes = await _client
+        .from(AppConfig.reviewsCollection)
+        .select('id');
     final reportedRes = await _client
         .from(AppConfig.reviewsCollection)
         .select('id')
@@ -107,8 +111,11 @@ class AdminRepository {
         .map((list) => list.map(ArtisanModel.fromMap).toList());
   }
 
-  Future<void> suspendUser(String uid,
-      {required String adminId, required String adminName}) async {
+  Future<void> suspendUser(
+    String uid, {
+    required String adminId,
+    required String adminName,
+  }) async {
     final now = DateTime.now().toIso8601String();
     await _supabase.updateDoc(AppConfig.usersCollection, uid, {
       'is_suspended': true,
@@ -128,20 +135,25 @@ class AdminRepository {
       }
     }
 
-    await logActivity(ActivityLogModel(
-      id: _uuid.v4(),
-      actorId: adminId,
-      actorName: adminName,
-      action: 'suspend_user',
-      targetType: 'user',
-      targetId: uid,
-      description: 'Suspended user $uid',
-      createdAt: DateTime.now(),
-    ));
+    await logActivity(
+      ActivityLogModel(
+        id: _uuid.v4(),
+        actorId: adminId,
+        actorName: adminName,
+        action: 'suspend_user',
+        targetType: 'user',
+        targetId: uid,
+        description: 'Suspended user $uid',
+        createdAt: DateTime.now(),
+      ),
+    );
   }
 
-  Future<void> activateUser(String uid,
-      {required String adminId, required String adminName}) async {
+  Future<void> activateUser(
+    String uid, {
+    required String adminId,
+    required String adminName,
+  }) async {
     final now = DateTime.now().toIso8601String();
     await _supabase.updateDoc(AppConfig.usersCollection, uid, {
       'is_suspended': false,
@@ -161,65 +173,82 @@ class AdminRepository {
       }
     }
 
-    await logActivity(ActivityLogModel(
-      id: _uuid.v4(),
-      actorId: adminId,
-      actorName: adminName,
-      action: 'activate_user',
-      targetType: 'user',
-      targetId: uid,
-      description: 'Activated user $uid',
-      createdAt: DateTime.now(),
-    ));
+    await logActivity(
+      ActivityLogModel(
+        id: _uuid.v4(),
+        actorId: adminId,
+        actorName: adminName,
+        action: 'activate_user',
+        targetType: 'user',
+        targetId: uid,
+        description: 'Activated user $uid',
+        createdAt: DateTime.now(),
+      ),
+    );
   }
 
-  Future<void> deleteUser(String uid,
-      {required String adminId, required String adminName}) async {
+  Future<void> deleteUser(
+    String uid, {
+    required String adminId,
+    required String adminName,
+  }) async {
     await _supabase.deleteDoc(AppConfig.usersCollection, uid);
     await _supabase.deleteDoc(AppConfig.clientsCollection, uid);
     await _supabase.deleteDoc(AppConfig.artisansCollection, uid);
 
-    await logActivity(ActivityLogModel(
-      id: _uuid.v4(),
-      actorId: adminId,
-      actorName: adminName,
-      action: 'delete_user',
-      targetType: 'user',
-      targetId: uid,
-      description: 'Deleted user $uid',
-      createdAt: DateTime.now(),
-    ));
+    await logActivity(
+      ActivityLogModel(
+        id: _uuid.v4(),
+        actorId: adminId,
+        actorName: adminName,
+        action: 'delete_user',
+        targetType: 'user',
+        targetId: uid,
+        description: 'Deleted user $uid',
+        createdAt: DateTime.now(),
+      ),
+    );
   }
 
-  Future<void> approveArtisan(String uid,
-      {required String adminId, required String adminName}) async {
+  Future<void> approveArtisan(
+    String uid, {
+    required String adminId,
+    required String adminName,
+  }) async {
     final now = DateTime.now().toIso8601String();
     await _supabase.updateDoc(AppConfig.artisansCollection, uid, {
       'status': AppConstants.artisanApproved,
       'updated_at': now,
     });
 
-    await logActivity(ActivityLogModel(
-      id: _uuid.v4(),
-      actorId: adminId,
-      actorName: adminName,
-      action: 'approve_artisan',
-      targetType: 'artisan',
-      targetId: uid,
-      description: 'Approved artisan $uid',
-      createdAt: DateTime.now(),
-    ));
+    await logActivity(
+      ActivityLogModel(
+        id: _uuid.v4(),
+        actorId: adminId,
+        actorName: adminName,
+        action: 'approve_artisan',
+        targetType: 'artisan',
+        targetId: uid,
+        description: 'Approved artisan $uid',
+        createdAt: DateTime.now(),
+      ),
+    );
   }
 
   Stream<List<ReviewModel>> streamReportedReviews() {
-    return _supabase.collectionStream(AppConfig.reviewsCollection).map(
+    return _supabase
+        .collectionStream(AppConfig.reviewsCollection)
+        .map(
           (list) =>
               list.map(ReviewModel.fromMap).where((r) => r.isReported).toList(),
         );
   }
 
-  Future<void> dismissReport(String reviewId,
-      {required String adminId, required String adminName}) async {
+  Future<void> dismissReport(
+    String reviewId, {
+    required String adminId,
+    required String adminName,
+  }) async {
     final now = DateTime.now().toIso8601String();
     await _supabase.updateDoc(AppConfig.reviewsCollection, reviewId, {
       'is_reported': false,
@@ -227,16 +256,18 @@ class AdminRepository {
       'updated_at': now,
     });
 
-    await logActivity(ActivityLogModel(
-      id: _uuid.v4(),
-      actorId: adminId,
-      actorName: adminName,
-      action: 'dismiss_review_report',
-      targetType: 'review',
-      targetId: reviewId,
-      description: 'Dismissed report on review $reviewId',
-      createdAt: DateTime.now(),
-    ));
+    await logActivity(
+      ActivityLogModel(
+        id: _uuid.v4(),
+        actorId: adminId,
+        actorName: adminName,
+        action: 'dismiss_review_report',
+        targetType: 'review',
+        targetId: reviewId,
+        description: 'Dismissed report on review $reviewId',
+        createdAt: DateTime.now(),
+      ),
+    );
   }
 
   Stream<List<ActivityLogModel>> streamActivityLogs({int limit = 50}) {
@@ -251,7 +282,10 @@ class AdminRepository {
 
   Future<void> logActivity(ActivityLogModel log) async {
     await _supabase.setDoc(
-        AppConfig.activityLogsCollection, log.id, log.toMap());
+      AppConfig.activityLogsCollection,
+      log.id,
+      log.toMap(),
+    );
   }
 
   Future<bool> seedCategories() => _categoryRepository.seedDefaults();
@@ -271,7 +305,9 @@ class AdminRepository {
       AppConfig.artisansCollection,
       filters: [
         const QueryFilter(
-            field: 'status', isEqualTo: AppConstants.artisanPending)
+          field: 'status',
+          isEqualTo: AppConstants.artisanPending,
+        ),
       ],
       orderByField: 'created_at',
       descending: true,
@@ -279,28 +315,36 @@ class AdminRepository {
     return list.map(ArtisanModel.fromMap).toList();
   }
 
-  Future<void> rejectArtisan(String uid,
-      {required String adminId, required String adminName}) async {
+  Future<void> rejectArtisan(
+    String uid, {
+    required String adminId,
+    required String adminName,
+  }) async {
     final now = DateTime.now().toIso8601String();
     await _supabase.updateDoc(AppConfig.artisansCollection, uid, {
       'status': AppConstants.artisanRejected,
       'updated_at': now,
     });
 
-    await logActivity(ActivityLogModel(
-      id: _uuid.v4(),
-      actorId: adminId,
-      actorName: adminName,
-      action: 'reject_artisan',
-      targetType: 'artisan',
-      targetId: uid,
-      description: 'Rejected artisan $uid',
-      createdAt: DateTime.now(),
-    ));
+    await logActivity(
+      ActivityLogModel(
+        id: _uuid.v4(),
+        actorId: adminId,
+        actorName: adminName,
+        action: 'reject_artisan',
+        targetType: 'artisan',
+        targetId: uid,
+        description: 'Rejected artisan $uid',
+        createdAt: DateTime.now(),
+      ),
+    );
   }
 
-  Future<void> suspendArtisan(String uid,
-      {required String adminId, required String adminName}) async {
+  Future<void> suspendArtisan(
+    String uid, {
+    required String adminId,
+    required String adminName,
+  }) async {
     final now = DateTime.now().toIso8601String();
     await _supabase.updateDoc(AppConfig.artisansCollection, uid, {
       'status': AppConstants.artisanSuspended,
@@ -313,16 +357,18 @@ class AdminRepository {
       'updated_at': now,
     });
 
-    await logActivity(ActivityLogModel(
-      id: _uuid.v4(),
-      actorId: adminId,
-      actorName: adminName,
-      action: 'suspend_artisan',
-      targetType: 'artisan',
-      targetId: uid,
-      description: 'Suspended artisan $uid',
-      createdAt: DateTime.now(),
-    ));
+    await logActivity(
+      ActivityLogModel(
+        id: _uuid.v4(),
+        actorId: adminId,
+        actorName: adminName,
+        action: 'suspend_artisan',
+        targetType: 'artisan',
+        targetId: uid,
+        description: 'Suspended artisan $uid',
+        createdAt: DateTime.now(),
+      ),
+    );
   }
 
   Future<Map<String, int>> getBookingsByStatus() async {

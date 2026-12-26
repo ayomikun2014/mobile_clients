@@ -80,7 +80,9 @@ class _SearchScreenState extends State<SearchScreen> {
   Future<void> _toggleVoice() async {
     if (!_speechAvailable) {
       Helpers.showSnack(
-          context, 'Voice search is not available on this device.');
+        context,
+        'Voice search is not available on this device.',
+      );
       return;
     }
     if (_isListening) {
@@ -104,10 +106,12 @@ class _SearchScreenState extends State<SearchScreen> {
     Helpers.showAppBottomSheet(
       context,
       isScrollControlled: true,
-      builder: (ctx) => _FilterSheet(onApply: () {
-        Navigator.pop(ctx);
-        context.read<SearchProvider>().applyFilters();
-      }),
+      builder: (ctx) => _FilterSheet(
+        onApply: () {
+          Navigator.pop(ctx);
+          context.read<SearchProvider>().applyFilters();
+        },
+      ),
     );
   }
 
@@ -149,8 +153,9 @@ class _SearchScreenState extends State<SearchScreen> {
                 IconButton.filled(
                   onPressed: _showFilters,
                   icon: const Icon(Icons.tune_rounded),
-                  style:
-                      IconButton.styleFrom(backgroundColor: AppColors.primary),
+                  style: IconButton.styleFrom(
+                    backgroundColor: AppColors.primary,
+                  ),
                 ),
               ],
             ),
@@ -179,7 +184,8 @@ class _SearchScreenState extends State<SearchScreen> {
                           child: EmptyState(
                             icon: Icons.search_off_rounded,
                             title: 'No artisans found',
-                            subtitle: 'Try adjusting your filters or search terms.',
+                            subtitle:
+                                'Try adjusting your filters or search terms.',
                             actionLabel: 'Reset filters',
                             onAction: () {
                               search.resetFilters();
@@ -301,15 +307,20 @@ class _FilterSheetState extends State<_FilterSheet> {
               decoration: const InputDecoration(hintText: 'All categories'),
               items: [
                 const DropdownMenuItem(
-                    value: null, child: Text('All categories')),
+                  value: null,
+                  child: Text('All categories'),
+                ),
                 ...categories.map(
-                    (c) => DropdownMenuItem(value: c.id, child: Text(c.name))),
+                  (c) => DropdownMenuItem(value: c.id, child: Text(c.name)),
+                ),
               ],
               onChanged: (v) => setState(() => _categoryId = v),
             ),
             const SizedBox(height: 16),
-            Text('Min rating: ${_minRating.toStringAsFixed(1)}',
-                style: Theme.of(context).textTheme.labelLarge),
+            Text(
+              'Min rating: ${_minRating.toStringAsFixed(1)}',
+              style: Theme.of(context).textTheme.labelLarge,
+            ),
             Slider(
               value: _minRating,
               min: 0,
@@ -318,8 +329,10 @@ class _FilterSheetState extends State<_FilterSheet> {
               label: _minRating.toStringAsFixed(1),
               onChanged: (v) => setState(() => _minRating = v),
             ),
-            Text('Min experience: ${_minExperience.round()} yrs',
-                style: Theme.of(context).textTheme.labelLarge),
+            Text(
+              'Min experience: ${_minExperience.round()} yrs',
+              style: Theme.of(context).textTheme.labelLarge,
+            ),
             Slider(
               value: _minExperience,
               min: 0,
@@ -327,8 +340,10 @@ class _FilterSheetState extends State<_FilterSheet> {
               divisions: 30,
               onChanged: (v) => setState(() => _minExperience = v),
             ),
-            Text('Price range (₦)',
-                style: Theme.of(context).textTheme.labelLarge),
+            Text(
+              'Price range (₦)',
+              style: Theme.of(context).textTheme.labelLarge,
+            ),
             RangeSlider(
               values: _priceRange,
               min: 0,
@@ -340,8 +355,10 @@ class _FilterSheetState extends State<_FilterSheet> {
               ),
               onChanged: (v) => setState(() => _priceRange = v),
             ),
-            Text('Distance: ${_distance.round()} km',
-                style: Theme.of(context).textTheme.labelLarge),
+            Text(
+              'Distance: ${_distance.round()} km',
+              style: Theme.of(context).textTheme.labelLarge,
+            ),
             Slider(
               value: _distance,
               min: 1,
@@ -363,7 +380,8 @@ class _FilterSheetState extends State<_FilterSheet> {
                   search.setCategoryId(_categoryId);
                   search.setMinRating(_minRating > 0 ? _minRating : null);
                   search.setMinExperience(
-                      _minExperience > 0 ? _minExperience.round() : null);
+                    _minExperience > 0 ? _minExperience.round() : null,
+                  );
                   search.setPriceRange(
                     min: _priceRange.start > 0 ? _priceRange.start : null,
                     max: _priceRange.end < 100000 ? _priceRange.end : null,

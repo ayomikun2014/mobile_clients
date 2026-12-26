@@ -14,10 +14,14 @@ class AdminGuard extends StatelessWidget {
   Widget build(BuildContext context) {
     final auth = context.watch<AuthProvider>();
     if (!auth.isAuthenticated) {
-      return const AccessDeniedScreen(message: 'Please sign in as an administrator.');
+      return const AccessDeniedScreen(
+        message: 'Please sign in as an administrator.',
+      );
     }
     if (!auth.isAdmin) {
-      return const AccessDeniedScreen(message: 'Administrator access is required.');
+      return const AccessDeniedScreen(
+        message: 'Administrator access is required.',
+      );
     }
     return child;
   }

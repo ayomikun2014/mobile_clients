@@ -38,25 +38,25 @@ class AccountSuspendedScreen extends StatelessWidget {
               Text(
                 'Account Suspended',
                 style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.error,
-                    ),
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.error,
+                ),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 12),
               Text(
                 'Your account has been suspended by an administrator.',
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
+                style: Theme.of(
+                  context,
+                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 12),
               Text(
                 'You currently cannot book services, offer services, or access app features. If you believe this is an error, please contact customer support.',
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: Colors.grey[700],
-                    ),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyMedium?.copyWith(color: Colors.grey[700]),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 36),

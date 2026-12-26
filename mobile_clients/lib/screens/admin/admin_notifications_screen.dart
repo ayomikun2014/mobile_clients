@@ -17,7 +17,8 @@ class AdminNotificationsScreen extends StatefulWidget {
   const AdminNotificationsScreen({super.key});
 
   @override
-  State<AdminNotificationsScreen> createState() => _AdminNotificationsScreenState();
+  State<AdminNotificationsScreen> createState() =>
+      _AdminNotificationsScreenState();
 }
 
 class _AdminNotificationsScreenState extends State<AdminNotificationsScreen> {
@@ -46,8 +47,13 @@ class _AdminNotificationsScreenState extends State<AdminNotificationsScreen> {
   }
 
   Future<void> _send() async {
-    if (_titleController.text.trim().isEmpty || _bodyController.text.trim().isEmpty) {
-      Helpers.showSnack(context, 'Title and message body are required', isError: true);
+    if (_titleController.text.trim().isEmpty ||
+        _bodyController.text.trim().isEmpty) {
+      Helpers.showSnack(
+        context,
+        'Title and message body are required',
+        isError: true,
+      );
       return;
     }
 
@@ -65,21 +71,35 @@ class _AdminNotificationsScreenState extends State<AdminNotificationsScreen> {
             type: 'admin_broadcast',
           );
         }
-        if (mounted) Helpers.showSnack(context, 'Broadcast sent to ${targets.length} users', isSuccess: true);
+        if (mounted)
+          Helpers.showSnack(
+            context,
+            'Broadcast sent to ${targets.length} users',
+            isSuccess: true,
+          );
       } else {
         String? targetUid = _selectedUser?.uid;
         final query = _userSearchController.text.trim();
 
         if (targetUid == null && query.isNotEmpty) {
           final users = context.read<AdminProvider>().users;
-          final matched = users.where(
-            (u) => u.email.toLowerCase() == query.toLowerCase() || u.uid == query || u.fullName.toLowerCase() == query.toLowerCase(),
-          ).firstOrNull;
+          final matched = users
+              .where(
+                (u) =>
+                    u.email.toLowerCase() == query.toLowerCase() ||
+                    u.uid == query ||
+                    u.fullName.toLowerCase() == query.toLowerCase(),
+              )
+              .firstOrNull;
           targetUid = matched?.uid ?? query;
         }
 
         if (targetUid == null || targetUid.isEmpty) {
-          Helpers.showSnack(context, 'Please select a user, enter an email, or enable broadcast', isError: true);
+          Helpers.showSnack(
+            context,
+            'Please select a user, enter an email, or enable broadcast',
+            isError: true,
+          );
           return;
         }
 
@@ -89,14 +109,20 @@ class _AdminNotificationsScreenState extends State<AdminNotificationsScreen> {
           body: _bodyController.text.trim(),
           type: AppConstants.notifyBookingReminder,
         );
-        if (mounted) Helpers.showSnack(context, 'Notification sent successfully', isSuccess: true);
+        if (mounted)
+          Helpers.showSnack(
+            context,
+            'Notification sent successfully',
+            isSuccess: true,
+          );
       }
       _titleController.clear();
       _bodyController.clear();
       _userSearchController.clear();
       setState(() => _selectedUser = null);
     } catch (e) {
-      if (mounted) Helpers.showSnack(context, Helpers.cleanErrorMessage(e), isError: true);
+      if (mounted)
+        Helpers.showSnack(context, Helpers.cleanErrorMessage(e), isError: true);
     } finally {
       if (mounted) setState(() => _sending = false);
     }
@@ -117,61 +143,84 @@ class _AdminNotificationsScreenState extends State<AdminNotificationsScreen> {
             physics: const AlwaysScrollableScrollPhysics(),
             padding: const EdgeInsets.all(16),
             child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                'Send real-time in-app and push notifications to a specific user by email/name or broadcast to all system users.',
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-              const SizedBox(height: 16),
-              SwitchListTile(
-                title: const Text('Broadcast to all users'),
-                subtitle: Text('Sender: ${context.watch<AuthProvider>().user?.fullName ?? 'Admin'}'),
-                value: _broadcastAll,
-                onChanged: (v) => setState(() => _broadcastAll = v),
-              ),
-              if (!_broadcastAll) ...[
-                const SizedBox(height: 12),
-                if (users.isNotEmpty) ...[
-                  DropdownButtonFormField<UserModel>(
-                    initialValue: _selectedUser,
-                    isExpanded: true,
-                    decoration: const InputDecoration(
-                      labelText: 'Select User or Artisan',
-                      hintText: 'Choose recipient',
-                    ),
-                    items: users.map((u) {
-                      return DropdownMenuItem<UserModel>(
-                        value: u,
-                        child: Text('${u.fullName} (${u.email})', overflow: TextOverflow.ellipsis),
-                      );
-                    }).toList(),
-                    onChanged: (u) => setState(() {
-                      _selectedUser = u;
-                      if (u != null) _userSearchController.text = u.email;
-                    }),
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  'Send real-time in-app and push notifications to a specific user by email/name or broadcast to all system users.',
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+                const SizedBox(height: 16),
+                SwitchListTile(
+                  title: const Text('Broadcast to all users'),
+                  subtitle: Text(
+                    'Sender: ${context.watch<AuthProvider>().user?.fullName ?? 'Admin'}',
                   ),
-                  const SizedBox(height: 8),
-                  const Center(child: Text('OR', style: TextStyle(color: Colors.grey, fontSize: 12))),
-                  const SizedBox(height: 8),
+                  value: _broadcastAll,
+                  onChanged: (v) => setState(() => _broadcastAll = v),
+                ),
+                if (!_broadcastAll) ...[
+                  const SizedBox(height: 12),
+                  if (users.isNotEmpty) ...[
+                    DropdownButtonFormField<UserModel>(
+                      initialValue: _selectedUser,
+                      isExpanded: true,
+                      decoration: const InputDecoration(
+                        labelText: 'Select User or Artisan',
+                        hintText: 'Choose recipient',
+                      ),
+                      items: users.map((u) {
+                        return DropdownMenuItem<UserModel>(
+                          value: u,
+                          child: Text(
+                            '${u.fullName} (${u.email})',
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        );
+                      }).toList(),
+                      onChanged: (u) => setState(() {
+                        _selectedUser = u;
+                        if (u != null) _userSearchController.text = u.email;
+                      }),
+                    ),
+                    const SizedBox(height: 8),
+                    const Center(
+                      child: Text(
+                        'OR',
+                        style: TextStyle(color: Colors.grey, fontSize: 12),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                  ],
+                  CustomTextField(
+                    controller: _userSearchController,
+                    label: 'User Email or ID',
+                    hint: 'e.g. user@example.com',
+                  ),
                 ],
+                const SizedBox(height: 16),
                 CustomTextField(
-                  controller: _userSearchController,
-                  label: 'User Email or ID',
-                  hint: 'e.g. user@example.com',
+                  controller: _titleController,
+                  label: 'Title',
+                  hint: 'Notification title',
+                ),
+                const SizedBox(height: 12),
+                CustomTextField(
+                  controller: _bodyController,
+                  label: 'Message',
+                  hint: 'Notification message body',
+                  maxLines: 4,
+                ),
+                const SizedBox(height: 24),
+                CustomButton(
+                  label: 'Send Notification',
+                  isLoading: _sending,
+                  onPressed: _send,
                 ),
               ],
-              const SizedBox(height: 16),
-              CustomTextField(controller: _titleController, label: 'Title', hint: 'Notification title'),
-              const SizedBox(height: 12),
-              CustomTextField(controller: _bodyController, label: 'Message', hint: 'Notification message body', maxLines: 4),
-              const SizedBox(height: 24),
-              CustomButton(label: 'Send Notification', isLoading: _sending, onPressed: _send),
-            ],
+            ),
           ),
         ),
       ),
-    ),
-  );
-}
+    );
+  }
 }

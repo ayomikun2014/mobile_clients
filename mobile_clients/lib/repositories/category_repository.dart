@@ -6,7 +6,7 @@ import '../services/supabase_service.dart';
 /// Category listing, seeding, and admin CRUD using Supabase.
 class CategoryRepository {
   CategoryRepository({SupabaseService? supabase})
-      : _supabase = supabase ?? SupabaseService();
+    : _supabase = supabase ?? SupabaseService();
 
   final SupabaseService _supabase;
 
@@ -30,12 +30,12 @@ class CategoryRepository {
           orderByField: 'sort_order',
         )
         .map((list) {
-      var categories = list.map(CategoryModel.fromMap).toList();
-      if (activeOnly) {
-        categories = categories.where((c) => c.isActive).toList();
-      }
-      return categories;
-    });
+          var categories = list.map(CategoryModel.fromMap).toList();
+          if (activeOnly) {
+            categories = categories.where((c) => c.isActive).toList();
+          }
+          return categories;
+        });
   }
 
   Future<CategoryModel?> getById(String id) async {
@@ -67,7 +67,9 @@ class CategoryRepository {
   }
 
   Future<CategoryModel> create(CategoryModel category) async {
-    final id = category.id.isEmpty ? category.name.toLowerCase().replaceAll(' ', '_') : category.id;
+    final id = category.id.isEmpty
+        ? category.name.toLowerCase().replaceAll(' ', '_')
+        : category.id;
     final model = CategoryModel(
       id: id,
       name: category.name,
@@ -87,7 +89,11 @@ class CategoryRepository {
   }
 
   Future<void> updateCategory(CategoryModel category) async {
-    await _supabase.setDoc(AppConfig.categoriesCollection, category.id, category.toMap());
+    await _supabase.setDoc(
+      AppConfig.categoriesCollection,
+      category.id,
+      category.toMap(),
+    );
   }
 
   Future<void> delete(String id) async {
@@ -95,6 +101,8 @@ class CategoryRepository {
   }
 
   Future<void> setActive(String id, bool isActive) async {
-    await _supabase.updateDoc(AppConfig.categoriesCollection, id, {'is_active': isActive});
+    await _supabase.updateDoc(AppConfig.categoriesCollection, id, {
+      'is_active': isActive,
+    });
   }
 }

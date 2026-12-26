@@ -60,14 +60,19 @@ class ProfileScreen extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(client.fullName,
-                                  style:
-                                      Theme.of(context).textTheme.titleLarge),
+                              Text(
+                                client.fullName,
+                                style: Theme.of(context).textTheme.titleLarge,
+                              ),
                               const SizedBox(height: 4),
-                              Text(client.email,
-                                  style: Theme.of(context).textTheme.bodySmall),
-                              Text(client.phone,
-                                  style: Theme.of(context).textTheme.bodySmall),
+                              Text(
+                                client.email,
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                              Text(
+                                client.phone,
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
                             ],
                           ),
                         ),
@@ -83,9 +88,10 @@ class ProfileScreen extends StatelessWidget {
                 const SizedBox(height: 8),
                 if (client.address != null)
                   _InfoCard(
-                      icon: Icons.location_on_outlined,
-                      title: 'Address',
-                      value: client.address!),
+                    icon: Icons.location_on_outlined,
+                    title: 'Address',
+                    value: client.address!,
+                  ),
                 _InfoCard(
                   icon: Icons.calendar_month_outlined,
                   title: 'Total bookings',
@@ -130,8 +136,10 @@ class ProfileScreen extends StatelessWidget {
                           }
                         },
                   icon: const Icon(Icons.logout, color: AppColors.error),
-                  label: const Text('Log out',
-                      style: TextStyle(color: AppColors.error)),
+                  label: const Text(
+                    'Log out',
+                    style: TextStyle(color: AppColors.error),
+                  ),
                 ),
               ],
             ),
@@ -143,8 +151,11 @@ class ProfileScreen extends StatelessWidget {
 }
 
 class _InfoCard extends StatelessWidget {
-  const _InfoCard(
-      {required this.icon, required this.title, required this.value});
+  const _InfoCard({
+    required this.icon,
+    required this.title,
+    required this.value,
+  });
 
   final IconData icon;
   final String title;
@@ -163,8 +174,11 @@ class _InfoCard extends StatelessWidget {
 }
 
 class _MenuTile extends StatelessWidget {
-  const _MenuTile(
-      {required this.icon, required this.title, required this.onTap});
+  const _MenuTile({
+    required this.icon,
+    required this.title,
+    required this.onTap,
+  });
 
   final IconData icon;
   final String title;

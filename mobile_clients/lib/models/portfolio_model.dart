@@ -30,8 +30,9 @@ class PortfolioModel extends Equatable {
 
   /// All images, falling back to the single [imageUrl] for rows saved before
   /// multi-image support existed.
-  List<String> get allImages =>
-      imageUrls.isNotEmpty ? imageUrls : (imageUrl.isEmpty ? const [] : [imageUrl]);
+  List<String> get allImages => imageUrls.isNotEmpty
+      ? imageUrls
+      : (imageUrl.isEmpty ? const [] : [imageUrl]);
 
   bool get hasMultipleImages => allImages.length > 1;
 
@@ -41,9 +42,9 @@ class PortfolioModel extends Equatable {
         : (map['id'] ?? map['uid'] ?? '').toString();
 
     final single = (map['image_url'] ?? map['imageUrl'] as String?) ?? '';
-    final many = List<String>.from(map['image_urls'] ?? map['imageUrls'] ?? const [])
-        .where((u) => u.isNotEmpty)
-        .toList();
+    final many = List<String>.from(
+      map['image_urls'] ?? map['imageUrls'] ?? const [],
+    ).where((u) => u.isNotEmpty).toList();
 
     return PortfolioModel(
       id: docId,
@@ -52,7 +53,9 @@ class PortfolioModel extends Equatable {
       description: map['description'] as String? ?? '',
       imageUrl: single,
       // Older rows only have the single column — treat it as a one-image set.
-      imageUrls: many.isNotEmpty ? many : (single.isEmpty ? const [] : [single]),
+      imageUrls: many.isNotEmpty
+          ? many
+          : (single.isEmpty ? const [] : [single]),
       categoryId: (map['category_id'] ?? map['categoryId']) as String?,
       createdAt: _parseDate(map['created_at'] ?? map['createdAt']),
     );
@@ -156,16 +159,19 @@ class ActivityLogModel extends Equatable {
         ? id
         : (map['id'] ?? '').toString();
 
-    final details = (map['details'] as Map?)?.cast<String, dynamic>() ?? const {};
+    final details =
+        (map['details'] as Map?)?.cast<String, dynamic>() ?? const {};
 
     return ActivityLogModel(
       id: docId,
       actorId: (map['user_id'] ?? map['actorId'] as String?) ?? '',
       actorName: (details['actorName'] ?? map['actor_name'] as String?) ?? '',
       action: map['action'] as String? ?? '',
-      targetType: (details['targetType'] ?? map['target_type'] as String?) ?? '',
+      targetType:
+          (details['targetType'] ?? map['target_type'] as String?) ?? '',
       targetId: (details['targetId'] ?? map['target_id']) as String?,
-      description: (details['description'] ?? map['description'] as String?) ?? '',
+      description:
+          (details['description'] ?? map['description'] as String?) ?? '',
       createdAt: _parseDate(map['created_at'] ?? map['createdAt']),
     );
   }

@@ -132,8 +132,9 @@ class FullScreenImageViewer extends StatefulWidget {
 }
 
 class _FullScreenImageViewerState extends State<FullScreenImageViewer> {
-  late final PageController _controller =
-      PageController(initialPage: widget.initialIndex);
+  late final PageController _controller = PageController(
+    initialPage: widget.initialIndex,
+  );
   late int _index = widget.initialIndex;
 
   @override
@@ -151,8 +152,10 @@ class _FullScreenImageViewerState extends State<FullScreenImageViewer> {
         foregroundColor: Colors.white,
         elevation: 0,
         title: widget.urls.length > 1
-            ? Text('${_index + 1} of ${widget.urls.length}',
-                style: const TextStyle(fontSize: 15))
+            ? Text(
+                '${_index + 1} of ${widget.urls.length}',
+                style: const TextStyle(fontSize: 15),
+              )
             : null,
       ),
       body: PhotoViewGallery.builder(
@@ -164,8 +167,9 @@ class _FullScreenImageViewerState extends State<FullScreenImageViewer> {
             const Center(child: CircularProgressIndicator()),
         builder: (_, i) => PhotoViewGalleryPageOptions(
           imageProvider: CachedNetworkImageProvider(widget.urls[i]),
-          heroAttributes:
-              PhotoViewHeroAttributes(tag: '${widget.heroPrefix}-$i'),
+          heroAttributes: PhotoViewHeroAttributes(
+            tag: '${widget.heroPrefix}-$i',
+          ),
           minScale: PhotoViewComputedScale.contained,
           maxScale: PhotoViewComputedScale.covered * 3,
         ),
@@ -231,8 +235,10 @@ class ImageGalleryDialog extends StatelessWidget {
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
                       if (subtitle != null && subtitle!.isNotEmpty)
-                        Text(subtitle!,
-                            style: Theme.of(context).textTheme.bodySmall),
+                        Text(
+                          subtitle!,
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
                     ],
                   ),
                 ),

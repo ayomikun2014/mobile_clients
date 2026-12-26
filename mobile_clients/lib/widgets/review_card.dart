@@ -99,9 +99,16 @@ class ReviewCard extends StatelessWidget {
                           value: 'report',
                           child: Row(
                             children: [
-                              Icon(Icons.flag_outlined, size: 18, color: AppColors.error),
+                              Icon(
+                                Icons.flag_outlined,
+                                size: 18,
+                                color: AppColors.error,
+                              ),
                               SizedBox(width: 8),
-                              Text('Report', style: TextStyle(color: AppColors.error)),
+                              Text(
+                                'Report',
+                                style: TextStyle(color: AppColors.error),
+                              ),
                             ],
                           ),
                         ),

@@ -92,7 +92,9 @@ class _CustomTextFieldState extends State<CustomTextField> {
             suffixIcon: widget.enableObscureToggle
                 ? IconButton(
                     icon: Icon(
-                      _obscured ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                      _obscured
+                          ? Icons.visibility_off_outlined
+                          : Icons.visibility_outlined,
                       color: AppColors.lightTextSecondary,
                       size: 22,
                     ),

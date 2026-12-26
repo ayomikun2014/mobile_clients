@@ -12,8 +12,8 @@ import '../utils/error_messages.dart';
 /// Authentication state and profile management for the app shell.
 class AuthProvider extends ChangeNotifier {
   AuthProvider({AuthRepository? repository, NotificationService? notifications})
-      : _repository = repository ?? AuthRepository(),
-        _notifications = notifications ?? NotificationService() {
+    : _repository = repository ?? AuthRepository(),
+      _notifications = notifications ?? NotificationService() {
     _init();
   }
 
@@ -31,6 +31,7 @@ class AuthProvider extends ChangeNotifier {
   void _markResolved() {
     if (!_firstResolution.isCompleted) _firstResolution.complete();
   }
+
   StreamSubscription<UserModel?>? _userSubscription;
   StreamSubscription<UserModel?>? _liveUserSub;
   StreamSubscription<ArtisanModel?>? _liveArtisanSub;
@@ -91,22 +92,25 @@ class AuthProvider extends ChangeNotifier {
 
   void _listenUserLive(String uid) {
     _liveUserSub?.cancel();
-    _liveUserSub = _repository.streamUser(uid).listen(
-      (updatedUser) async {
-        if (updatedUser != null) {
-          final changedStatus = _user?.isSuspended != updatedUser.isSuspended ||
-              _user?.isActive != updatedUser.isActive;
-          _user = updatedUser;
-          if (changedStatus) {
-            await _loadRoleProfile(updatedUser);
-          }
-          notifyListeners();
-        }
-      },
-      onError: (Object e) {
-        debugPrint('Live user stream error: $e');
-      },
-    );
+    _liveUserSub = _repository
+        .streamUser(uid)
+        .listen(
+          (updatedUser) async {
+            if (updatedUser != null) {
+              final changedStatus =
+                  _user?.isSuspended != updatedUser.isSuspended ||
+                  _user?.isActive != updatedUser.isActive;
+              _user = updatedUser;
+              if (changedStatus) {
+                await _loadRoleProfile(updatedUser);
+              }
+              notifyListeners();
+            }
+          },
+          onError: (Object e) {
+            debugPrint('Live user stream error: $e');
+          },
+        );
   }
 
   Future<void> _loadRoleProfile(UserModel user) async {
@@ -127,17 +131,19 @@ class AuthProvider extends ChangeNotifier {
 
   void _listenArtisanLive(String uid) {
     _liveArtisanSub?.cancel();
-    _liveArtisanSub = _repository.streamArtisanProfile(uid).listen(
-      (updatedArtisan) {
-        if (updatedArtisan != null) {
-          _artisanProfile = updatedArtisan;
-          notifyListeners();
-        }
-      },
-      onError: (Object e) {
-        debugPrint('Live artisan stream error: $e');
-      },
-    );
+    _liveArtisanSub = _repository
+        .streamArtisanProfile(uid)
+        .listen(
+          (updatedArtisan) {
+            if (updatedArtisan != null) {
+              _artisanProfile = updatedArtisan;
+              notifyListeners();
+            }
+          },
+          onError: (Object e) {
+            debugPrint('Live artisan stream error: $e');
+          },
+        );
   }
 
   Future<bool> login(String email, String password) async {

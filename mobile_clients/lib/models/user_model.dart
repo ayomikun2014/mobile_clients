@@ -46,7 +46,8 @@ class UserModel extends Equatable {
       photoUrl: (map['photo_url'] ?? map['photoUrl']) as String?,
       fcmToken: (map['fcm_token'] ?? map['fcmToken']) as String?,
       isActive: (map['is_active'] ?? map['isActive']) as bool? ?? true,
-      isSuspended: (map['is_suspended'] ?? map['isSuspended']) as bool? ?? false,
+      isSuspended:
+          (map['is_suspended'] ?? map['isSuspended']) as bool? ?? false,
       createdAt: _parseDate(map['created_at'] ?? map['createdAt']),
       updatedAt: _parseDate(map['updated_at'] ?? map['updatedAt']),
     );
@@ -105,13 +106,13 @@ class UserModel extends Equatable {
 
   @override
   List<Object?> get props => [
-        uid,
-        email,
-        fullName,
-        phone,
-        role,
-        photoUrl,
-        isActive,
-        isSuspended,
-      ];
+    uid,
+    email,
+    fullName,
+    phone,
+    role,
+    photoUrl,
+    isActive,
+    isSuspended,
+  ];
 }

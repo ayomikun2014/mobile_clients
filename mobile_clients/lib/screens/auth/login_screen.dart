@@ -83,7 +83,8 @@ class _LoginScreenState extends State<LoginScreen> {
           children: [
             const AuthBrandedHeader(
               title: 'Welcome back',
-              subtitle: 'Sign in to book services or manage your artisan profile.',
+              subtitle:
+                  'Sign in to book services or manage your artisan profile.',
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(24, 28, 24, 24),

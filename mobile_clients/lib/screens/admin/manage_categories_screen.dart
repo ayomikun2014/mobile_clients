@@ -30,17 +30,22 @@ class _ManageCategoriesScreenState extends State<ManageCategoriesScreen> {
     final admin = context.read<AdminProvider>();
     final ok = await admin.seedCategories();
     if (mounted)
-      Helpers.showSnack(context,
-          ok ? 'Default categories seeded' : admin.errorMessage ?? 'Failed',
-          isSuccess: ok, isError: !ok);
+      Helpers.showSnack(
+        context,
+        ok ? 'Default categories seeded' : admin.errorMessage ?? 'Failed',
+        isSuccess: ok,
+        isError: !ok,
+      );
   }
 
   Future<void> _showEditor([CategoryModel? existing]) async {
     final nameController = TextEditingController(text: existing?.name ?? '');
-    final iconController =
-        TextEditingController(text: existing?.icon ?? 'handyman');
-    final descController =
-        TextEditingController(text: existing?.description ?? '');
+    final iconController = TextEditingController(
+      text: existing?.icon ?? 'handyman',
+    );
+    final descController = TextEditingController(
+      text: existing?.description ?? '',
+    );
     var isActive = existing?.isActive ?? true;
 
     final save = await showDialog<bool>(
@@ -57,9 +62,10 @@ class _ManageCategoriesScreenState extends State<ManageCategoriesScreen> {
                 CustomTextField(controller: iconController, label: 'Icon key'),
                 const SizedBox(height: 8),
                 CustomTextField(
-                    controller: descController,
-                    label: 'Description',
-                    maxLines: 2),
+                  controller: descController,
+                  label: 'Description',
+                  maxLines: 2,
+                ),
                 SwitchListTile(
                   title: const Text('Active'),
                   value: isActive,
@@ -70,11 +76,13 @@ class _ManageCategoriesScreenState extends State<ManageCategoriesScreen> {
           ),
           actions: [
             TextButton(
-                onPressed: () => Navigator.pop(ctx, false),
-                child: const Text('Cancel')),
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('Cancel'),
+            ),
             ElevatedButton(
-                onPressed: () => Navigator.pop(ctx, true),
-                child: const Text('Save')),
+              onPressed: () => Navigator.pop(ctx, true),
+              child: const Text('Save'),
+            ),
           ],
         ),
       ),
@@ -90,14 +98,16 @@ class _ManageCategoriesScreenState extends State<ManageCategoriesScreen> {
     final admin = context.read<AdminProvider>();
     bool ok;
     if (existing == null) {
-      ok = await admin.createCategory(CategoryModel(
-        id: const Uuid().v4(),
-        name: nameController.text.trim(),
-        icon: iconController.text.trim(),
-        description: descController.text.trim(),
-        isActive: isActive,
-        createdAt: DateTime.now(),
-      ));
+      ok = await admin.createCategory(
+        CategoryModel(
+          id: const Uuid().v4(),
+          name: nameController.text.trim(),
+          icon: iconController.text.trim(),
+          description: descController.text.trim(),
+          isActive: isActive,
+          createdAt: DateTime.now(),
+        ),
+      );
     } else {
       ok = await admin.updateCategory(existing.id, {
         'name': nameController.text.trim(),
@@ -112,8 +122,12 @@ class _ManageCategoriesScreenState extends State<ManageCategoriesScreen> {
     descController.dispose();
 
     if (mounted)
-      Helpers.showSnack(context, ok ? 'Saved' : admin.errorMessage ?? 'Failed',
-          isSuccess: ok, isError: !ok);
+      Helpers.showSnack(
+        context,
+        ok ? 'Saved' : admin.errorMessage ?? 'Failed',
+        isSuccess: ok,
+        isError: !ok,
+      );
   }
 
   @override
@@ -128,11 +142,13 @@ class _ManageCategoriesScreenState extends State<ManageCategoriesScreen> {
               title: const Text('Categories'),
               actions: [
                 TextButton(
-                    onPressed: _seedDefaults,
-                    child: const Text('Seed Defaults')),
+                  onPressed: _seedDefaults,
+                  child: const Text('Seed Defaults'),
+                ),
                 IconButton(
-                    onPressed: () => _showEditor(),
-                    icon: const Icon(Icons.add)),
+                  onPressed: () => _showEditor(),
+                  icon: const Icon(Icons.add),
+                ),
               ],
             ),
             drawer: const AdminDrawer(selected: AppRoutes.manageCategories),
@@ -158,30 +174,38 @@ class _ManageCategoriesScreenState extends State<ManageCategoriesScreen> {
                                   await _showEditor(cat);
                                 } else if (action == 'delete') {
                                   final confirm =
-                                      await Helpers.showConfirmDialog(context,
-                                          title: 'Delete',
-                                          message: 'Delete ${cat.name}?',
-                                          confirmLabel: 'Delete',
-                                          isDestructive: true);
+                                      await Helpers.showConfirmDialog(
+                                        context,
+                                        title: 'Delete',
+                                        message: 'Delete ${cat.name}?',
+                                        confirmLabel: 'Delete',
+                                        isDestructive: true,
+                                      );
                                   if (confirm && context.mounted) {
-                                    final ok =
-                                        await admin.deleteCategory(cat.id);
+                                    final ok = await admin.deleteCategory(
+                                      cat.id,
+                                    );
                                     if (context.mounted)
                                       Helpers.showSnack(
-                                          context,
-                                          ok
-                                              ? 'Deleted'
-                                              : admin.errorMessage ?? 'Failed',
-                                          isSuccess: ok,
-                                          isError: !ok);
+                                        context,
+                                        ok
+                                            ? 'Deleted'
+                                            : admin.errorMessage ?? 'Failed',
+                                        isSuccess: ok,
+                                        isError: !ok,
+                                      );
                                   }
                                 }
                               },
                               itemBuilder: (_) => [
                                 const PopupMenuItem(
-                                    value: 'edit', child: Text('Edit')),
+                                  value: 'edit',
+                                  child: Text('Edit'),
+                                ),
                                 const PopupMenuItem(
-                                    value: 'delete', child: Text('Delete')),
+                                  value: 'delete',
+                                  child: Text('Delete'),
+                                ),
                               ],
                             ),
                           ),
@@ -190,7 +214,9 @@ class _ManageCategoriesScreenState extends State<ManageCategoriesScreen> {
                     ),
                   ),
             floatingActionButton: FloatingActionButton(
-                onPressed: () => _showEditor(), child: const Icon(Icons.add)),
+              onPressed: () => _showEditor(),
+              child: const Icon(Icons.add),
+            ),
           );
         },
       ),

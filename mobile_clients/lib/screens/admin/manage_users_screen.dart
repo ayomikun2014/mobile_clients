@@ -50,28 +50,34 @@ class _ManageUsersScreenState extends State<ManageUsersScreen> {
                   child: Row(
                     children: [
                       FilterChip(
-                        label: Text('All',
-                            style: TextStyle(
-                                color: _filter == 'all' ? Colors.white : null)),
+                        label: Text(
+                          'All',
+                          style: TextStyle(
+                            color: _filter == 'all' ? Colors.white : null,
+                          ),
+                        ),
                         selected: _filter == 'all',
                         onSelected: (_) => setState(() => _filter = 'all'),
                       ),
                       const SizedBox(width: 8),
                       FilterChip(
-                        label: Text('Active',
-                            style: TextStyle(
-                                color:
-                                    _filter == 'active' ? Colors.white : null)),
+                        label: Text(
+                          'Active',
+                          style: TextStyle(
+                            color: _filter == 'active' ? Colors.white : null,
+                          ),
+                        ),
                         selected: _filter == 'active',
                         onSelected: (_) => setState(() => _filter = 'active'),
                       ),
                       const SizedBox(width: 8),
                       FilterChip(
-                        label: Text('Suspended',
-                            style: TextStyle(
-                                color: _filter == 'suspended'
-                                    ? Colors.white
-                                    : null)),
+                        label: Text(
+                          'Suspended',
+                          style: TextStyle(
+                            color: _filter == 'suspended' ? Colors.white : null,
+                          ),
+                        ),
                         selected: _filter == 'suspended',
                         onSelected: (_) =>
                             setState(() => _filter = 'suspended'),
@@ -85,12 +91,16 @@ class _ManageUsersScreenState extends State<ManageUsersScreen> {
                       : RefreshIndicator(
                           onRefresh: () => admin.loadUsers(),
                           child: users.isEmpty
-                              ? ListView(children: const [
-                                  SizedBox(
+                              ? ListView(
+                                  children: const [
+                                    SizedBox(
                                       height: 120,
                                       child: Center(
-                                          child: Text('No clients found')))
-                                ])
+                                        child: Text('No clients found'),
+                                      ),
+                                    ),
+                                  ],
+                                )
                               : ListView.separated(
                                   padding: const EdgeInsets.all(16),
                                   itemCount: users.length,
@@ -102,7 +112,8 @@ class _ManageUsersScreenState extends State<ManageUsersScreen> {
                                       child: ListTile(
                                         title: Text(user.fullName),
                                         subtitle: Text(
-                                            '${user.email}\n${user.phone}'),
+                                          '${user.email}\n${user.phone}',
+                                        ),
                                         isThreeLine: true,
                                         trailing: Row(
                                           mainAxisSize: MainAxisSize.min,
@@ -116,22 +127,26 @@ class _ManageUsersScreenState extends State<ManageUsersScreen> {
                                             PopupMenuButton<String>(
                                               onSelected: (action) =>
                                                   _handleAction(
-                                                      context,
-                                                      user.uid,
-                                                      action,
-                                                      user.isSuspended),
+                                                    context,
+                                                    user.uid,
+                                                    action,
+                                                    user.isSuspended,
+                                                  ),
                                               itemBuilder: (_) => [
                                                 if (user.isSuspended)
                                                   const PopupMenuItem(
-                                                      value: 'activate',
-                                                      child: Text('Activate'))
+                                                    value: 'activate',
+                                                    child: Text('Activate'),
+                                                  )
                                                 else
                                                   const PopupMenuItem(
-                                                      value: 'suspend',
-                                                      child: Text('Suspend')),
+                                                    value: 'suspend',
+                                                    child: Text('Suspend'),
+                                                  ),
                                                 const PopupMenuItem(
-                                                    value: 'delete',
-                                                    child: Text('Delete')),
+                                                  value: 'delete',
+                                                  child: Text('Delete'),
+                                                ),
                                               ],
                                             ),
                                           ],
@@ -151,36 +166,57 @@ class _ManageUsersScreenState extends State<ManageUsersScreen> {
   }
 
   Future<void> _handleAction(
-      BuildContext context, String uid, String action, bool isSuspended) async {
+    BuildContext context,
+    String uid,
+    String action,
+    bool isSuspended,
+  ) async {
     final auth = context.read<AuthProvider>();
     final admin = context.read<AdminProvider>();
 
     if (action == 'delete') {
-      final confirm = await Helpers.showConfirmDialog(context,
-          title: 'Delete User',
-          message: 'Permanently delete this user?',
-          confirmLabel: 'Delete',
-          isDestructive: true);
+      final confirm = await Helpers.showConfirmDialog(
+        context,
+        title: 'Delete User',
+        message: 'Permanently delete this user?',
+        confirmLabel: 'Delete',
+        isDestructive: true,
+      );
       if (!confirm) return;
-      final ok = await admin.deleteUser(uid,
-          adminId: auth.user!.uid, adminName: auth.user!.fullName);
+      final ok = await admin.deleteUser(
+        uid,
+        adminId: auth.user!.uid,
+        adminName: auth.user!.fullName,
+      );
       if (context.mounted)
         Helpers.showSnack(
-            context, ok ? 'User deleted' : admin.errorMessage ?? 'Failed',
-            isSuccess: ok, isError: !ok);
+          context,
+          ok ? 'User deleted' : admin.errorMessage ?? 'Failed',
+          isSuccess: ok,
+          isError: !ok,
+        );
       return;
     }
 
     final ok = isSuspended || action == 'activate'
-        ? await admin.activateUser(uid,
-            adminId: auth.user!.uid, adminName: auth.user!.fullName)
-        : await admin.suspendUser(uid,
-            adminId: auth.user!.uid, adminName: auth.user!.fullName);
+        ? await admin.activateUser(
+            uid,
+            adminId: auth.user!.uid,
+            adminName: auth.user!.fullName,
+          )
+        : await admin.suspendUser(
+            uid,
+            adminId: auth.user!.uid,
+            adminName: auth.user!.fullName,
+          );
 
     if (context.mounted) {
       Helpers.showSnack(
-          context, ok ? 'Updated' : admin.errorMessage ?? 'Failed',
-          isSuccess: ok, isError: !ok);
+        context,
+        ok ? 'Updated' : admin.errorMessage ?? 'Failed',
+        isSuccess: ok,
+        isError: !ok,
+      );
       await admin.loadUsers();
     }
   }

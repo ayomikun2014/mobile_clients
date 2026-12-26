@@ -55,9 +55,9 @@ class _ArtisanDetailsScreenState extends State<ArtisanDetailsScreen> {
       return;
     }
     final fav = await context.read<FavoriteProvider>().isFavorite(
-          clientId: auth.user!.uid,
-          artisanId: widget.artisanId,
-        );
+      clientId: auth.user!.uid,
+      artisanId: widget.artisanId,
+    );
     if (mounted) {
       setState(() {
         _isFavorite = fav;
@@ -70,9 +70,9 @@ class _ArtisanDetailsScreenState extends State<ArtisanDetailsScreen> {
     final auth = context.read<AuthProvider>();
     if (auth.user == null) return;
     final result = await context.read<FavoriteProvider>().toggleFavorite(
-          clientId: auth.user!.uid,
-          artisanId: artisan.uid,
-        );
+      clientId: auth.user!.uid,
+      artisanId: artisan.uid,
+    );
     if (mounted) setState(() => _isFavorite = result);
   }
 
@@ -107,7 +107,9 @@ class _ArtisanDetailsScreenState extends State<ArtisanDetailsScreen> {
         ),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(ctx), child: const Text('Close')),
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Close'),
+          ),
           ElevatedButton(
             onPressed: () {
               Share.share(
@@ -149,8 +151,8 @@ class _ArtisanDetailsScreenState extends State<ArtisanDetailsScreen> {
           body: loading
               ? const Center(child: CircularProgressIndicator())
               : artisan == null
-                  ? const EmptyStateFallback()
-                  : _buildContent(artisan),
+              ? const EmptyStateFallback()
+              : _buildContent(artisan),
         );
       },
     );
@@ -158,7 +160,8 @@ class _ArtisanDetailsScreenState extends State<ArtisanDetailsScreen> {
 
   Widget _buildContent(ArtisanModel artisan) {
     final theme = Theme.of(context);
-    final heroPhoto = artisan.photoUrl ??
+    final heroPhoto =
+        artisan.photoUrl ??
         (artisan.portfolioUrls.isNotEmpty ? artisan.portfolioUrls.first : null);
 
     return Stack(
@@ -222,8 +225,10 @@ class _ArtisanDetailsScreenState extends State<ArtisanDetailsScreen> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(artisan.businessName,
-                                    style: theme.textTheme.headlineMedium),
+                                Text(
+                                  artisan.businessName,
+                                  style: theme.textTheme.headlineMedium,
+                                ),
                                 const SizedBox(height: 4),
                                 Text(
                                   artisan.trade,
@@ -248,12 +253,14 @@ class _ArtisanDetailsScreenState extends State<ArtisanDetailsScreen> {
                         label: '${artisan.yearsOfExperience} years experience',
                       ),
                       _InfoRow(
-                          icon: Icons.payments_outlined,
-                          label: artisan.priceRangeLabel),
+                        icon: Icons.payments_outlined,
+                        label: artisan.priceRangeLabel,
+                      ),
                       if (artisan.city != null)
                         _InfoRow(
-                            icon: Icons.location_on_outlined,
-                            label: artisan.city!),
+                          icon: Icons.location_on_outlined,
+                          label: artisan.city!,
+                        ),
                       const SizedBox(height: 16),
                       if (artisan.skills.isNotEmpty) ...[
                         Text('Skills', style: theme.textTheme.titleMedium),
@@ -262,9 +269,12 @@ class _ArtisanDetailsScreenState extends State<ArtisanDetailsScreen> {
                           spacing: 8,
                           runSpacing: 8,
                           children: artisan.skills
-                              .map((s) => Chip(
+                              .map(
+                                (s) => Chip(
                                   label: Text(s),
-                                  visualDensity: VisualDensity.compact))
+                                  visualDensity: VisualDensity.compact,
+                                ),
+                              )
                               .toList(),
                         ),
                         const SizedBox(height: 16),
@@ -272,8 +282,10 @@ class _ArtisanDetailsScreenState extends State<ArtisanDetailsScreen> {
                       if (artisan.serviceDescription.isNotEmpty) ...[
                         Text('About', style: theme.textTheme.titleMedium),
                         const SizedBox(height: 8),
-                        Text(artisan.serviceDescription,
-                            style: theme.textTheme.bodyMedium),
+                        Text(
+                          artisan.serviceDescription,
+                          style: theme.textTheme.bodyMedium,
+                        ),
                         const SizedBox(height: 16),
                       ],
                       _RatingBreakdown(breakdown: artisan.ratingBreakdown),
@@ -282,13 +294,18 @@ class _ArtisanDetailsScreenState extends State<ArtisanDetailsScreen> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text('Portfolio',
-                                style: theme.textTheme.titleMedium),
+                            Text(
+                              'Portfolio',
+                              style: theme.textTheme.titleMedium,
+                            ),
                             TextButton.icon(
-                              icon: const Icon(Icons.collections_rounded,
-                                  size: 18),
-                              label:
-                                  Text('View all (${artisan.portfolioUrls.length})'),
+                              icon: const Icon(
+                                Icons.collections_rounded,
+                                size: 18,
+                              ),
+                              label: Text(
+                                'View all (${artisan.portfolioUrls.length})',
+                              ),
                               onPressed: () => ImageGalleryDialog.open(
                                 context,
                                 urls: artisan.portfolioUrls,
@@ -413,7 +430,10 @@ class SectionReviewsPreview extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                     leading: RatingDisplay(
-                        rating: r.rating, size: 12, showValue: false),
+                      rating: r.rating,
+                      size: 12,
+                      showValue: false,
+                    ),
                   ),
                 ),
               ),
@@ -437,8 +457,10 @@ class _RatingBreakdown extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Rating breakdown',
-            style: Theme.of(context).textTheme.titleMedium),
+        Text(
+          'Rating breakdown',
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
         const SizedBox(height: 8),
         ...List.generate(5, (i) {
           final star = 5 - i;
@@ -481,8 +503,11 @@ class _HeroFallback extends StatelessWidget {
     return Container(
       decoration: const BoxDecoration(gradient: AppColors.heroGradient),
       alignment: Alignment.center,
-      child: Icon(Icons.handyman_rounded,
-          size: 80, color: Colors.white.withValues(alpha: 0.5)),
+      child: Icon(
+        Icons.handyman_rounded,
+        size: 80,
+        color: Colors.white.withValues(alpha: 0.5),
+      ),
     );
   }
 }
@@ -504,8 +529,11 @@ class _AvailabilityChip extends StatelessWidget {
       ),
       child: Text(
         isAvailable ? 'Available' : 'Unavailable',
-        style:
-            TextStyle(color: color, fontWeight: FontWeight.w600, fontSize: 12),
+        style: TextStyle(
+          color: color,
+          fontWeight: FontWeight.w600,
+          fontSize: 12,
+        ),
       ),
     );
   }
@@ -526,8 +554,8 @@ class _InfoRow extends StatelessWidget {
           Icon(icon, size: 18, color: AppColors.primary),
           const SizedBox(width: 8),
           Expanded(
-              child:
-                  Text(label, style: Theme.of(context).textTheme.bodyMedium)),
+            child: Text(label, style: Theme.of(context).textTheme.bodyMedium),
+          ),
         ],
       ),
     );

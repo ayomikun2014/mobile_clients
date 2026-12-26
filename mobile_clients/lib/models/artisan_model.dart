@@ -103,7 +103,10 @@ class ArtisanModel extends Equatable {
     final docId = (id != null && id.isNotEmpty)
         ? id
         : (map['id'] ?? map['uid'] ?? '').toString();
-    final breakdown = (map['rating_breakdown'] ?? map['ratingBreakdown']) as Map<String, dynamic>? ?? {};
+    final breakdown =
+        (map['rating_breakdown'] ?? map['ratingBreakdown'])
+            as Map<String, dynamic>? ??
+        {};
 
     return ArtisanModel(
       uid: docId,
@@ -111,16 +114,27 @@ class ArtisanModel extends Equatable {
       email: map['email'] as String? ?? '',
       phone: map['phone'] as String? ?? '',
       photoUrl: (map['photo_url'] ?? map['photoUrl']) as String?,
-      businessName: (map['business_name'] ?? map['businessName'] as String?) ?? '',
+      businessName:
+          (map['business_name'] ?? map['businessName'] as String?) ?? '',
       trade: map['trade'] as String? ?? '',
       categoryId: (map['category_id'] ?? map['categoryId'] as String?) ?? '',
-      serviceDescription: (map['service_description'] ?? map['serviceDescription'] as String?) ?? '',
+      serviceDescription:
+          (map['service_description'] ??
+              map['serviceDescription'] as String?) ??
+          '',
       skills: List<String>.from(map['skills'] ?? []),
-      serviceCategories: List<String>.from(map['service_categories'] ?? map['serviceCategories'] ?? []),
+      serviceCategories: List<String>.from(
+        map['service_categories'] ?? map['serviceCategories'] ?? [],
+      ),
       certifications: List<String>.from(map['certifications'] ?? []),
-      operatingAreas: List<String>.from(map['operating_areas'] ?? map['operatingAreas'] ?? []),
-      portfolioUrls: List<String>.from(map['portfolio_urls'] ?? map['portfolioUrls'] ?? []),
-      yearsOfExperience: (map['years_of_experience'] ?? map['yearsOfExperience']) as int? ?? 0,
+      operatingAreas: List<String>.from(
+        map['operating_areas'] ?? map['operatingAreas'] ?? [],
+      ),
+      portfolioUrls: List<String>.from(
+        map['portfolio_urls'] ?? map['portfolioUrls'] ?? [],
+      ),
+      yearsOfExperience:
+          (map['years_of_experience'] ?? map['yearsOfExperience']) as int? ?? 0,
       minPrice: (map['min_price'] ?? map['minPrice'] as num?)?.toDouble(),
       maxPrice: (map['max_price'] ?? map['maxPrice'] as num?)?.toDouble(),
       address: map['address'] as String?,
@@ -128,14 +142,21 @@ class ArtisanModel extends Equatable {
       state: map['state'] as String?,
       latitude: (map['latitude'] as num?)?.toDouble(),
       longitude: (map['longitude'] as num?)?.toDouble(),
-      averageRating: (map['rating_avg'] ?? map['averageRating'] as num?)?.toDouble() ?? 0,
+      averageRating:
+          (map['rating_avg'] ?? map['averageRating'] as num?)?.toDouble() ?? 0,
       totalReviews: (map['rating_count'] ?? map['totalReviews']) as int? ?? 0,
-      totalBookings: (map['total_bookings'] ?? map['totalBookings']) as int? ?? 0,
-      completedBookings: (map['completed_bookings'] ?? map['completedBookings']) as int? ?? 0,
-      totalEarnings: (map['total_earnings'] ?? map['totalEarnings'] as num?)?.toDouble() ?? 0,
+      totalBookings:
+          (map['total_bookings'] ?? map['totalBookings']) as int? ?? 0,
+      completedBookings:
+          (map['completed_bookings'] ?? map['completedBookings']) as int? ?? 0,
+      totalEarnings:
+          (map['total_earnings'] ?? map['totalEarnings'] as num?)?.toDouble() ??
+          0,
       status: map['status'] as String? ?? 'pending',
       isAvailable: (map['is_available'] ?? map['isAvailable']) as bool? ?? true,
-      acceptsEmergency: (map['accepts_emergency'] ?? map['acceptsEmergency']) as bool? ?? false,
+      acceptsEmergency:
+          (map['accepts_emergency'] ?? map['acceptsEmergency']) as bool? ??
+          false,
       ratingBreakdown: {
         '1': breakdown['1'] as int? ?? 0,
         '2': breakdown['2'] as int? ?? 0,
@@ -145,7 +166,8 @@ class ArtisanModel extends Equatable {
       },
       bankName: (map['bank_name'] ?? map['bankName']) as String? ?? '',
       bankAccountNumber:
-          (map['bank_account_number'] ?? map['bankAccountNumber']) as String? ?? '',
+          (map['bank_account_number'] ?? map['bankAccountNumber']) as String? ??
+          '',
       bankAccountName:
           (map['bank_account_name'] ?? map['bankAccountName']) as String? ?? '',
       createdAt: _parseDate(map['created_at'] ?? map['createdAt']),

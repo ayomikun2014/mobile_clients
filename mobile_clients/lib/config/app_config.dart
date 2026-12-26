@@ -8,9 +8,10 @@ class AppConfig {
   static const String appTagline = 'Connect with trusted local artisans';
   static const String appVersion = '1.0.0';
 
-  /// Supabase credentials — see README.md and docs/SUPABASE_SETUP.md.
-  static const String supabaseUrl = 'https://your-project-ref.supabase.co';
-  static const String supabaseAnonKey = 'your-supabase-publishable-key';
+  static const String supabaseUrl = String.fromEnvironment('SUPABASE_URL');
+  static const String supabaseAnonKey = String.fromEnvironment(
+    'SUPABASE_ANON_KEY',
+  );
 
   /// Default search radius in kilometres for nearby artisans.
   static const double defaultSearchRadiusKm = 15.0;

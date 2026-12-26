@@ -8,9 +8,11 @@ import '../services/supabase_service.dart';
 
 /// Chat conversations and messages stored in Supabase.
 class MessageRepository {
-  MessageRepository({SupabaseService? supabase, NotificationService? notifications})
-      : _supabase = supabase ?? SupabaseService(),
-        _notifications = notifications ?? NotificationService();
+  MessageRepository({
+    SupabaseService? supabase,
+    NotificationService? notifications,
+  }) : _supabase = supabase ?? SupabaseService(),
+       _notifications = notifications ?? NotificationService();
 
   final SupabaseService _supabase;
   final NotificationService _notifications;
@@ -29,7 +31,10 @@ class MessageRepository {
     final participants = [currentUserId, otherUserId]..sort();
     final conversationId = participants.join('_');
 
-    final doc = await _supabase.getDoc(AppConfig.conversationsCollection, conversationId);
+    final doc = await _supabase.getDoc(
+      AppConfig.conversationsCollection,
+      conversationId,
+    );
     if (doc != null) {
       return ConversationModel.fromMap(doc, conversationId);
     }
@@ -51,7 +56,11 @@ class MessageRepository {
       bookingId: bookingId,
     );
 
-    await _supabase.setDoc(AppConfig.conversationsCollection, conversationId, conversation.toMap());
+    await _supabase.setDoc(
+      AppConfig.conversationsCollection,
+      conversationId,
+      conversation.toMap(),
+    );
     return conversation;
   }
 
@@ -77,23 +86,36 @@ class MessageRepository {
       createdAt: now,
     );
 
-    await _supabase.setDoc(AppConfig.messagesCollection, messageId, message.toMap());
+    await _supabase.setDoc(
+      AppConfig.messagesCollection,
+      messageId,
+      message.toMap(),
+    );
 
-    final convDoc = await _supabase.getDoc(AppConfig.conversationsCollection, conversationId);
+    final convDoc = await _supabase.getDoc(
+      AppConfig.conversationsCollection,
+      conversationId,
+    );
     if (convDoc != null) {
       final conv = ConversationModel.fromMap(convDoc, conversationId);
       final unread = Map<String, int>.from(conv.unreadCounts);
       unread[receiverId] = (unread[receiverId] ?? 0) + 1;
 
-      final isClient = conv.participantIds.isNotEmpty && conv.participantIds.first == receiverId;
+      final isClient =
+          conv.participantIds.isNotEmpty &&
+          conv.participantIds.first == receiverId;
 
-      await _supabase.updateDoc(AppConfig.conversationsCollection, conversationId, {
-        'last_message': text.isNotEmpty ? text : '[Image]',
-        'last_message_sender_id': senderId,
-        'last_message_time': now.toIso8601String(),
-        if (isClient) 'unread_count_client': unread[receiverId] else 'unread_count_artisan': unread[receiverId],
-        'updated_at': now.toIso8601String(),
-      });
+      await _supabase
+          .updateDoc(AppConfig.conversationsCollection, conversationId, {
+            'last_message': text.isNotEmpty ? text : '[Image]',
+            'last_message_sender_id': senderId,
+            'last_message_time': now.toIso8601String(),
+            if (isClient)
+              'unread_count_client': unread[receiverId]
+            else
+              'unread_count_artisan': unread[receiverId],
+            'updated_at': now.toIso8601String(),
+          });
     }
 
     // Sending a message raised no notification at all, so the recipient got
@@ -119,7 +141,9 @@ class MessageRepository {
   }
 
   Stream<List<ConversationModel>> streamConversationsForUser(String userId) {
-    return _supabase.collectionStream(AppConfig.conversationsCollection).map((list) {
+    return _supabase.collectionStream(AppConfig.conversationsCollection).map((
+      list,
+    ) {
       return list
           .map(ConversationModel.fromMap)
           .where((c) => c.participantIds.contains(userId))
@@ -153,22 +177,33 @@ class MessageRepository {
 
     for (final doc in unread) {
       final msgId = (doc['id'] ?? doc['uid']).toString();
-      await _supabase.updateDoc(AppConfig.messagesCollection, msgId, {'is_read': true});
+      await _supabase.updateDoc(AppConfig.messagesCollection, msgId, {
+        'is_read': true,
+      });
     }
 
-    final convDoc = await _supabase.getDoc(AppConfig.conversationsCollection, conversationId);
+    final convDoc = await _supabase.getDoc(
+      AppConfig.conversationsCollection,
+      conversationId,
+    );
     if (convDoc != null) {
       final conv = ConversationModel.fromMap(convDoc, conversationId);
-      final isClient = conv.participantIds.isNotEmpty && conv.participantIds.first == userId;
+      final isClient =
+          conv.participantIds.isNotEmpty && conv.participantIds.first == userId;
 
-      await _supabase.updateDoc(AppConfig.conversationsCollection, conversationId, {
-        if (isClient) 'unread_count_client': 0 else 'unread_count_artisan': 0,
-      });
+      await _supabase.updateDoc(
+        AppConfig.conversationsCollection,
+        conversationId,
+        {if (isClient) 'unread_count_client': 0 else 'unread_count_artisan': 0},
+      );
     }
   }
 
   Future<ConversationModel?> getConversation(String conversationId) async {
-    final doc = await _supabase.getDoc(AppConfig.conversationsCollection, conversationId);
+    final doc = await _supabase.getDoc(
+      AppConfig.conversationsCollection,
+      conversationId,
+    );
     if (doc == null) return null;
     return ConversationModel.fromMap(doc, conversationId);
   }

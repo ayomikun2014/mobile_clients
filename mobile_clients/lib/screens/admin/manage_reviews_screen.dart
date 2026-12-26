@@ -46,8 +46,9 @@ class _ManageReviewsScreenState extends State<ManageReviewsScreen> {
                       physics: const AlwaysScrollableScrollPhysics(),
                       children: const [
                         SizedBox(
-                            height: 120,
-                            child: Center(child: Text('No reported reviews'))),
+                          height: 120,
+                          child: Center(child: Text('No reported reviews')),
+                        ),
                       ],
                     )
                   : ListView.separated(
@@ -66,20 +67,27 @@ class _ManageReviewsScreenState extends State<ManageReviewsScreen> {
                                 Row(
                                   children: [
                                     Expanded(
-                                        child: Text(review.clientName,
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .titleMedium)),
+                                      child: Text(
+                                        review.clientName,
+                                        style: Theme.of(
+                                          context,
+                                        ).textTheme.titleMedium,
+                                      ),
+                                    ),
                                     RatingDisplay(
-                                        rating: review.rating, compact: true),
+                                      rating: review.rating,
+                                      compact: true,
+                                    ),
                                   ],
                                 ),
                                 const SizedBox(height: 8),
                                 Text(review.comment),
                                 if (review.reportReason != null) ...[
                                   const SizedBox(height: 8),
-                                  Text('Report: ${review.reportReason}',
-                                      style: TextStyle(color: AppColors.error)),
+                                  Text(
+                                    'Report: ${review.reportReason}',
+                                    style: TextStyle(color: AppColors.error),
+                                  ),
                                 ],
                                 const SizedBox(height: 12),
                                 Row(
@@ -98,7 +106,8 @@ class _ManageReviewsScreenState extends State<ManageReviewsScreen> {
                                     const SizedBox(width: 8),
                                     FilledButton(
                                       style: FilledButton.styleFrom(
-                                          backgroundColor: AppColors.error),
+                                        backgroundColor: AppColors.error,
+                                      ),
                                       onPressed: () =>
                                           _delete(context, review.id),
                                       child: const Text('Delete'),
@@ -121,12 +130,18 @@ class _ManageReviewsScreenState extends State<ManageReviewsScreen> {
   Future<void> _dismiss(BuildContext context, String reviewId) async {
     final auth = context.read<AuthProvider>();
     final admin = context.read<AdminProvider>();
-    final ok = await admin.dismissReviewReport(reviewId,
-        adminId: auth.user!.uid, adminName: auth.user!.fullName);
+    final ok = await admin.dismissReviewReport(
+      reviewId,
+      adminId: auth.user!.uid,
+      adminName: auth.user!.fullName,
+    );
     if (context.mounted)
       Helpers.showSnack(
-          context, ok ? 'Report dismissed' : admin.errorMessage ?? 'Failed',
-          isSuccess: ok, isError: !ok);
+        context,
+        ok ? 'Report dismissed' : admin.errorMessage ?? 'Failed',
+        isSuccess: ok,
+        isError: !ok,
+      );
   }
 
   Future<void> _hide(BuildContext context, String reviewId) async {
@@ -136,25 +151,33 @@ class _ManageReviewsScreenState extends State<ManageReviewsScreen> {
       context.read<AdminProvider>().removeReportedReviewLocally(reviewId);
     }
     if (context.mounted)
-      Helpers.showSnack(context,
-          ok ? 'Review hidden' : reviewProvider.errorMessage ?? 'Failed',
-          isSuccess: ok, isError: !ok);
+      Helpers.showSnack(
+        context,
+        ok ? 'Review hidden' : reviewProvider.errorMessage ?? 'Failed',
+        isSuccess: ok,
+        isError: !ok,
+      );
   }
 
   Future<void> _delete(BuildContext context, String reviewId) async {
-    final confirm = await Helpers.showConfirmDialog(context,
-        title: 'Delete Review',
-        message: 'Permanently delete this review?',
-        confirmLabel: 'Delete',
-        isDestructive: true);
+    final confirm = await Helpers.showConfirmDialog(
+      context,
+      title: 'Delete Review',
+      message: 'Permanently delete this review?',
+      confirmLabel: 'Delete',
+      isDestructive: true,
+    );
     if (!confirm || !context.mounted) return;
     final reviewProvider = context.read<ReviewProvider>();
     final ok = await reviewProvider.deleteReview(reviewId);
     if (ok && context.mounted)
       context.read<AdminProvider>().removeReportedReviewLocally(reviewId);
     if (context.mounted)
-      Helpers.showSnack(context,
-          ok ? 'Review deleted' : reviewProvider.errorMessage ?? 'Failed',
-          isSuccess: ok, isError: !ok);
+      Helpers.showSnack(
+        context,
+        ok ? 'Review deleted' : reviewProvider.errorMessage ?? 'Failed',
+        isSuccess: ok,
+        isError: !ok,
+      );
   }
 }

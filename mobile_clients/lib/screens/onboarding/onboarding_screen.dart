@@ -119,7 +119,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           width: 140,
                           height: 140,
                           decoration: BoxDecoration(
-                            color: page.accent.withValues(alpha: isDark ? 0.2 : 0.12),
+                            color: page.accent.withValues(
+                              alpha: isDark ? 0.2 : 0.12,
+                            ),
                             shape: BoxShape.circle,
                           ),
                           child: Icon(page.icon, size: 64, color: page.accent),
@@ -163,7 +165,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         decoration: BoxDecoration(
                           color: isActive
                               ? context.colorScheme.primary
-                              : context.colorScheme.primary.withValues(alpha: 0.25),
+                              : context.colorScheme.primary.withValues(
+                                  alpha: 0.25,
+                                ),
                           borderRadius: BorderRadius.circular(4),
                         ),
                       );

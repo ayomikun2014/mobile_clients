@@ -25,8 +25,9 @@ class BookingCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final displayName =
-        showClientName ? booking.clientName : booking.artisanBusinessName;
+    final displayName = showClientName
+        ? booking.clientName
+        : booking.artisanBusinessName;
 
     return Card(
       clipBehavior: Clip.antiAlias,
@@ -75,10 +76,7 @@ class BookingCard extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          booking.trade,
-                          style: theme.textTheme.titleMedium,
-                        ),
+                        Text(booking.trade, style: theme.textTheme.titleMedium),
                         const SizedBox(height: 2),
                         Text(
                           displayName,
@@ -113,17 +111,15 @@ class BookingCard extends StatelessWidget {
                     color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
                   ),
                   const SizedBox(width: 6),
-                  Text(
-                    booking.preferredTime,
-                    style: theme.textTheme.bodySmall,
-                  ),
+                  Text(booking.preferredTime, style: theme.textTheme.bodySmall),
                 ],
               ),
               if (booking.hasPendingReschedule) ...[
                 const SizedBox(height: 10),
                 _ReschedulePrompt(
                   booking: booking,
-                  needsMyResponse: currentUserId != null &&
+                  needsMyResponse:
+                      currentUserId != null &&
                       booking.awaitingRescheduleResponseFrom(currentUserId!),
                 ),
               ],
@@ -137,8 +133,10 @@ class BookingCard extends StatelessWidget {
 
 /// Inline hint that a new date/time is on the table for this booking.
 class _ReschedulePrompt extends StatelessWidget {
-  const _ReschedulePrompt(
-      {required this.booking, required this.needsMyResponse});
+  const _ReschedulePrompt({
+    required this.booking,
+    required this.needsMyResponse,
+  });
 
   final BookingModel booking;
   final bool needsMyResponse;
@@ -154,19 +152,23 @@ class _ReschedulePrompt extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const Icon(Icons.event_repeat_rounded,
-              size: 15, color: AppColors.warning),
+          const Icon(
+            Icons.event_repeat_rounded,
+            size: 15,
+            color: AppColors.warning,
+          ),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
               needsMyResponse
                   ? 'New time proposed: ${Helpers.formatDate(booking.proposedDate!)} '
-                      'at ${booking.proposedTime} — tap to respond'
+                        'at ${booking.proposedTime} — tap to respond'
                   : 'Reschedule request sent — awaiting response',
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    fontWeight:
-                        needsMyResponse ? FontWeight.w700 : FontWeight.normal,
-                  ),
+                fontWeight: needsMyResponse
+                    ? FontWeight.w700
+                    : FontWeight.normal,
+              ),
             ),
           ),
         ],

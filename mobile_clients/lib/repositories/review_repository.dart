@@ -7,7 +7,7 @@ import '../services/supabase_service.dart';
 /// Review CRUD with artisan rating recalculation using Supabase.
 class ReviewRepository {
   ReviewRepository({SupabaseService? supabase})
-      : _supabase = supabase ?? SupabaseService();
+    : _supabase = supabase ?? SupabaseService();
 
   final SupabaseService _supabase;
   final _uuid = const Uuid();
@@ -110,10 +110,7 @@ class ReviewRepository {
 
   Stream<List<ReviewModel>> streamReportedReviews() {
     return _supabase.collectionStream(AppConfig.reviewsCollection).map((list) {
-      return list
-          .map(ReviewModel.fromMap)
-          .where((r) => r.isReported)
-          .toList()
+      return list.map(ReviewModel.fromMap).where((r) => r.isReported).toList()
         ..sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
     });
   }
@@ -137,7 +134,10 @@ class ReviewRepository {
       filters: [QueryFilter(field: 'artisan_id', isEqualTo: artisanId)],
     );
 
-    final validReviews = list.map(ReviewModel.fromMap).where((r) => !r.isHidden).toList();
+    final validReviews = list
+        .map(ReviewModel.fromMap)
+        .where((r) => !r.isHidden)
+        .toList();
     final count = validReviews.length;
     double avg = 0.0;
 

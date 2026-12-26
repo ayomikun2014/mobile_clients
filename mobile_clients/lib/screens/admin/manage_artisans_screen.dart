@@ -62,50 +62,65 @@ class _ManageArtisansScreenState extends State<ManageArtisansScreen> {
                   child: Row(
                     children: [
                       FilterChip(
-                        label: Text('All',
-                            style: TextStyle(
-                                color: _filter == 'all'
-                                    ? Colors.white
-                                    : AppColors.primary,
-                                fontWeight: FontWeight.w600)),
+                        label: Text(
+                          'All',
+                          style: TextStyle(
+                            color: _filter == 'all'
+                                ? Colors.white
+                                : AppColors.primary,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
                         selected: _filter == 'all',
                         onSelected: (_) => setState(() => _filter = 'all'),
                       ),
                       const SizedBox(width: 8),
                       FilterChip(
-                        label: Text('Pending',
-                            style: TextStyle(
-                                color: _filter == AppConstants.artisanPending
-                                    ? Colors.white
-                                    : AppColors.primary,
-                                fontWeight: FontWeight.w600)),
+                        label: Text(
+                          'Pending',
+                          style: TextStyle(
+                            color: _filter == AppConstants.artisanPending
+                                ? Colors.white
+                                : AppColors.primary,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
                         selected: _filter == AppConstants.artisanPending,
                         onSelected: (_) => setState(
-                            () => _filter = AppConstants.artisanPending),
+                          () => _filter = AppConstants.artisanPending,
+                        ),
                       ),
                       const SizedBox(width: 8),
                       FilterChip(
-                        label: Text('Approved',
-                            style: TextStyle(
-                                color: _filter == AppConstants.artisanApproved
-                                    ? Colors.white
-                                    : AppColors.primary,
-                                fontWeight: FontWeight.w600)),
+                        label: Text(
+                          'Approved',
+                          style: TextStyle(
+                            color: _filter == AppConstants.artisanApproved
+                                ? Colors.white
+                                : AppColors.primary,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
                         selected: _filter == AppConstants.artisanApproved,
                         onSelected: (_) => setState(
-                            () => _filter = AppConstants.artisanApproved),
+                          () => _filter = AppConstants.artisanApproved,
+                        ),
                       ),
                       const SizedBox(width: 8),
                       FilterChip(
-                        label: Text('Suspended',
-                            style: TextStyle(
-                                color: _filter == AppConstants.artisanSuspended
-                                    ? Colors.white
-                                    : AppColors.primary,
-                                fontWeight: FontWeight.w600)),
+                        label: Text(
+                          'Suspended',
+                          style: TextStyle(
+                            color: _filter == AppConstants.artisanSuspended
+                                ? Colors.white
+                                : AppColors.primary,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
                         selected: _filter == AppConstants.artisanSuspended,
                         onSelected: (_) => setState(
-                            () => _filter = AppConstants.artisanSuspended),
+                          () => _filter = AppConstants.artisanSuspended,
+                        ),
                       ),
                     ],
                   ),
@@ -116,12 +131,16 @@ class _ManageArtisansScreenState extends State<ManageArtisansScreen> {
                       : RefreshIndicator(
                           onRefresh: () => admin.loadArtisans(),
                           child: artisans.isEmpty
-                              ? ListView(children: const [
-                                  SizedBox(
+                              ? ListView(
+                                  children: const [
+                                    SizedBox(
                                       height: 120,
                                       child: Center(
-                                          child: Text('No artisans found')))
-                                ])
+                                        child: Text('No artisans found'),
+                                      ),
+                                    ),
+                                  ],
+                                )
                               : ListView.separated(
                                   padding: const EdgeInsets.all(16),
                                   itemCount: artisans.length,
@@ -133,10 +152,12 @@ class _ManageArtisansScreenState extends State<ManageArtisansScreen> {
                                       child: ListTile(
                                         title: Text(artisan.businessName),
                                         subtitle: Text(
-                                            '${artisan.trade} · ${artisan.email}'),
+                                          '${artisan.trade} · ${artisan.email}',
+                                        ),
                                         trailing: StatusBadge(
-                                            status: artisan.status,
-                                            compact: true),
+                                          status: artisan.status,
+                                          compact: true,
+                                        ),
                                         onTap: () =>
                                             _showProfile(context, artisan),
                                         onLongPress: () =>
@@ -165,8 +186,10 @@ class _ManageArtisansScreenState extends State<ManageArtisansScreen> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(artisan.businessName,
-                style: Theme.of(ctx).textTheme.headlineSmall),
+            Text(
+              artisan.businessName,
+              style: Theme.of(ctx).textTheme.headlineSmall,
+            ),
             Text(artisan.trade),
             const SizedBox(height: 8),
             Text(artisan.serviceDescription),
@@ -177,11 +200,12 @@ class _ManageArtisansScreenState extends State<ManageArtisansScreen> {
             Text('Price: ${artisan.priceRangeLabel}'),
             const SizedBox(height: 16),
             FilledButton(
-                onPressed: () {
-                  Navigator.pop(ctx);
-                  _showActions(context, artisan);
-                },
-                child: const Text('Moderation Actions')),
+              onPressed: () {
+                Navigator.pop(ctx);
+                _showActions(context, artisan);
+              },
+              child: const Text('Moderation Actions'),
+            ),
           ],
         ),
       ),
@@ -196,25 +220,31 @@ class _ManageArtisansScreenState extends State<ManageArtisansScreen> {
         children: [
           if (artisan.isPending)
             ListTile(
-                leading: const Icon(Icons.check_circle_outline),
-                title: const Text('Approve'),
-                onTap: () => Navigator.pop(ctx, 'approve')),
+              leading: const Icon(Icons.check_circle_outline),
+              title: const Text('Approve'),
+              onTap: () => Navigator.pop(ctx, 'approve'),
+            ),
           if (!artisan.isSuspended)
             ListTile(
-                leading: Icon(Icons.block, color: AppColors.error),
-                title: const Text('Suspend'),
-                onTap: () => Navigator.pop(ctx, 'suspend')),
+              leading: Icon(Icons.block, color: AppColors.error),
+              title: const Text('Suspend'),
+              onTap: () => Navigator.pop(ctx, 'suspend'),
+            ),
           if (artisan.isSuspended)
             ListTile(
-                leading:
-                    Icon(Icons.check_circle_outline, color: AppColors.success),
-                title: const Text('Activate'),
-                onTap: () => Navigator.pop(ctx, 'activate')),
+              leading: Icon(
+                Icons.check_circle_outline,
+                color: AppColors.success,
+              ),
+              title: const Text('Activate'),
+              onTap: () => Navigator.pop(ctx, 'activate'),
+            ),
           if (artisan.isPending)
             ListTile(
-                leading: Icon(Icons.cancel_outlined, color: AppColors.error),
-                title: const Text('Reject'),
-                onTap: () => Navigator.pop(ctx, 'reject')),
+              leading: Icon(Icons.cancel_outlined, color: AppColors.error),
+              title: const Text('Reject'),
+              onTap: () => Navigator.pop(ctx, 'reject'),
+            ),
         ],
       ),
     );
@@ -226,23 +256,38 @@ class _ManageArtisansScreenState extends State<ManageArtisansScreen> {
 
     switch (action) {
       case 'approve':
-        ok = await admin.approveArtisan(artisan.uid,
-            adminId: auth.user!.uid, adminName: auth.user!.fullName);
+        ok = await admin.approveArtisan(
+          artisan.uid,
+          adminId: auth.user!.uid,
+          adminName: auth.user!.fullName,
+        );
       case 'reject':
-        ok = await admin.rejectArtisan(artisan.uid,
-            adminId: auth.user!.uid, adminName: auth.user!.fullName);
+        ok = await admin.rejectArtisan(
+          artisan.uid,
+          adminId: auth.user!.uid,
+          adminName: auth.user!.fullName,
+        );
       case 'suspend':
-        ok = await admin.suspendArtisan(artisan.uid,
-            adminId: auth.user!.uid, adminName: auth.user!.fullName);
+        ok = await admin.suspendArtisan(
+          artisan.uid,
+          adminId: auth.user!.uid,
+          adminName: auth.user!.fullName,
+        );
       case 'activate':
-        ok = await admin.activateUser(artisan.uid,
-            adminId: auth.user!.uid, adminName: auth.user!.fullName);
+        ok = await admin.activateUser(
+          artisan.uid,
+          adminId: auth.user!.uid,
+          adminName: auth.user!.fullName,
+        );
     }
 
     if (context.mounted) {
       Helpers.showSnack(
-          context, ok ? 'Updated' : admin.errorMessage ?? 'Failed',
-          isSuccess: ok, isError: !ok);
+        context,
+        ok ? 'Updated' : admin.errorMessage ?? 'Failed',
+        isSuccess: ok,
+        isError: !ok,
+      );
       await admin.loadArtisans();
     }
   }

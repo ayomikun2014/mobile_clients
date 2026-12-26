@@ -109,6 +109,7 @@ class BookingModel extends Equatable {
   bool get isCancelled => status == 'cancelled';
   bool get isRejected => status == 'rejected';
   bool get isRescheduled => status == 'rescheduled';
+
   /// Finished work whose bill is still open.
   ///
   /// Only completed jobs qualify. While the work is still running the booking
@@ -219,7 +220,8 @@ class BookingModel extends Equatable {
           (map['client_photo_url'] ?? map['clientPhotoUrl']) as String?,
       artisanId: (map['artisan_id'] ?? map['artisanId'] as String?) ?? '',
       artisanName: (map['artisan_name'] ?? map['artisanName'] as String?) ?? '',
-      artisanBusinessName: (map['artisan_business_name'] ??
+      artisanBusinessName:
+          (map['artisan_business_name'] ??
               map['artisanBusinessName'] as String?) ??
           '',
       artisanPhone:
@@ -248,18 +250,20 @@ class BookingModel extends Equatable {
           (map['reschedule_note'] ?? map['rescheduleNote']) as String?,
       proposedDate:
           (map['rescheduled_date_time'] ?? map['proposedDate']) != null
-              ? _parseDate(map['rescheduled_date_time'] ?? map['proposedDate'])
-              : null,
+          ? _parseDate(map['rescheduled_date_time'] ?? map['proposedDate'])
+          : null,
       proposedTime: (map['reschedule_time'] ?? map['proposedTime']) as String?,
       rescheduleBy: (map['reschedule_by'] ?? map['rescheduleBy']) as String?,
-      reschedulePrevStatus: (map['reschedule_prev_status'] ??
-          map['reschedulePrevStatus']) as String?,
-      proposedPrice:
-          ((map['proposed_price'] ?? map['proposedPrice']) as num?)?.toDouble(),
+      reschedulePrevStatus:
+          (map['reschedule_prev_status'] ?? map['reschedulePrevStatus'])
+              as String?,
+      proposedPrice: ((map['proposed_price'] ?? map['proposedPrice']) as num?)
+          ?.toDouble(),
       proposedPriceBy:
           (map['proposed_price_by'] ?? map['proposedPriceBy']) as String?,
       paymentStatus:
-          (map['payment_status'] ?? map['paymentStatus']) as String? ?? 'unpaid',
+          (map['payment_status'] ?? map['paymentStatus']) as String? ??
+          'unpaid',
       paymentMethod: (map['payment_method'] ?? map['paymentMethod']) as String?,
       paidAt: (map['paid_at'] ?? map['paidAt']) != null
           ? _parseDate(map['paid_at'] ?? map['paidAt'])

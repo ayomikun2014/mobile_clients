@@ -30,10 +30,8 @@ class RatingDisplay extends StatelessWidget {
       children: [
         RatingBarIndicator(
           rating: rating.clamp(0, 5),
-          itemBuilder: (_, __) => Icon(
-            Icons.star_rounded,
-            color: AppColors.secondary,
-          ),
+          itemBuilder: (_, __) =>
+              Icon(Icons.star_rounded, color: AppColors.secondary),
           itemCount: 5,
           itemSize: size,
           unratedColor: AppColors.lightBorder,

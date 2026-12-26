@@ -17,8 +17,8 @@ class AdminProvider extends ChangeNotifier {
   AdminProvider({
     AdminRepository? adminRepository,
     CategoryRepository? categoryRepository,
-  })  : _adminRepository = adminRepository ?? AdminRepository(),
-        _categoryRepository = categoryRepository ?? CategoryRepository();
+  }) : _adminRepository = adminRepository ?? AdminRepository(),
+       _categoryRepository = categoryRepository ?? CategoryRepository();
 
   final AdminRepository _adminRepository;
   final CategoryRepository _categoryRepository;
@@ -164,34 +164,82 @@ class AdminProvider extends ChangeNotifier {
     );
   }
 
-  Future<bool> suspendUser(String uid,
-      {required String adminId, required String adminName}) async {
-    final ok = await _runAction(() => _adminRepository.suspendUser(uid,
-        adminId: adminId, adminName: adminName));
+  Future<bool> suspendUser(
+    String uid, {
+    required String adminId,
+    required String adminName,
+  }) async {
+    final ok = await _runAction(
+      () => _adminRepository.suspendUser(
+        uid,
+        adminId: adminId,
+        adminName: adminName,
+      ),
+    );
     if (ok) {
-      _users = _users.map((u) => u.uid == uid ? u.copyWith(isSuspended: true, isActive: false) : u).toList();
-      _artisans = _artisans.map((a) => a.uid == uid ? a.copyWith(status: 'suspended', isAvailable: false) : a).toList();
+      _users = _users
+          .map(
+            (u) => u.uid == uid
+                ? u.copyWith(isSuspended: true, isActive: false)
+                : u,
+          )
+          .toList();
+      _artisans = _artisans
+          .map(
+            (a) => a.uid == uid
+                ? a.copyWith(status: 'suspended', isAvailable: false)
+                : a,
+          )
+          .toList();
       notifyListeners();
     }
     return ok;
   }
 
-  Future<bool> activateUser(String uid,
-      {required String adminId, required String adminName}) async {
-    final ok = await _runAction(() => _adminRepository.activateUser(uid,
-        adminId: adminId, adminName: adminName));
+  Future<bool> activateUser(
+    String uid, {
+    required String adminId,
+    required String adminName,
+  }) async {
+    final ok = await _runAction(
+      () => _adminRepository.activateUser(
+        uid,
+        adminId: adminId,
+        adminName: adminName,
+      ),
+    );
     if (ok) {
-      _users = _users.map((u) => u.uid == uid ? u.copyWith(isSuspended: false, isActive: true) : u).toList();
-      _artisans = _artisans.map((a) => a.uid == uid ? a.copyWith(status: 'approved', isAvailable: true) : a).toList();
+      _users = _users
+          .map(
+            (u) => u.uid == uid
+                ? u.copyWith(isSuspended: false, isActive: true)
+                : u,
+          )
+          .toList();
+      _artisans = _artisans
+          .map(
+            (a) => a.uid == uid
+                ? a.copyWith(status: 'approved', isAvailable: true)
+                : a,
+          )
+          .toList();
       notifyListeners();
     }
     return ok;
   }
 
-  Future<bool> deleteUser(String uid,
-      {required String adminId, required String adminName}) async {
-    final ok = await _runAction(() => _adminRepository.deleteUser(uid,
-        adminId: adminId, adminName: adminName));
+  Future<bool> deleteUser(
+    String uid, {
+    required String adminId,
+    required String adminName,
+  }) async {
+    final ok = await _runAction(
+      () => _adminRepository.deleteUser(
+        uid,
+        adminId: adminId,
+        adminName: adminName,
+      ),
+    );
     if (ok) {
       _users = _users.where((u) => u.uid != uid).toList();
       _artisans = _artisans.where((a) => a.uid != uid).toList();
@@ -201,47 +249,101 @@ class AdminProvider extends ChangeNotifier {
     return ok;
   }
 
-  Future<bool> approveArtisan(String uid,
-      {required String adminId, required String adminName}) async {
-    final ok = await _runAction(() => _adminRepository.approveArtisan(uid,
-        adminId: adminId, adminName: adminName));
-    if (ok) {
-      _artisans = _artisans.map((a) => a.uid == uid ? a.copyWith(status: 'approved', isAvailable: true) : a).toList();
-      _pendingArtisans = _pendingArtisans.where((a) => a.uid != uid).toList();
-      notifyListeners();
-    }
-    return ok;
-  }
-
-  Future<bool> rejectArtisan(String uid,
-      {required String adminId, required String adminName}) async {
-    final ok = await _runAction(() => _adminRepository.rejectArtisan(uid,
-        adminId: adminId, adminName: adminName));
-    if (ok) {
-      _artisans = _artisans.map((a) => a.uid == uid ? a.copyWith(status: 'rejected', isAvailable: false) : a).toList();
-      _pendingArtisans = _pendingArtisans.where((a) => a.uid != uid).toList();
-      notifyListeners();
-    }
-    return ok;
-  }
-
-  Future<bool> suspendArtisan(String uid,
-      {required String adminId, required String adminName}) async {
-    final ok = await _runAction(() => _adminRepository.suspendArtisan(uid,
-        adminId: adminId, adminName: adminName));
-    if (ok) {
-      _artisans = _artisans.map((a) => a.uid == uid ? a.copyWith(status: 'suspended', isAvailable: false) : a).toList();
-      _users = _users.map((u) => u.uid == uid ? u.copyWith(isSuspended: true, isActive: false) : u).toList();
-      notifyListeners();
-    }
-    return ok;
-  }
-
-  Future<bool> dismissReviewReport(String reviewId,
-      {required String adminId, required String adminName}) async {
+  Future<bool> approveArtisan(
+    String uid, {
+    required String adminId,
+    required String adminName,
+  }) async {
     final ok = await _runAction(
-      () => _adminRepository.dismissReport(reviewId,
-          adminId: adminId, adminName: adminName),
+      () => _adminRepository.approveArtisan(
+        uid,
+        adminId: adminId,
+        adminName: adminName,
+      ),
+    );
+    if (ok) {
+      _artisans = _artisans
+          .map(
+            (a) => a.uid == uid
+                ? a.copyWith(status: 'approved', isAvailable: true)
+                : a,
+          )
+          .toList();
+      _pendingArtisans = _pendingArtisans.where((a) => a.uid != uid).toList();
+      notifyListeners();
+    }
+    return ok;
+  }
+
+  Future<bool> rejectArtisan(
+    String uid, {
+    required String adminId,
+    required String adminName,
+  }) async {
+    final ok = await _runAction(
+      () => _adminRepository.rejectArtisan(
+        uid,
+        adminId: adminId,
+        adminName: adminName,
+      ),
+    );
+    if (ok) {
+      _artisans = _artisans
+          .map(
+            (a) => a.uid == uid
+                ? a.copyWith(status: 'rejected', isAvailable: false)
+                : a,
+          )
+          .toList();
+      _pendingArtisans = _pendingArtisans.where((a) => a.uid != uid).toList();
+      notifyListeners();
+    }
+    return ok;
+  }
+
+  Future<bool> suspendArtisan(
+    String uid, {
+    required String adminId,
+    required String adminName,
+  }) async {
+    final ok = await _runAction(
+      () => _adminRepository.suspendArtisan(
+        uid,
+        adminId: adminId,
+        adminName: adminName,
+      ),
+    );
+    if (ok) {
+      _artisans = _artisans
+          .map(
+            (a) => a.uid == uid
+                ? a.copyWith(status: 'suspended', isAvailable: false)
+                : a,
+          )
+          .toList();
+      _users = _users
+          .map(
+            (u) => u.uid == uid
+                ? u.copyWith(isSuspended: true, isActive: false)
+                : u,
+          )
+          .toList();
+      notifyListeners();
+    }
+    return ok;
+  }
+
+  Future<bool> dismissReviewReport(
+    String reviewId, {
+    required String adminId,
+    required String adminName,
+  }) async {
+    final ok = await _runAction(
+      () => _adminRepository.dismissReport(
+        reviewId,
+        adminId: adminId,
+        adminName: adminName,
+      ),
     );
     if (ok) removeReportedReviewLocally(reviewId);
     return ok;

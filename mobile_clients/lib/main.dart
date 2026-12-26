@@ -47,7 +47,9 @@ Future<void> main() async {
     debugPrint('Supabase init failed: $e');
   }
 
-  final app = initError != null ? SupabaseSetupScreen(error: initError) : const ArtisanHubApp();
+  final app = initError != null
+      ? SupabaseSetupScreen(error: initError)
+      : const ArtisanHubApp();
 
   if (kIsWeb && kDebugMode) {
     runApp(DevicePreview(enabled: true, builder: (_) => app));

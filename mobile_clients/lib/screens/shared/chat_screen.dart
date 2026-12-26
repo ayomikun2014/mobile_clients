@@ -40,14 +40,14 @@ class _ChatScreenState extends State<ChatScreen> {
     final user = auth.user!;
     final provider = context.read<MessageProvider>();
     final conv = await provider.openConversation(
-          currentUserId: user.uid,
-          otherUserId: widget.otherUserId,
-          currentUserName: user.fullName,
-          otherUserName: widget.otherUserName,
-          currentUserPhoto: user.photoUrl,
-          otherUserPhoto: widget.otherUserPhoto,
-          bookingId: widget.bookingId,
-        );
+      currentUserId: user.uid,
+      otherUserId: widget.otherUserId,
+      currentUserName: user.fullName,
+      otherUserName: widget.otherUserName,
+      currentUserPhoto: user.photoUrl,
+      otherUserPhoto: widget.otherUserPhoto,
+      bookingId: widget.bookingId,
+    );
 
     // This screen never cleared its unread badge, so an artisan's message
     // count kept climbing even after they'd read the thread.
@@ -122,8 +122,12 @@ class _ChatScreenState extends State<ChatScreen> {
           children: [
             CircleAvatar(
               radius: 18,
-              backgroundImage: widget.otherUserPhoto != null ? NetworkImage(widget.otherUserPhoto!) : null,
-              child: widget.otherUserPhoto == null ? Text(Helpers.initials(widget.otherUserName)) : null,
+              backgroundImage: widget.otherUserPhoto != null
+                  ? NetworkImage(widget.otherUserPhoto!)
+                  : null,
+              child: widget.otherUserPhoto == null
+                  ? Text(Helpers.initials(widget.otherUserName))
+                  : null,
             ),
             const SizedBox(width: 12),
             Expanded(child: Text(widget.otherUserName)),
@@ -143,15 +147,24 @@ class _ChatScreenState extends State<ChatScreen> {
                       final msg = provider.activeMessages[index];
                       final isMine = msg.senderId == uid;
                       return Align(
-                        alignment: isMine ? Alignment.centerRight : Alignment.centerLeft,
+                        alignment: isMine
+                            ? Alignment.centerRight
+                            : Alignment.centerLeft,
                         child: Container(
                           margin: const EdgeInsets.only(bottom: 8),
-                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                          constraints: BoxConstraints(maxWidth: context.screenSize.width * 0.75),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 10,
+                          ),
+                          constraints: BoxConstraints(
+                            maxWidth: context.screenSize.width * 0.75,
+                          ),
                           decoration: BoxDecoration(
                             color: isMine
                                 ? Theme.of(context).colorScheme.primary
-                                : Theme.of(context).colorScheme.surfaceContainerHighest,
+                                : Theme.of(
+                                    context,
+                                  ).colorScheme.surfaceContainerHighest,
                             borderRadius: BorderRadius.circular(16),
                           ),
                           child: Column(
@@ -159,14 +172,18 @@ class _ChatScreenState extends State<ChatScreen> {
                             children: [
                               Text(
                                 msg.text,
-                                style: TextStyle(color: isMine ? Colors.white : null),
+                                style: TextStyle(
+                                  color: isMine ? Colors.white : null,
+                                ),
                               ),
                               const SizedBox(height: 4),
                               Text(
                                 timeago.format(msg.createdAt),
                                 style: TextStyle(
                                   fontSize: 10,
-                                  color: isMine ? Colors.white70 : Theme.of(context).colorScheme.outline,
+                                  color: isMine
+                                      ? Colors.white70
+                                      : Theme.of(context).colorScheme.outline,
                                 ),
                               ),
                             ],
@@ -186,15 +203,23 @@ class _ChatScreenState extends State<ChatScreen> {
                       controller: _textController,
                       decoration: InputDecoration(
                         hintText: 'Type a message…',
-                        border: OutlineInputBorder(borderRadius: BorderRadius.circular(24)),
-                        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(24),
+                        ),
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 10,
+                        ),
                       ),
                       textInputAction: TextInputAction.send,
                       onSubmitted: (_) => _send(),
                     ),
                   ),
                   const SizedBox(width: 8),
-                  IconButton.filled(onPressed: _send, icon: const Icon(Icons.send_rounded)),
+                  IconButton.filled(
+                    onPressed: _send,
+                    icon: const Icon(Icons.send_rounded),
+                  ),
                 ],
               ),
             ),

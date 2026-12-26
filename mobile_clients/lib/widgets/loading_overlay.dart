@@ -2,11 +2,7 @@ import 'package:flutter/material.dart';
 
 /// Full-screen dim overlay with centred progress indicator.
 class LoadingOverlay extends StatelessWidget {
-  const LoadingOverlay({
-    super.key,
-    this.message,
-    this.isVisible = true,
-  });
+  const LoadingOverlay({super.key, this.message, this.isVisible = true});
 
   final String? message;
   final bool isVisible;

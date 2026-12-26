@@ -5,7 +5,7 @@ import '../services/supabase_service.dart';
 /// Client favourite artisan relationships using Supabase.
 class FavoriteRepository {
   FavoriteRepository({SupabaseService? supabase})
-      : _supabase = supabase ?? SupabaseService();
+    : _supabase = supabase ?? SupabaseService();
 
   final SupabaseService _supabase;
 
@@ -37,7 +37,9 @@ class FavoriteRepository {
   }
 
   Stream<List<FavoriteModel>> streamFavorites(String clientId) {
-    return _supabase.collectionStream(AppConfig.favoritesCollection).map((list) {
+    return _supabase.collectionStream(AppConfig.favoritesCollection).map((
+      list,
+    ) {
       return list
           .map(FavoriteModel.fromMap)
           .where((f) => f.clientId == clientId)
@@ -50,7 +52,10 @@ class FavoriteRepository {
     required String clientId,
     required String artisanId,
   }) async {
-    final doc = await _supabase.getDoc(AppConfig.favoritesCollection, _docId(clientId, artisanId));
+    final doc = await _supabase.getDoc(
+      AppConfig.favoritesCollection,
+      _docId(clientId, artisanId),
+    );
     return doc != null;
   }
 
@@ -59,7 +64,9 @@ class FavoriteRepository {
     required String artisanId,
   }) {
     final id = _docId(clientId, artisanId);
-    return _supabase.docStream(AppConfig.favoritesCollection, id).map((doc) => doc != null);
+    return _supabase
+        .docStream(AppConfig.favoritesCollection, id)
+        .map((doc) => doc != null);
   }
 
   Future<List<String>> getFavoriteArtisanIds(String clientId) async {

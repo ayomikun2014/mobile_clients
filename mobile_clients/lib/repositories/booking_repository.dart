@@ -9,10 +9,11 @@ import '../services/supabase_service.dart';
 
 /// Booking lifecycle management against Supabase.
 class BookingRepository {
-  BookingRepository(
-      {SupabaseService? supabase, NotificationService? notifications})
-      : _supabase = supabase ?? SupabaseService(),
-        _notifications = notifications ?? NotificationService();
+  BookingRepository({
+    SupabaseService? supabase,
+    NotificationService? notifications,
+  }) : _supabase = supabase ?? SupabaseService(),
+       _notifications = notifications ?? NotificationService();
 
   final SupabaseService _supabase;
   final NotificationService _notifications;
@@ -61,8 +62,10 @@ class BookingRepository {
     await _supabase.setDoc(AppConfig.bookingsCollection, id, model.toMap());
 
     // Update totals for client and artisan
-    final clientDoc =
-        await _supabase.getDoc(AppConfig.clientsCollection, booking.clientId);
+    final clientDoc = await _supabase.getDoc(
+      AppConfig.clientsCollection,
+      booking.clientId,
+    );
     if (clientDoc != null) {
       final total = (clientDoc['total_bookings'] ?? 0) as int;
       await _supabase.updateDoc(AppConfig.clientsCollection, booking.clientId, {
@@ -71,23 +74,27 @@ class BookingRepository {
       });
     }
 
-    final artisanDoc =
-        await _supabase.getDoc(AppConfig.artisansCollection, booking.artisanId);
+    final artisanDoc = await _supabase.getDoc(
+      AppConfig.artisansCollection,
+      booking.artisanId,
+    );
     if (artisanDoc != null) {
       final total = (artisanDoc['total_bookings'] ?? 0) as int;
-      await _supabase
-          .updateDoc(AppConfig.artisansCollection, booking.artisanId, {
-        'total_bookings': total + 1,
-        'updated_at': now.toIso8601String(),
-      });
+      await _supabase.updateDoc(
+        AppConfig.artisansCollection,
+        booking.artisanId,
+        {'total_bookings': total + 1, 'updated_at': now.toIso8601String()},
+      );
     }
 
-    await _notifySafely(() => _notifications.notifyBookingRequested(
-          artisanUserId: model.artisanId,
-          bookingId: id,
-          clientName: model.clientName,
-          serviceName: model.trade,
-        ));
+    await _notifySafely(
+      () => _notifications.notifyBookingRequested(
+        artisanUserId: model.artisanId,
+        bookingId: id,
+        clientName: model.clientName,
+        serviceName: model.trade,
+      ),
+    );
 
     return model;
   }
@@ -107,22 +114,28 @@ class BookingRepository {
   }
 
   Stream<List<BookingModel>> streamClientBookings(String clientId) {
-    return _supabase.collectionStream(AppConfig.bookingsCollection).map(
-          (list) => list
-              .map(BookingModel.fromMap)
-              .where((b) => b.clientId == clientId)
-              .toList()
-            ..sort((a, b) => b.createdAt.compareTo(a.createdAt)),
+    return _supabase
+        .collectionStream(AppConfig.bookingsCollection)
+        .map(
+          (list) =>
+              list
+                  .map(BookingModel.fromMap)
+                  .where((b) => b.clientId == clientId)
+                  .toList()
+                ..sort((a, b) => b.createdAt.compareTo(a.createdAt)),
         );
   }
 
   Stream<List<BookingModel>> streamArtisanBookings(String artisanId) {
-    return _supabase.collectionStream(AppConfig.bookingsCollection).map(
-          (list) => list
-              .map(BookingModel.fromMap)
-              .where((b) => b.artisanId == artisanId)
-              .toList()
-            ..sort((a, b) => b.createdAt.compareTo(a.createdAt)),
+    return _supabase
+        .collectionStream(AppConfig.bookingsCollection)
+        .map(
+          (list) =>
+              list
+                  .map(BookingModel.fromMap)
+                  .where((b) => b.artisanId == artisanId)
+                  .toList()
+                ..sort((a, b) => b.createdAt.compareTo(a.createdAt)),
         );
   }
 
@@ -140,11 +153,13 @@ class BookingRepository {
 
     final booking = await getById(bookingId);
     if (booking == null) return;
-    await _notifySafely(() => _notifications.notifyBookingAccepted(
-          clientUserId: booking.clientId,
-          bookingId: bookingId,
-          artisanName: booking.artisanBusinessName,
-        ));
+    await _notifySafely(
+      () => _notifications.notifyBookingAccepted(
+        clientUserId: booking.clientId,
+        bookingId: bookingId,
+        artisanName: booking.artisanBusinessName,
+      ),
+    );
   }
 
   Future<void> reject(String bookingId, {required String reason}) async {
@@ -156,12 +171,14 @@ class BookingRepository {
 
     final booking = await getById(bookingId);
     if (booking == null) return;
-    await _notifySafely(() => _notifications.notifyBookingRejected(
-          clientUserId: booking.clientId,
-          bookingId: bookingId,
-          artisanName: booking.artisanBusinessName,
-          reason: reason,
-        ));
+    await _notifySafely(
+      () => _notifications.notifyBookingRejected(
+        clientUserId: booking.clientId,
+        bookingId: bookingId,
+        artisanName: booking.artisanBusinessName,
+        reason: reason,
+      ),
+    );
   }
 
   Future<void> startProgress(String bookingId) async {
@@ -175,8 +192,10 @@ class BookingRepository {
   /// quote when the artisan doesn't adjust it.
   Future<void> complete(String bookingId, {double? finalCost}) async {
     final now = DateTime.now();
-    final bookingDoc =
-        await _supabase.getDoc(AppConfig.bookingsCollection, bookingId);
+    final bookingDoc = await _supabase.getDoc(
+      AppConfig.bookingsCollection,
+      bookingId,
+    );
     if (bookingDoc == null) throw Exception('Booking not found');
     final booking = BookingModel.fromMap(bookingDoc, bookingId);
 
@@ -191,33 +210,43 @@ class BookingRepository {
       if (charged != null) 'final_cost': charged,
     });
 
-    final artisanDoc =
-        await _supabase.getDoc(AppConfig.artisansCollection, booking.artisanId);
+    final artisanDoc = await _supabase.getDoc(
+      AppConfig.artisansCollection,
+      booking.artisanId,
+    );
     if (artisanDoc != null) {
       final completed = (artisanDoc['completed_bookings'] ?? 0) as int;
       final earnings =
           (artisanDoc['total_earnings'] as num?)?.toDouble() ?? 0.0;
-      await _supabase
-          .updateDoc(AppConfig.artisansCollection, booking.artisanId, {
-        'completed_bookings': completed + 1,
-        // Earnings are credited when a payment settles (_creditArtisan), so
-        // only add here for a job completed without any payment recorded —
-        // otherwise the amount would be counted twice.
-        if (charged != null && booking.isUnpaid)
-          'total_earnings': earnings + charged,
-        'updated_at': now.toIso8601String(),
-      });
+      await _supabase.updateDoc(
+        AppConfig.artisansCollection,
+        booking.artisanId,
+        {
+          'completed_bookings': completed + 1,
+          // Earnings are credited when a payment settles (_creditArtisan), so
+          // only add here for a job completed without any payment recorded —
+          // otherwise the amount would be counted twice.
+          if (charged != null && booking.isUnpaid)
+            'total_earnings': earnings + charged,
+          'updated_at': now.toIso8601String(),
+        },
+      );
     }
 
-    await _notifySafely(() => _notifications.notifyBookingCompleted(
-          clientUserId: booking.clientId,
-          bookingId: bookingId,
-          artisanName: booking.artisanBusinessName,
-        ));
+    await _notifySafely(
+      () => _notifications.notifyBookingCompleted(
+        clientUserId: booking.clientId,
+        bookingId: bookingId,
+        artisanName: booking.artisanBusinessName,
+      ),
+    );
   }
 
-  Future<void> cancel(String bookingId,
-      {required String reason, String? cancelledById}) async {
+  Future<void> cancel(
+    String bookingId, {
+    required String reason,
+    String? cancelledById,
+  }) async {
     final booking = await getById(bookingId);
 
     await _updateStatus(
@@ -230,14 +259,17 @@ class BookingRepository {
     // Tell whichever side didn't press cancel.
     final cancelledByClient =
         cancelledById == null || cancelledById == booking.clientId;
-    await _notifySafely(() => _notifications.notifyBookingCancelled(
-          recipientUserId:
-              cancelledByClient ? booking.artisanId : booking.clientId,
-          bookingId: bookingId,
-          cancelledByName: cancelledByClient
-              ? booking.clientName
-              : booking.artisanBusinessName,
-        ));
+    await _notifySafely(
+      () => _notifications.notifyBookingCancelled(
+        recipientUserId: cancelledByClient
+            ? booking.artisanId
+            : booking.clientId,
+        bookingId: bookingId,
+        cancelledByName: cancelledByClient
+            ? booking.clientName
+            : booking.artisanBusinessName,
+      ),
+    );
   }
 
   /// Propose a new date/time. Either side may propose; the booking moves to
@@ -274,19 +306,24 @@ class BookingRepository {
     );
 
     final isFromClient = proposedBy == booking.clientId;
-    await _notifySafely(() => _notifications.notifyBookingRescheduled(
-          recipientUserId: isFromClient ? booking.artisanId : booking.clientId,
-          bookingId: bookingId,
-          rescheduledByName:
-              isFromClient ? booking.clientName : booking.artisanBusinessName,
-          newDateTime: '${_formatDate(newDate)} at $newTime',
-        ));
+    await _notifySafely(
+      () => _notifications.notifyBookingRescheduled(
+        recipientUserId: isFromClient ? booking.artisanId : booking.clientId,
+        bookingId: bookingId,
+        rescheduledByName: isFromClient
+            ? booking.clientName
+            : booking.artisanBusinessName,
+        newDateTime: '${_formatDate(newDate)} at $newTime',
+      ),
+    );
   }
 
   /// The other party agrees: the proposed slot becomes the real one and the
   /// booking returns to its normal pre-reschedule state.
-  Future<void> acceptReschedule(String bookingId,
-      {required String respondedBy}) async {
+  Future<void> acceptReschedule(
+    String bookingId, {
+    required String respondedBy,
+  }) async {
     final booking = await getById(bookingId);
     if (booking == null) throw Exception('Booking not found');
     if (!booking.hasPendingReschedule) {
@@ -310,21 +347,26 @@ class BookingRepository {
     );
 
     final acceptedByClient = respondedBy == booking.clientId;
-    await _notifySafely(() => _notifications.notifyBookingRescheduled(
-          recipientUserId:
-              acceptedByClient ? booking.artisanId : booking.clientId,
-          bookingId: bookingId,
-          rescheduledByName: acceptedByClient
-              ? booking.clientName
-              : booking.artisanBusinessName,
-          newDateTime:
-              'confirmed for ${_formatDate(booking.proposedDate!)} at ${booking.proposedTime}',
-        ));
+    await _notifySafely(
+      () => _notifications.notifyBookingRescheduled(
+        recipientUserId: acceptedByClient
+            ? booking.artisanId
+            : booking.clientId,
+        bookingId: bookingId,
+        rescheduledByName: acceptedByClient
+            ? booking.clientName
+            : booking.artisanBusinessName,
+        newDateTime:
+            'confirmed for ${_formatDate(booking.proposedDate!)} at ${booking.proposedTime}',
+      ),
+    );
   }
 
   /// The other party says no: drop the proposal and keep the original slot.
-  Future<void> declineReschedule(String bookingId,
-      {required String respondedBy}) async {
+  Future<void> declineReschedule(
+    String bookingId, {
+    required String respondedBy,
+  }) async {
     final booking = await getById(bookingId);
     if (booking == null) throw Exception('Booking not found');
     if (!booking.hasPendingReschedule) {
@@ -338,25 +380,28 @@ class BookingRepository {
     );
 
     final declinedByClient = respondedBy == booking.clientId;
-    await _notifySafely(() => _notifications.notifyBookingRescheduled(
-          recipientUserId:
-              declinedByClient ? booking.artisanId : booking.clientId,
-          bookingId: bookingId,
-          rescheduledByName: declinedByClient
-              ? booking.clientName
-              : booking.artisanBusinessName,
-          newDateTime:
-              'declined — keeping ${_formatDate(booking.preferredDate)} at ${booking.preferredTime}',
-        ));
+    await _notifySafely(
+      () => _notifications.notifyBookingRescheduled(
+        recipientUserId: declinedByClient
+            ? booking.artisanId
+            : booking.clientId,
+        bookingId: bookingId,
+        rescheduledByName: declinedByClient
+            ? booking.clientName
+            : booking.artisanBusinessName,
+        newDateTime:
+            'declined — keeping ${_formatDate(booking.preferredDate)} at ${booking.preferredTime}',
+      ),
+    );
   }
 
   /// Wipes an outstanding reschedule request.
   Map<String, dynamic> _clearRescheduleFields() => {
-        'rescheduled_date_time': null,
-        'reschedule_time': null,
-        'reschedule_by': null,
-        'reschedule_prev_status': null,
-      };
+    'rescheduled_date_time': null,
+    'reschedule_time': null,
+    'reschedule_by': null,
+    'reschedule_prev_status': null,
+  };
 
   // ── Price negotiation ──────────────────────────────────────────────────
 
@@ -377,16 +422,20 @@ class BookingRepository {
     if (booking == null) return;
     // Either side can propose now, so the notice goes to the other party
     // rather than always to the artisan.
-    final counterparty =
-        proposedBy == booking.clientId ? booking.artisanId : booking.clientId;
-    await _notifySafely(() => _notifications.sendInAppNotification(
-          userId: counterparty,
-          title: 'Price change requested',
-          body: '${booking.clientName} proposed '
-              '${AppConfig.currencySymbol}${amount.toStringAsFixed(0)} for this job.',
-          type: AppConstants.notifyBookingRequested,
-          referenceId: bookingId,
-        ));
+    final counterparty = proposedBy == booking.clientId
+        ? booking.artisanId
+        : booking.clientId;
+    await _notifySafely(
+      () => _notifications.sendInAppNotification(
+        userId: counterparty,
+        title: 'Price change requested',
+        body:
+            '${booking.clientName} proposed '
+            '${AppConfig.currencySymbol}${amount.toStringAsFixed(0)} for this job.',
+        type: AppConstants.notifyBookingRequested,
+        referenceId: bookingId,
+      ),
+    );
   }
 
   /// Artisan accepts the client's counter-offer — it becomes the agreed price.
@@ -404,14 +453,17 @@ class BookingRepository {
       'updated_at': DateTime.now().toIso8601String(),
     });
 
-    await _notifySafely(() => _notifications.sendInAppNotification(
-          userId: proposer,
-          title: 'Price approved',
-          body: '${booking.artisanBusinessName} approved '
-              '${AppConfig.currencySymbol}${proposed.toStringAsFixed(0)}. You can now pay.',
-          type: AppConstants.notifyBookingAccepted,
-          referenceId: bookingId,
-        ));
+    await _notifySafely(
+      () => _notifications.sendInAppNotification(
+        userId: proposer,
+        title: 'Price approved',
+        body:
+            '${booking.artisanBusinessName} approved '
+            '${AppConfig.currencySymbol}${proposed.toStringAsFixed(0)}. You can now pay.',
+        type: AppConstants.notifyBookingAccepted,
+        referenceId: bookingId,
+      ),
+    );
   }
 
   /// Artisan rejects the counter-offer — the original quote stands.
@@ -425,20 +477,23 @@ class BookingRepository {
       'updated_at': DateTime.now().toIso8601String(),
     });
 
-    await _notifySafely(() => _notifications.sendInAppNotification(
-          userId: proposer,
-          title: 'Price change declined',
-          body: '${booking.artisanBusinessName} kept the original price of '
-              '${AppConfig.currencySymbol}${(booking.estimatedCost ?? 0).toStringAsFixed(0)}.',
-          type: AppConstants.notifyBookingRejected,
-          referenceId: bookingId,
-        ));
+    await _notifySafely(
+      () => _notifications.sendInAppNotification(
+        userId: proposer,
+        title: 'Price change declined',
+        body:
+            '${booking.artisanBusinessName} kept the original price of '
+            '${AppConfig.currencySymbol}${(booking.estimatedCost ?? 0).toStringAsFixed(0)}.',
+        type: AppConstants.notifyBookingRejected,
+        referenceId: bookingId,
+      ),
+    );
   }
 
   Map<String, dynamic> _clearPriceProposal() => {
-        'proposed_price': null,
-        'proposed_price_by': null,
-      };
+    'proposed_price': null,
+    'proposed_price_by': null,
+  };
 
   // ── Payment ────────────────────────────────────────────────────────────
 
@@ -471,7 +526,10 @@ class BookingRepository {
     );
 
     await _supabase.setDoc(
-        AppConfig.paymentsCollection, payment.id, payment.toMap());
+      AppConfig.paymentsCollection,
+      payment.id,
+      payment.toMap(),
+    );
 
     await _supabase.updateDoc(AppConfig.bookingsCollection, bookingId, {
       'payment_status': isOnline ? 'paid' : 'awaiting_confirmation',
@@ -483,16 +541,18 @@ class BookingRepository {
 
     if (isOnline) await _creditArtisan(booking.artisanId, amount);
 
-    await _notifySafely(() => _notifications.sendInAppNotification(
-          userId: booking.artisanId,
-          title: isOnline ? 'Payment received' : 'Cash payment to confirm',
-          body: isOnline
-              ? '${booking.clientName} paid '
+    await _notifySafely(
+      () => _notifications.sendInAppNotification(
+        userId: booking.artisanId,
+        title: isOnline ? 'Payment received' : 'Cash payment to confirm',
+        body: isOnline
+            ? '${booking.clientName} paid '
                   '${AppConfig.currencySymbol}${amount.toStringAsFixed(0)}.'
-              : '${booking.clientName} marked this paid by cash — confirm the amount.',
-          type: AppConstants.notifyBookingCompleted,
-          referenceId: bookingId,
-        ));
+            : '${booking.clientName} marked this paid by cash — confirm the amount.',
+        type: AppConstants.notifyBookingCompleted,
+        referenceId: bookingId,
+      ),
+    );
 
     return payment;
   }
@@ -538,14 +598,17 @@ class BookingRepository {
 
     await _creditArtisan(booking.artisanId, amount);
 
-    await _notifySafely(() => _notifications.sendInAppNotification(
-          userId: booking.clientId,
-          title: 'Payment confirmed',
-          body: '${booking.artisanBusinessName} confirmed receiving '
-              '${AppConfig.currencySymbol}${amount.toStringAsFixed(0)}.',
-          type: AppConstants.notifyBookingCompleted,
-          referenceId: bookingId,
-        ));
+    await _notifySafely(
+      () => _notifications.sendInAppNotification(
+        userId: booking.clientId,
+        title: 'Payment confirmed',
+        body:
+            '${booking.artisanBusinessName} confirmed receiving '
+            '${AppConfig.currencySymbol}${amount.toStringAsFixed(0)}.',
+        type: AppConstants.notifyBookingCompleted,
+        referenceId: bookingId,
+      ),
+    );
   }
 
   /// Adds a settled payment to the artisan's running earnings total.

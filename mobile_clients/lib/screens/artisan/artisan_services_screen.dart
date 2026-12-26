@@ -61,7 +61,11 @@ class _ArtisanServicesScreenState extends State<ArtisanServicesScreen> {
     setState(() => _saving = true);
     final auth = context.read<AuthProvider>();
     final artisan = auth.artisanProfile!;
-    final skills = _skillsController.text.split(',').map((s) => s.trim()).where((s) => s.isNotEmpty).toList();
+    final skills = _skillsController.text
+        .split(',')
+        .map((s) => s.trim())
+        .where((s) => s.isNotEmpty)
+        .toList();
 
     try {
       final updated = artisan.copyWith(
@@ -80,7 +84,8 @@ class _ArtisanServicesScreenState extends State<ArtisanServicesScreen> {
         Navigator.of(context).pop();
       }
     } catch (e) {
-      if (mounted) Helpers.showSnack(context, AppError.message(e), isError: true);
+      if (mounted)
+        Helpers.showSnack(context, AppError.message(e), isError: true);
     } finally {
       if (mounted) setState(() => _saving = false);
     }
@@ -103,82 +108,92 @@ class _ArtisanServicesScreenState extends State<ArtisanServicesScreen> {
           physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.all(16),
           child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text('Service Categories', style: Theme.of(context).textTheme.titleMedium),
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: categories.map((cat) {
-                final selected = _selectedCategories.contains(cat.id);
-                return FilterChip(
-                  label: Text(
-                    cat.name,
-                    style: TextStyle(
-                      color: selected ? Colors.white : AppColors.primary,
-                      fontWeight: FontWeight.w600,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                'Service Categories',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: categories.map((cat) {
+                  final selected = _selectedCategories.contains(cat.id);
+                  return FilterChip(
+                    label: Text(
+                      cat.name,
+                      style: TextStyle(
+                        color: selected ? Colors.white : AppColors.primary,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
-                  ),
-                  selected: selected,
-                  onSelected: (v) {
-                    setState(() {
-                      if (v) {
-                        _selectedCategories.add(cat.id);
-                      } else {
-                        _selectedCategories.remove(cat.id);
-                      }
-                    });
-                  },
-                );
-              }).toList(),
-            ),
-            const SizedBox(height: 24),
-            CustomTextField(
-              controller: _descriptionController,
-              label: 'Service Description',
-              hint: 'Describe the services you offer…',
-              maxLines: 5,
-            ),
-            const SizedBox(height: 16),
-            CustomTextField(
-              controller: _skillsController,
-              label: 'Skills (comma-separated)',
-              hint: 'e.g. Pipe fitting, Wiring, AC repair',
-            ),
-            const SizedBox(height: 28),
-            Text('Bank Details', style: Theme.of(context).textTheme.titleMedium),
-            const SizedBox(height: 4),
-            Text(
-              'Shown to clients who choose to pay you by bank transfer. '
-              'Leave blank to hide the transfer option.',
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-            const SizedBox(height: 12),
-            CustomTextField(
-              controller: _bankNameController,
-              label: 'Bank Name',
-              hint: 'e.g. First Bank',
-            ),
-            const SizedBox(height: 12),
-            CustomTextField(
-              controller: _accountNumberController,
-              label: 'Account Number',
-              hint: '0123456789',
-              keyboardType: TextInputType.number,
-            ),
-            const SizedBox(height: 12),
-            CustomTextField(
-              controller: _accountNameController,
-              label: 'Account Name',
-              hint: 'Name on the account',
-            ),
-            const SizedBox(height: 24),
-            CustomButton(label: 'Save Services', isLoading: _saving, onPressed: _save),
-          ],
+                    selected: selected,
+                    onSelected: (v) {
+                      setState(() {
+                        if (v) {
+                          _selectedCategories.add(cat.id);
+                        } else {
+                          _selectedCategories.remove(cat.id);
+                        }
+                      });
+                    },
+                  );
+                }).toList(),
+              ),
+              const SizedBox(height: 24),
+              CustomTextField(
+                controller: _descriptionController,
+                label: 'Service Description',
+                hint: 'Describe the services you offer…',
+                maxLines: 5,
+              ),
+              const SizedBox(height: 16),
+              CustomTextField(
+                controller: _skillsController,
+                label: 'Skills (comma-separated)',
+                hint: 'e.g. Pipe fitting, Wiring, AC repair',
+              ),
+              const SizedBox(height: 28),
+              Text(
+                'Bank Details',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              const SizedBox(height: 4),
+              Text(
+                'Shown to clients who choose to pay you by bank transfer. '
+                'Leave blank to hide the transfer option.',
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+              const SizedBox(height: 12),
+              CustomTextField(
+                controller: _bankNameController,
+                label: 'Bank Name',
+                hint: 'e.g. First Bank',
+              ),
+              const SizedBox(height: 12),
+              CustomTextField(
+                controller: _accountNumberController,
+                label: 'Account Number',
+                hint: '0123456789',
+                keyboardType: TextInputType.number,
+              ),
+              const SizedBox(height: 12),
+              CustomTextField(
+                controller: _accountNameController,
+                label: 'Account Name',
+                hint: 'Name on the account',
+              ),
+              const SizedBox(height: 24),
+              CustomButton(
+                label: 'Save Services',
+                isLoading: _saving,
+                onPressed: _save,
+              ),
+            ],
+          ),
         ),
       ),
-    ),
     );
   }
 }

@@ -34,10 +34,10 @@ class NotificationService {
     FirebaseMessaging? messaging,
     FirestoreService? firestoreService,
     FlutterLocalNotificationsPlugin? localNotifications,
-  })  : _messaging = messaging ?? FirebaseMessaging.instance,
-        _firestore = firestoreService ?? FirestoreService(),
-        _localNotifications =
-            localNotifications ?? FlutterLocalNotificationsPlugin();
+  }) : _messaging = messaging ?? FirebaseMessaging.instance,
+       _firestore = firestoreService ?? FirestoreService(),
+       _localNotifications =
+           localNotifications ?? FlutterLocalNotificationsPlugin();
 
   final FirebaseMessaging _messaging;
   final FirestoreService _firestore;
@@ -57,7 +57,9 @@ class NotificationService {
 
     FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
 
-    const androidSettings = AndroidInitializationSettings('@mipmap/ic_launcher');
+    const androidSettings = AndroidInitializationSettings(
+      '@mipmap/ic_launcher',
+    );
     const iosSettings = DarwinInitializationSettings(
       requestAlertPermission: false,
       requestBadgePermission: false,
@@ -65,10 +67,7 @@ class NotificationService {
     );
 
     await _localNotifications.initialize(
-      const InitializationSettings(
-        android: androidSettings,
-        iOS: iosSettings,
-      ),
+      const InitializationSettings(android: androidSettings, iOS: iosSettings),
       onDidReceiveNotificationResponse: _onNotificationTapped,
     );
 
@@ -119,7 +118,8 @@ class NotificationService {
     if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS) {
       await _localNotifications
           .resolvePlatformSpecificImplementation<
-              IOSFlutterLocalNotificationsPlugin>()
+            IOSFlutterLocalNotificationsPlugin
+          >()
           ?.requestPermissions(alert: true, badge: true, sound: true);
     }
 
@@ -149,14 +149,10 @@ class NotificationService {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(AppConstants.prefFcmToken, token);
 
-    await _firestore.updateDoc(
-      AppConfig.usersCollection,
-      userId,
-      {
-        'fcm_token': token,
-        'updated_at': DateTime.now().toIso8601String(),
-      },
-    );
+    await _firestore.updateDoc(AppConfig.usersCollection, userId, {
+      'fcm_token': token,
+      'updated_at': DateTime.now().toIso8601String(),
+    });
 
     // Also register the install in user_devices. ArtisanHub and ArtisanLink are
     // separate Android packages with separate tokens, so the single column on
@@ -180,7 +176,10 @@ class NotificationService {
     final token = await getFcmToken();
     if (token != null && token.isNotEmpty) {
       try {
-        await _firestore.client.from('user_devices').delete().eq('token', token);
+        await _firestore.client
+            .from('user_devices')
+            .delete()
+            .eq('token', token);
       } catch (e) {
         debugPrint('Could not release device registration: $e');
       }
@@ -188,14 +187,10 @@ class NotificationService {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(AppConstants.prefFcmToken);
 
-    await _firestore.updateDoc(
-      AppConfig.usersCollection,
-      userId,
-      {
-        'fcm_token': null,
-        'updated_at': DateTime.now().toIso8601String(),
-      },
-    );
+    await _firestore.updateDoc(AppConfig.usersCollection, userId, {
+      'fcm_token': null,
+      'updated_at': DateTime.now().toIso8601String(),
+    });
   }
 
   /// Display a local notification immediately.
@@ -224,10 +219,7 @@ class NotificationService {
       id,
       title,
       body,
-      const NotificationDetails(
-        android: androidDetails,
-        iOS: iosDetails,
-      ),
+      const NotificationDetails(android: androidDetails, iOS: iosDetails),
       payload: payload,
     );
   }
@@ -441,11 +433,7 @@ class NotificationService {
       body: '$clientName left a ${rating.toStringAsFixed(1)}-star review.',
       type: AppConstants.notifyNewReview,
       referenceId: reviewId,
-      data: {
-        'reviewId': reviewId,
-        'clientName': clientName,
-        'rating': rating,
-      },
+      data: {'reviewId': reviewId, 'clientName': clientName, 'rating': rating},
     );
   }
 
@@ -455,7 +443,8 @@ class NotificationService {
     return sendInAppNotification(
       userId: artisanUserId,
       title: 'Profile Approved',
-      body: 'Your artisan profile has been approved. You can now receive bookings!',
+      body:
+          'Your artisan profile has been approved. You can now receive bookings!',
       type: AppConstants.notifyProfileApproved,
       data: {'status': AppConstants.artisanApproved},
     );
@@ -491,10 +480,7 @@ class NotificationService {
       body: messagePreview,
       type: AppConstants.notifyNewMessage,
       referenceId: conversationId,
-      data: {
-        'conversationId': conversationId,
-        'senderName': senderName,
-      },
+      data: {'conversationId': conversationId, 'senderName': senderName},
     );
   }
 
@@ -529,7 +515,8 @@ class NotificationService {
 
     await _localNotifications
         .resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin>()
+          AndroidFlutterLocalNotificationsPlugin
+        >()
         ?.createNotificationChannel(channel);
   }
 
@@ -571,20 +558,25 @@ class NotificationService {
         (data['referenceId'] ?? data['reference_id'] ?? data['bookingId'])
             ?.toString();
 
-    if (type.startsWith('booking') && referenceId != null && referenceId.isNotEmpty) {
+    if (type.startsWith('booking') &&
+        referenceId != null &&
+        referenceId.isNotEmpty) {
       navigator.pushNamed(AppRoutes.bookingDetails, arguments: referenceId);
       return;
     }
 
     if (type.contains('message') || type.contains('chat')) {
       final otherUserId = (data['otherUserId'] ?? data['senderId'])?.toString();
-      final otherUserName =
-          (data['otherUserName'] ?? data['senderName'])?.toString();
+      final otherUserName = (data['otherUserName'] ?? data['senderName'])
+          ?.toString();
       if (otherUserId != null && otherUserId.isNotEmpty) {
-        navigator.pushNamed(AppRoutes.chat, arguments: {
-          'otherUserId': otherUserId,
-          'otherUserName': otherUserName ?? 'Chat',
-        });
+        navigator.pushNamed(
+          AppRoutes.chat,
+          arguments: {
+            'otherUserId': otherUserId,
+            'otherUserName': otherUserName ?? 'Chat',
+          },
+        );
       } else {
         navigator.pushNamed(AppRoutes.messages);
       }

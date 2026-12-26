@@ -78,9 +78,15 @@ class SupabaseSetupScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 const Text('1. Create a Supabase project at supabase.com'),
-                const Text('2. Run docs/SUPABASE_SCHEMA.sql in Supabase SQL Editor'),
-                const Text('3. Configure supabaseUrl and supabaseAnonKey in lib/config/app_config.dart'),
-                const Text('4. Set up Firebase Project & place google-services.json / GoogleService-Info.plist for FCM'),
+                const Text(
+                  '2. Run docs/SUPABASE_SCHEMA.sql in Supabase SQL Editor',
+                ),
+                const Text(
+                  '3. Configure supabaseUrl and supabaseAnonKey in lib/config/app_config.dart',
+                ),
+                const Text(
+                  '4. Set up Firebase Project & place google-services.json / GoogleService-Info.plist for FCM',
+                ),
                 const SizedBox(height: 24),
               ],
             ),

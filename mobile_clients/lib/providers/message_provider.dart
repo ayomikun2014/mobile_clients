@@ -9,7 +9,7 @@ import '../utils/error_messages.dart';
 /// In-app messaging: conversations and active chat thread.
 class MessageProvider extends ChangeNotifier {
   MessageProvider({MessageRepository? repository})
-      : _repository = repository ?? MessageRepository();
+    : _repository = repository ?? MessageRepository();
 
   final MessageRepository _repository;
   StreamSubscription<List<ConversationModel>>? _conversationsSub;
@@ -29,30 +29,34 @@ class MessageProvider extends ChangeNotifier {
 
   void listenConversations(String userId) {
     _conversationsSub?.cancel();
-    _conversationsSub = _repository.streamConversationsForUser(userId).listen(
-      (list) {
-        _conversations = list;
-        notifyListeners();
-      },
-      onError: (Object e) {
-        _errorMessage = AppError.message(e);
-        notifyListeners();
-      },
-    );
+    _conversationsSub = _repository
+        .streamConversationsForUser(userId)
+        .listen(
+          (list) {
+            _conversations = list;
+            notifyListeners();
+          },
+          onError: (Object e) {
+            _errorMessage = AppError.message(e);
+            notifyListeners();
+          },
+        );
   }
 
   void listenMessages(String conversationId) {
     _messagesSub?.cancel();
-    _messagesSub = _repository.streamMessages(conversationId).listen(
-      (messages) {
-        _activeMessages = messages;
-        notifyListeners();
-      },
-      onError: (Object e) {
-        _errorMessage = AppError.message(e);
-        notifyListeners();
-      },
-    );
+    _messagesSub = _repository
+        .streamMessages(conversationId)
+        .listen(
+          (messages) {
+            _activeMessages = messages;
+            notifyListeners();
+          },
+          onError: (Object e) {
+            _errorMessage = AppError.message(e);
+            notifyListeners();
+          },
+        );
   }
 
   Future<ConversationModel?> openConversation({
@@ -130,7 +134,9 @@ class MessageProvider extends ChangeNotifier {
   }) async {
     try {
       await _repository.markRead(
-          conversationId: conversationId, userId: userId);
+        conversationId: conversationId,
+        userId: userId,
+      );
     } catch (e) {
       _errorMessage = AppError.message(e);
       notifyListeners();

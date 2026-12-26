@@ -9,7 +9,7 @@ import '../utils/error_messages.dart';
 /// Review submission, editing, deletion, and reporting.
 class ReviewProvider extends ChangeNotifier {
   ReviewProvider({ReviewRepository? repository})
-      : _repository = repository ?? ReviewRepository();
+    : _repository = repository ?? ReviewRepository();
 
   final ReviewRepository _repository;
   StreamSubscription<List<ReviewModel>>? _reviewsSubscription;
@@ -26,16 +26,18 @@ class ReviewProvider extends ChangeNotifier {
 
   void listenArtisanReviews(String artisanId) {
     _reviewsSubscription?.cancel();
-    _reviewsSubscription = _repository.streamArtisanReviews(artisanId).listen(
-      (reviews) {
-        _artisanReviews = reviews;
-        notifyListeners();
-      },
-      onError: (Object e) {
-        _errorMessage = AppError.message(e);
-        notifyListeners();
-      },
-    );
+    _reviewsSubscription = _repository
+        .streamArtisanReviews(artisanId)
+        .listen(
+          (reviews) {
+            _artisanReviews = reviews;
+            notifyListeners();
+          },
+          onError: (Object e) {
+            _errorMessage = AppError.message(e);
+            notifyListeners();
+          },
+        );
   }
 
   Future<ReviewModel?> submitReview(ReviewModel review) async {

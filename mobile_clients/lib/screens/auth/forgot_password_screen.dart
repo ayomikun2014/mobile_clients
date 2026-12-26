@@ -66,12 +66,15 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           children: [
             const AuthBrandedHeader(
               title: 'Forgot password?',
-              subtitle: 'Enter your email and we will send you a link to reset your password.',
+              subtitle:
+                  'Enter your email and we will send you a link to reset your password.',
               showBackButton: true,
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(24, 28, 24, 24),
-              child: _emailSent ? _buildSuccessView(context) : _buildFormView(context, auth),
+              child: _emailSent
+                  ? _buildSuccessView(context)
+                  : _buildFormView(context, auth),
             ),
           ],
         ),
@@ -145,10 +148,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 32),
-        CustomButton(
-          label: 'Back to Sign In',
-          onPressed: () => context.pop(),
-        ),
+        CustomButton(label: 'Back to Sign In', onPressed: () => context.pop()),
         const SizedBox(height: 12),
         TextButton(
           onPressed: () => setState(() => _emailSent = false),

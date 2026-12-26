@@ -23,21 +23,64 @@ class AdminDrawer extends StatelessWidget {
               alignment: Alignment.bottomLeft,
               child: Text(
                 'Admin Panel',
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(color: Colors.white),
+                style: Theme.of(
+                  context,
+                ).textTheme.headlineSmall?.copyWith(color: Colors.white),
               ),
             ),
           ),
-          _DrawerTile(route: AppRoutes.adminHome, icon: Icons.dashboard_outlined, label: 'Dashboard', selected: selected),
-          _DrawerTile(route: AppRoutes.manageUsers, icon: Icons.people_outline, label: 'Users', selected: selected),
-          _DrawerTile(route: AppRoutes.manageArtisans, icon: Icons.handyman_outlined, label: 'Artisans', selected: selected),
-          _DrawerTile(route: AppRoutes.manageCategories, icon: Icons.category_outlined, label: 'Categories', selected: selected),
-          _DrawerTile(route: AppRoutes.manageReviews, icon: Icons.rate_review_outlined, label: 'Reviews', selected: selected),
-          _DrawerTile(route: AppRoutes.adminAnalytics, icon: Icons.analytics_outlined, label: 'Analytics', selected: selected),
-          _DrawerTile(route: AppRoutes.adminNotifications, icon: Icons.notifications_active_outlined, label: 'Notifications', selected: selected),
+          _DrawerTile(
+            route: AppRoutes.adminHome,
+            icon: Icons.dashboard_outlined,
+            label: 'Dashboard',
+            selected: selected,
+          ),
+          _DrawerTile(
+            route: AppRoutes.manageUsers,
+            icon: Icons.people_outline,
+            label: 'Users',
+            selected: selected,
+          ),
+          _DrawerTile(
+            route: AppRoutes.manageArtisans,
+            icon: Icons.handyman_outlined,
+            label: 'Artisans',
+            selected: selected,
+          ),
+          _DrawerTile(
+            route: AppRoutes.manageCategories,
+            icon: Icons.category_outlined,
+            label: 'Categories',
+            selected: selected,
+          ),
+          _DrawerTile(
+            route: AppRoutes.manageReviews,
+            icon: Icons.rate_review_outlined,
+            label: 'Reviews',
+            selected: selected,
+          ),
+          _DrawerTile(
+            route: AppRoutes.adminAnalytics,
+            icon: Icons.analytics_outlined,
+            label: 'Analytics',
+            selected: selected,
+          ),
+          _DrawerTile(
+            route: AppRoutes.adminNotifications,
+            icon: Icons.notifications_active_outlined,
+            label: 'Notifications',
+            selected: selected,
+          ),
           const Divider(),
           ListTile(
             leading: const Icon(Icons.logout_rounded, color: AppColors.error),
-            title: const Text('Log out', style: TextStyle(color: AppColors.error, fontWeight: FontWeight.w600)),
+            title: const Text(
+              'Log out',
+              style: TextStyle(
+                color: AppColors.error,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
             onTap: () async {
               final nav = Navigator.of(context);
               final auth = context.read<AuthProvider>();
@@ -52,7 +95,12 @@ class AdminDrawer extends StatelessWidget {
 }
 
 class _DrawerTile extends StatelessWidget {
-  const _DrawerTile({required this.route, required this.icon, required this.label, required this.selected});
+  const _DrawerTile({
+    required this.route,
+    required this.icon,
+    required this.label,
+    required this.selected,
+  });
 
   final String route;
   final IconData icon;

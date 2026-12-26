@@ -41,7 +41,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
 
     final refId = notification.referenceId;
     if (refId != null &&
-        (notification.type.startsWith('booking') || notification.type == AppConstants.notifyEmergency)) {
+        (notification.type.startsWith('booking') ||
+            notification.type == AppConstants.notifyEmergency)) {
       context.push(BookingDetailsScreen(bookingId: refId));
     }
   }
@@ -109,7 +110,10 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                     color: AppColors.error,
                     alignment: Alignment.centerRight,
                     padding: const EdgeInsets.only(right: 20),
-                    child: const Icon(Icons.delete_outline, color: Colors.white),
+                    child: const Icon(
+                      Icons.delete_outline,
+                      color: Colors.white,
+                    ),
                   ),
                   onDismissed: (_) => provider.deleteNotification(n.id),
                   child: ListTile(
@@ -119,23 +123,42 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                           : AppColors.primary.withValues(alpha: 0.15),
                       child: Icon(
                         _iconForType(n.type),
-                        color: n.isRead ? AppColors.lightTextSecondary : AppColors.primary,
+                        color: n.isRead
+                            ? AppColors.lightTextSecondary
+                            : AppColors.primary,
                         size: 20,
                       ),
                     ),
                     title: Text(
                       n.title,
-                      style: TextStyle(fontWeight: n.isRead ? FontWeight.normal : FontWeight.w700),
+                      style: TextStyle(
+                        fontWeight: n.isRead
+                            ? FontWeight.normal
+                            : FontWeight.w700,
+                      ),
                     ),
                     subtitle: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(n.body, maxLines: 2, overflow: TextOverflow.ellipsis),
+                        Text(
+                          n.body,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                         const SizedBox(height: 4),
-                        Text(timeago.format(n.createdAt), style: Theme.of(context).textTheme.bodySmall),
+                        Text(
+                          timeago.format(n.createdAt),
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
                       ],
                     ),
-                    trailing: n.isRead ? null : const Icon(Icons.circle, size: 10, color: AppColors.primary),
+                    trailing: n.isRead
+                        ? null
+                        : const Icon(
+                            Icons.circle,
+                            size: 10,
+                            color: AppColors.primary,
+                          ),
                     onTap: () => _onTap(n),
                   ),
                 );

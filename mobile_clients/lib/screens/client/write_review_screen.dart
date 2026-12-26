@@ -19,11 +19,8 @@ import '../../widgets/loading_overlay.dart';
 
 /// Submit or edit a review for a completed booking.
 class WriteReviewScreen extends StatefulWidget {
-  const WriteReviewScreen({
-    super.key,
-    this.booking,
-    this.existingReview,
-  }) : assert(booking != null || existingReview != null);
+  const WriteReviewScreen({super.key, this.booking, this.existingReview})
+    : assert(booking != null || existingReview != null);
 
   final BookingModel? booking;
   final ReviewModel? existingReview;
@@ -78,7 +75,10 @@ class _WriteReviewScreenState extends State<WriteReviewScreen> {
       final review = widget.existingReview!;
       final photoUrls = List<String>.from(_existingUrls);
       for (final file in _newPhotos) {
-        final url = await _storage.uploadReviewPhoto(reviewId: review.id, file: file);
+        final url = await _storage.uploadReviewPhoto(
+          reviewId: review.id,
+          file: file,
+        );
         photoUrls.add(url);
       }
       final updated = review.copyWith(
@@ -89,7 +89,12 @@ class _WriteReviewScreenState extends State<WriteReviewScreen> {
       );
       final ok = await reviewProvider.updateReview(updated);
       if (mounted) {
-        Helpers.showSnack(context, ok ? 'Review updated' : 'Update failed', isError: !ok, isSuccess: ok);
+        Helpers.showSnack(
+          context,
+          ok ? 'Review updated' : 'Update failed',
+          isError: !ok,
+          isSuccess: ok,
+        );
         if (ok) Navigator.pop(context);
       }
       return;
@@ -112,7 +117,11 @@ class _WriteReviewScreenState extends State<WriteReviewScreen> {
     final created = await reviewProvider.submitReview(review);
     if (created == null) {
       if (mounted) {
-        Helpers.showSnack(context, reviewProvider.errorMessage ?? 'Failed', isError: true);
+        Helpers.showSnack(
+          context,
+          reviewProvider.errorMessage ?? 'Failed',
+          isError: true,
+        );
       }
       return;
     }
@@ -140,7 +149,10 @@ class _WriteReviewScreenState extends State<WriteReviewScreen> {
           child: ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              Text('Your rating', style: Theme.of(context).textTheme.titleMedium),
+              Text(
+                'Your rating',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
               const SizedBox(height: 12),
               Center(
                 child: RatingBar.builder(
@@ -150,7 +162,10 @@ class _WriteReviewScreenState extends State<WriteReviewScreen> {
                   itemSize: 40,
                   glow: false,
                   unratedColor: AppColors.lightBorder,
-                  itemBuilder: (_, __) => const Icon(Icons.star_rounded, color: AppColors.secondary),
+                  itemBuilder: (_, __) => const Icon(
+                    Icons.star_rounded,
+                    color: AppColors.secondary,
+                  ),
                   onRatingUpdate: (v) => setState(() => _rating = v),
                 ),
               ),
@@ -163,7 +178,10 @@ class _WriteReviewScreenState extends State<WriteReviewScreen> {
                 validator: (v) => Validators.minLength(v, 10, 'Review'),
               ),
               const SizedBox(height: 16),
-              Text('Photos (optional)', style: Theme.of(context).textTheme.titleMedium),
+              Text(
+                'Photos (optional)',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
               const SizedBox(height: 8),
               Wrap(
                 spacing: 8,
@@ -174,14 +192,24 @@ class _WriteReviewScreenState extends State<WriteReviewScreen> {
                       children: [
                         ClipRRect(
                           borderRadius: BorderRadius.circular(8),
-                          child: Image.network(url, width: 72, height: 72, fit: BoxFit.cover),
+                          child: Image.network(
+                            url,
+                            width: 72,
+                            height: 72,
+                            fit: BoxFit.cover,
+                          ),
                         ),
                         Positioned(
                           top: 0,
                           right: 0,
                           child: GestureDetector(
-                            onTap: () => setState(() => _existingUrls.remove(url)),
-                            child: const Icon(Icons.cancel, color: AppColors.error, size: 20),
+                            onTap: () =>
+                                setState(() => _existingUrls.remove(url)),
+                            child: const Icon(
+                              Icons.cancel,
+                              color: AppColors.error,
+                              size: 20,
+                            ),
                           ),
                         ),
                       ],
@@ -190,7 +218,12 @@ class _WriteReviewScreenState extends State<WriteReviewScreen> {
                   ..._newPhotos.map(
                     (f) => ClipRRect(
                       borderRadius: BorderRadius.circular(8),
-                      child: Image.file(f, width: 72, height: 72, fit: BoxFit.cover),
+                      child: Image.file(
+                        f,
+                        width: 72,
+                        height: 72,
+                        fit: BoxFit.cover,
+                      ),
                     ),
                   ),
                   InkWell(

@@ -44,7 +44,8 @@ class ReviewModel extends Equatable {
       bookingId: (map['booking_id'] ?? map['bookingId'] as String?) ?? '',
       clientId: (map['client_id'] ?? map['clientId'] as String?) ?? '',
       clientName: (map['client_name'] ?? map['clientName'] as String?) ?? '',
-      clientPhotoUrl: (map['client_photo_url'] ?? map['clientPhotoUrl']) as String?,
+      clientPhotoUrl:
+          (map['client_photo_url'] ?? map['clientPhotoUrl']) as String?,
       artisanId: (map['artisan_id'] ?? map['artisanId'] as String?) ?? '',
       rating: (map['rating'] as num?)?.toDouble() ?? 0,
       comment: map['comment'] as String? ?? '',

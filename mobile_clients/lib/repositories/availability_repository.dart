@@ -6,26 +6,35 @@ import '../utils/extensions.dart';
 /// Artisan weekly availability schedule management using Supabase.
 class AvailabilityRepository {
   AvailabilityRepository({SupabaseService? supabase})
-      : _supabase = supabase ?? SupabaseService();
+    : _supabase = supabase ?? SupabaseService();
 
   final SupabaseService _supabase;
 
   Future<AvailabilityModel> getOrCreate(String artisanId) async {
-    final doc = await _supabase.getDoc(AppConfig.availabilityCollection, artisanId);
+    final doc = await _supabase.getDoc(
+      AppConfig.availabilityCollection,
+      artisanId,
+    );
     if (doc != null) {
       return AvailabilityModel.fromMap(doc, artisanId);
     }
 
     final defaultSchedule = AvailabilityModel.defaultSchedule(artisanId);
-    await _supabase.setDoc(AppConfig.availabilityCollection, artisanId, defaultSchedule.toMap());
+    await _supabase.setDoc(
+      AppConfig.availabilityCollection,
+      artisanId,
+      defaultSchedule.toMap(),
+    );
     return defaultSchedule;
   }
 
   Stream<AvailabilityModel?> streamByArtisan(String artisanId) {
-    return _supabase.docStream(AppConfig.availabilityCollection, artisanId).map((doc) {
-      if (doc == null) return null;
-      return AvailabilityModel.fromMap(doc, artisanId);
-    });
+    return _supabase.docStream(AppConfig.availabilityCollection, artisanId).map(
+      (doc) {
+        if (doc == null) return null;
+        return AvailabilityModel.fromMap(doc, artisanId);
+      },
+    );
   }
 
   Future<void> update(AvailabilityModel availability) async {
@@ -36,7 +45,11 @@ class AvailabilityRepository {
       blockedDates: availability.blockedDates,
       updatedAt: DateTime.now(),
     );
-    await _supabase.setDoc(AppConfig.availabilityCollection, availability.artisanId, updated.toMap());
+    await _supabase.setDoc(
+      AppConfig.availabilityCollection,
+      availability.artisanId,
+      updated.toMap(),
+    );
   }
 
   Future<void> blockDate(String artisanId, DateTime date) async {

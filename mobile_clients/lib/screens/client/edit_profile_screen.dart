@@ -55,7 +55,10 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   }
 
   Future<void> _pickPhoto() async {
-    final file = await _picker.pickImage(source: ImageSource.gallery, imageQuality: 85);
+    final file = await _picker.pickImage(
+      source: ImageSource.gallery,
+      imageQuality: 85,
+    );
     if (file != null) setState(() => _newPhoto = File(file.path));
   }
 
@@ -68,7 +71,10 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
     String? photoUrl;
     if (_newPhoto != null) {
-      photoUrl = await _storage.uploadProfileImage(userId: auth.user!.uid, file: _newPhoto!);
+      photoUrl = await _storage.uploadProfileImage(
+        userId: auth.user!.uid,
+        file: _newPhoto!,
+      );
     }
 
     final ok = await auth.updateClientProfile(
@@ -83,7 +89,12 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     );
 
     if (mounted) {
-      Helpers.showSnack(context, ok ? 'Profile updated' : auth.errorMessage ?? 'Update failed', isError: !ok, isSuccess: ok);
+      Helpers.showSnack(
+        context,
+        ok ? 'Profile updated' : auth.errorMessage ?? 'Update failed',
+        isError: !ok,
+        isSuccess: ok,
+      );
       if (ok) Navigator.pop(context);
     }
   }
@@ -106,7 +117,10 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 child: Stack(
                   children: [
                     _newPhoto != null
-                        ? CircleAvatar(radius: 48, backgroundImage: FileImage(_newPhoto!))
+                        ? CircleAvatar(
+                            radius: 48,
+                            backgroundImage: FileImage(_newPhoto!),
+                          )
                         : ProfileAvatar(
                             imageUrl: client?.photoUrl,
                             name: client?.fullName ?? '',

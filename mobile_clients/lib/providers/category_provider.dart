@@ -9,7 +9,7 @@ import '../utils/error_messages.dart';
 /// Service category list with automatic seeding when empty.
 class CategoryProvider extends ChangeNotifier {
   CategoryProvider({CategoryRepository? repository})
-      : _repository = repository ?? CategoryRepository();
+    : _repository = repository ?? CategoryRepository();
 
   final CategoryRepository _repository;
   StreamSubscription<List<CategoryModel>>? _subscription;

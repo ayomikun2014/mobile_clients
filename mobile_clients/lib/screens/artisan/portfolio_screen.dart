@@ -75,8 +75,12 @@ class _PortfolioScreenState extends State<PortfolioScreen> {
                           children: [
                             ClipRRect(
                               borderRadius: BorderRadius.circular(10),
-                              child: Image.memory(images[i],
-                                  height: 100, width: 100, fit: BoxFit.cover),
+                              child: Image.memory(
+                                images[i],
+                                height: 100,
+                                width: 100,
+                                fit: BoxFit.cover,
+                              ),
                             ),
                             Positioned(
                               top: 2,
@@ -93,16 +97,20 @@ class _PortfolioScreenState extends State<PortfolioScreen> {
                       ),
                     ),
                     const SizedBox(height: 8),
-                    Text('${images.length} selected',
-                        style: Theme.of(context).textTheme.bodySmall),
+                    Text(
+                      '${images.length} selected',
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
                     const SizedBox(height: 8),
                   ],
                   OutlinedButton.icon(
                     onPressed: pick,
                     icon: const Icon(Icons.add_photo_alternate_outlined),
-                    label: Text(images.isEmpty
-                        ? 'Add Photos (required)'
-                        : 'Add More Photos'),
+                    label: Text(
+                      images.isEmpty
+                          ? 'Add Photos (required)'
+                          : 'Add More Photos',
+                    ),
                   ),
                   if (images.isEmpty)
                     Padding(
@@ -110,8 +118,8 @@ class _PortfolioScreenState extends State<PortfolioScreen> {
                       child: Text(
                         'At least one photo is required.',
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              color: Theme.of(context).colorScheme.error,
-                            ),
+                          color: Theme.of(context).colorScheme.error,
+                        ),
                       ),
                     ),
                   const SizedBox(height: 12),
@@ -122,19 +130,22 @@ class _PortfolioScreenState extends State<PortfolioScreen> {
                   ),
                   const SizedBox(height: 8),
                   CustomTextField(
-                      controller: descController,
-                      label: 'Description',
-                      maxLines: 3),
+                    controller: descController,
+                    label: 'Description',
+                    maxLines: 3,
+                  ),
                 ],
               ),
             ),
             actions: [
               TextButton(
-                  onPressed: () => Navigator.pop(ctx, false),
-                  child: const Text('Cancel')),
+                onPressed: () => Navigator.pop(ctx, false),
+                child: const Text('Cancel'),
+              ),
               ElevatedButton(
-                  onPressed: canSave ? () => Navigator.pop(ctx, true) : null,
-                  child: const Text('Add')),
+                onPressed: canSave ? () => Navigator.pop(ctx, true) : null,
+                child: const Text('Add'),
+              ),
             ],
           );
         },
@@ -161,9 +172,12 @@ class _PortfolioScreenState extends State<PortfolioScreen> {
     descController.dispose();
 
     if (mounted) {
-      Helpers.showSnack(context,
-          ok ? 'Portfolio item added' : provider.errorMessage ?? 'Failed',
-          isSuccess: ok, isError: !ok);
+      Helpers.showSnack(
+        context,
+        ok ? 'Portfolio item added' : provider.errorMessage ?? 'Failed',
+        isSuccess: ok,
+        isError: !ok,
+      );
     }
   }
 
@@ -181,8 +195,11 @@ class _PortfolioScreenState extends State<PortfolioScreen> {
     final ok = await provider.deleteItem(id);
     if (mounted) {
       Helpers.showSnack(
-          context, ok ? 'Deleted' : provider.errorMessage ?? 'Failed',
-          isSuccess: ok, isError: !ok);
+        context,
+        ok ? 'Deleted' : provider.errorMessage ?? 'Failed',
+        isSuccess: ok,
+        isError: !ok,
+      );
     }
   }
 
@@ -208,7 +225,9 @@ class _PortfolioScreenState extends State<PortfolioScreen> {
             'Portfolio',
             style: TextStyle(
               fontSize: 11,
-              color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.6),
+              color: Theme.of(
+                context,
+              ).colorScheme.primary.withValues(alpha: 0.6),
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -244,16 +263,19 @@ class _PortfolioScreenState extends State<PortfolioScreen> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(Icons.photo_library_outlined,
-                            size: 64,
-                            color: Theme.of(context).colorScheme.outline),
+                        Icon(
+                          Icons.photo_library_outlined,
+                          size: 64,
+                          color: Theme.of(context).colorScheme.outline,
+                        ),
                         const SizedBox(height: 16),
                         const Text('No portfolio items yet'),
                         const SizedBox(height: 16),
                         CustomButton(
-                            label: 'Add First Item',
-                            fullWidth: false,
-                            onPressed: _addItem),
+                          label: 'Add First Item',
+                          fullWidth: false,
+                          onPressed: _addItem,
+                        ),
                       ],
                     ),
                   ),
@@ -283,12 +305,12 @@ class _PortfolioScreenState extends State<PortfolioScreen> {
                             onTap: images.isEmpty
                                 ? null
                                 : () => ImageGalleryDialog.open(
-                                      context,
-                                      urls: images,
-                                      title: item.title,
-                                      subtitle: item.description,
-                                      heroPrefix: 'portfolio-${item.id}',
-                                    ),
+                                    context,
+                                    urls: images,
+                                    title: item.title,
+                                    subtitle: item.description,
+                                    heroPrefix: 'portfolio-${item.id}',
+                                  ),
                             child: Stack(
                               fit: StackFit.expand,
                               children: [
@@ -302,8 +324,10 @@ class _PortfolioScreenState extends State<PortfolioScreen> {
                                           .primary
                                           .withValues(alpha: 0.1),
                                       child: const Center(
-                                          child: CircularProgressIndicator(
-                                              strokeWidth: 2)),
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 2,
+                                        ),
+                                      ),
                                     ),
                                     errorWidget: (_, __, ___) =>
                                         _buildDefaultPlaceholder(context),
@@ -317,23 +341,30 @@ class _PortfolioScreenState extends State<PortfolioScreen> {
                                     right: 6,
                                     child: Container(
                                       padding: const EdgeInsets.symmetric(
-                                          horizontal: 8, vertical: 3),
+                                        horizontal: 8,
+                                        vertical: 3,
+                                      ),
                                       decoration: BoxDecoration(
                                         color: Colors.black54,
-                                        borderRadius:
-                                            BorderRadius.circular(20),
+                                        borderRadius: BorderRadius.circular(20),
                                       ),
                                       child: Row(
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
-                                          const Icon(Icons.collections_rounded,
-                                              size: 12, color: Colors.white),
+                                          const Icon(
+                                            Icons.collections_rounded,
+                                            size: 12,
+                                            color: Colors.white,
+                                          ),
                                           const SizedBox(width: 4),
-                                          Text('${images.length}',
-                                              style: const TextStyle(
-                                                  color: Colors.white,
-                                                  fontSize: 11,
-                                                  fontWeight: FontWeight.w600)),
+                                          Text(
+                                            '${images.length}',
+                                            style: const TextStyle(
+                                              color: Colors.white,
+                                              fontSize: 11,
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                          ),
                                         ],
                                       ),
                                     ),
@@ -347,22 +378,26 @@ class _PortfolioScreenState extends State<PortfolioScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(item.title,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style:
-                                      Theme.of(context).textTheme.titleSmall),
+                              Text(
+                                item.title,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context).textTheme.titleSmall,
+                              ),
                               if (item.description.isNotEmpty)
-                                Text(item.description,
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
-                                    style:
-                                        Theme.of(context).textTheme.bodySmall),
+                                Text(
+                                  item.description,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: Theme.of(context).textTheme.bodySmall,
+                                ),
                               Align(
                                 alignment: Alignment.centerRight,
                                 child: IconButton(
-                                  icon: const Icon(Icons.delete_outline,
-                                      size: 20),
+                                  icon: const Icon(
+                                    Icons.delete_outline,
+                                    size: 20,
+                                  ),
                                   onPressed: () => _deleteItem(item.id),
                                 ),
                               ),

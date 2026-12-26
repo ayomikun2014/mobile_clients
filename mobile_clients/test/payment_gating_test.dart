@@ -91,8 +91,10 @@ void main() {
 
     test('cash awaiting confirmation also blocks cancelling', () {
       expect(
-        booking(status: 'accepted', paymentStatus: 'awaiting_confirmation')
-            .canCancel,
+        booking(
+          status: 'accepted',
+          paymentStatus: 'awaiting_confirmation',
+        ).canCancel,
         isFalse,
       );
     });

@@ -74,10 +74,18 @@ class _RegisterArtisanScreenState extends State<RegisterArtisanScreen> {
 
     if (!mounted) return;
     if (success) {
-      Helpers.showSnack(context, 'Registration successful! Awaiting admin approval.', isSuccess: true);
+      Helpers.showSnack(
+        context,
+        'Registration successful! Awaiting admin approval.',
+        isSuccess: true,
+      );
       Navigator.of(context).pushReplacementNamed(AppRoutes.artisanHome);
     } else {
-      Helpers.showSnack(context, auth.errorMessage ?? 'Registration failed', isError: true);
+      Helpers.showSnack(
+        context,
+        auth.errorMessage ?? 'Registration failed',
+        isError: true,
+      );
     }
   }
 
@@ -101,23 +109,56 @@ class _RegisterArtisanScreenState extends State<RegisterArtisanScreen> {
                 key: _formKey,
                 child: Column(
                   children: [
-                    CustomTextField(controller: _fullNameController, label: 'Full Name', validator: Validators.name),
+                    CustomTextField(
+                      controller: _fullNameController,
+                      label: 'Full Name',
+                      validator: Validators.name,
+                    ),
                     const SizedBox(height: 12),
-                    CustomTextField(controller: _emailController, label: 'Email', validator: Validators.email, keyboardType: TextInputType.emailAddress),
+                    CustomTextField(
+                      controller: _emailController,
+                      label: 'Email',
+                      validator: Validators.email,
+                      keyboardType: TextInputType.emailAddress,
+                    ),
                     const SizedBox(height: 12),
-                    CustomTextField(controller: _phoneController, label: 'Phone', validator: Validators.phone, keyboardType: TextInputType.phone),
+                    CustomTextField(
+                      controller: _phoneController,
+                      label: 'Phone',
+                      validator: Validators.phone,
+                      keyboardType: TextInputType.phone,
+                    ),
                     const SizedBox(height: 12),
-                    CustomTextField(controller: _passwordController, label: 'Password', obscureText: true, enableObscureToggle: true, validator: Validators.password),
+                    CustomTextField(
+                      controller: _passwordController,
+                      label: 'Password',
+                      obscureText: true,
+                      enableObscureToggle: true,
+                      validator: Validators.password,
+                    ),
                     const SizedBox(height: 12),
-                    CustomTextField(controller: _businessNameController, label: 'Business Name', validator: (v) => Validators.required(v, 'Business name')),
+                    CustomTextField(
+                      controller: _businessNameController,
+                      label: 'Business Name',
+                      validator: (v) => Validators.required(v, 'Business name'),
+                    ),
                     const SizedBox(height: 12),
-                    CustomTextField(controller: _tradeController, label: 'Trade / Specialty', validator: (v) => Validators.required(v, 'Trade')),
+                    CustomTextField(
+                      controller: _tradeController,
+                      label: 'Trade / Specialty',
+                      validator: (v) => Validators.required(v, 'Trade'),
+                    ),
                     const SizedBox(height: 12),
                     DropdownButtonFormField<String>(
                       initialValue: _categoryId,
                       decoration: const InputDecoration(labelText: 'Category'),
                       items: categories
-                          .map((c) => DropdownMenuItem(value: c.id, child: Text(c.name)))
+                          .map(
+                            (c) => DropdownMenuItem(
+                              value: c.id,
+                              child: Text(c.name),
+                            ),
+                          )
                           .toList(),
                       onChanged: (v) => setState(() => _categoryId = v),
                       validator: (v) => v == null ? 'Select a category' : null,
@@ -132,8 +173,11 @@ class _RegisterArtisanScreenState extends State<RegisterArtisanScreen> {
                             controller: _minPriceController,
                             label: 'Price From (${AppConfig.currencySymbol})',
                             keyboardType: TextInputType.number,
-                            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                            validator: (v) => Validators.required(v, 'Starting price'),
+                            inputFormatters: [
+                              FilteringTextInputFormatter.digitsOnly,
+                            ],
+                            validator: (v) =>
+                                Validators.required(v, 'Starting price'),
                           ),
                         ),
                         const SizedBox(width: 12),
@@ -142,14 +186,24 @@ class _RegisterArtisanScreenState extends State<RegisterArtisanScreen> {
                             controller: _maxPriceController,
                             label: 'Price To (${AppConfig.currencySymbol})',
                             keyboardType: TextInputType.number,
-                            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                            inputFormatters: [
+                              FilteringTextInputFormatter.digitsOnly,
+                            ],
                             validator: (v) {
-                              final required = Validators.required(v, 'Upper price');
+                              final required = Validators.required(
+                                v,
+                                'Upper price',
+                              );
                               if (required != null) return required;
-                              final maxV = double.tryParse((v ?? '').trim()) ?? 0;
+                              final maxV =
+                                  double.tryParse((v ?? '').trim()) ?? 0;
                               final minV =
-                                  double.tryParse(_minPriceController.text.trim()) ?? 0;
-                              if (maxV < minV) return 'Must be above the lower price';
+                                  double.tryParse(
+                                    _minPriceController.text.trim(),
+                                  ) ??
+                                  0;
+                              if (maxV < minV)
+                                return 'Must be above the lower price';
                               return null;
                             },
                           ),
@@ -157,7 +211,11 @@ class _RegisterArtisanScreenState extends State<RegisterArtisanScreen> {
                       ],
                     ),
                     const SizedBox(height: 24),
-                    CustomButton(label: 'Create Account', isLoading: auth.isLoading, onPressed: _register),
+                    CustomButton(
+                      label: 'Create Account',
+                      isLoading: auth.isLoading,
+                      onPressed: _register,
+                    ),
                   ],
                 ),
               ),

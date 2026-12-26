@@ -17,11 +17,26 @@ class AvailabilityModel extends Equatable {
   });
 
   factory AvailabilityModel.defaultSchedule(String artisanId) {
-    final days = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+    final days = [
+      'monday',
+      'tuesday',
+      'wednesday',
+      'thursday',
+      'friday',
+      'saturday',
+    ];
     final schedule = <String, DaySchedule>{
       for (final day in days)
-        day: const DaySchedule(isAvailable: true, startTime: '08:00 AM', endTime: '06:00 PM'),
-      'sunday': const DaySchedule(isAvailable: false, startTime: '08:00 AM', endTime: '06:00 PM'),
+        day: const DaySchedule(
+          isAvailable: true,
+          startTime: '08:00 AM',
+          endTime: '06:00 PM',
+        ),
+      'sunday': const DaySchedule(
+        isAvailable: false,
+        startTime: '08:00 AM',
+        endTime: '06:00 PM',
+      ),
     };
     return AvailabilityModel(
       id: artisanId,
@@ -36,7 +51,10 @@ class AvailabilityModel extends Equatable {
         ? id
         : (map['id'] ?? map['artisan_id'] ?? '').toString();
 
-    final raw = (map['weekly_schedule'] ?? map['weeklySchedule']) as Map<String, dynamic>? ?? {};
+    final raw =
+        (map['weekly_schedule'] ?? map['weeklySchedule'])
+            as Map<String, dynamic>? ??
+        {};
     final schedule = raw.map(
       (key, value) => MapEntry(
         key,
@@ -114,8 +132,10 @@ class DaySchedule extends Equatable {
 
   factory DaySchedule.fromMap(Map<String, dynamic> map) {
     return DaySchedule(
-      isAvailable: (map['is_available'] ?? map['isAvailable']) as bool? ?? false,
-      startTime: (map['start_time'] ?? map['startTime']) as String? ?? '08:00 AM',
+      isAvailable:
+          (map['is_available'] ?? map['isAvailable']) as bool? ?? false,
+      startTime:
+          (map['start_time'] ?? map['startTime']) as String? ?? '08:00 AM',
       endTime: (map['end_time'] ?? map['endTime']) as String? ?? '06:00 PM',
     );
   }
@@ -128,7 +148,11 @@ class DaySchedule extends Equatable {
     };
   }
 
-  DaySchedule copyWith({bool? isAvailable, String? startTime, String? endTime}) {
+  DaySchedule copyWith({
+    bool? isAvailable,
+    String? startTime,
+    String? endTime,
+  }) {
     return DaySchedule(
       isAvailable: isAvailable ?? this.isAvailable,
       startTime: startTime ?? this.startTime,

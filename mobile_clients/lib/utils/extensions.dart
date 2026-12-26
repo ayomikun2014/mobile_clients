@@ -37,7 +37,9 @@ extension ContextX on BuildContext {
     String route, {
     Object? arguments,
   }) {
-    return Navigator.of(this).pushReplacementNamed<T, TO>(route, arguments: arguments);
+    return Navigator.of(
+      this,
+    ).pushReplacementNamed<T, TO>(route, arguments: arguments);
   }
 
   void pushNamedAndRemoveUntil(String route) {

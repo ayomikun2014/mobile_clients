@@ -89,28 +89,36 @@ class _ArtisanHomeScreenState extends State<ArtisanHomeScreen> {
         onDestinationSelected: (i) => setState(() => _index = i),
         destinations: [
           const NavigationDestination(
-              icon: Icon(Icons.dashboard_outlined),
-              selectedIcon: Icon(Icons.dashboard),
-              label: 'Dashboard'),
+            icon: Icon(Icons.dashboard_outlined),
+            selectedIcon: Icon(Icons.dashboard),
+            label: 'Dashboard',
+          ),
           NavigationDestination(
-              icon: TabIcon(
-                  icon: Icons.calendar_month_outlined,
-                  count: jobsNeedingAction),
-              selectedIcon:
-                  TabIcon(icon: Icons.calendar_month, count: jobsNeedingAction),
-              label: 'Bookings'),
+            icon: TabIcon(
+              icon: Icons.calendar_month_outlined,
+              count: jobsNeedingAction,
+            ),
+            selectedIcon: TabIcon(
+              icon: Icons.calendar_month,
+              count: jobsNeedingAction,
+            ),
+            label: 'Bookings',
+          ),
           NavigationDestination(
-              icon: TabIcon(icon: Icons.chat_outlined, count: unreadMessages),
-              selectedIcon: TabIcon(icon: Icons.chat, count: unreadMessages),
-              label: 'Messages'),
+            icon: TabIcon(icon: Icons.chat_outlined, count: unreadMessages),
+            selectedIcon: TabIcon(icon: Icons.chat, count: unreadMessages),
+            label: 'Messages',
+          ),
           const NavigationDestination(
-              icon: Icon(Icons.photo_library_outlined),
-              selectedIcon: Icon(Icons.photo_library),
-              label: 'Portfolio'),
+            icon: Icon(Icons.photo_library_outlined),
+            selectedIcon: Icon(Icons.photo_library),
+            label: 'Portfolio',
+          ),
           const NavigationDestination(
-              icon: Icon(Icons.person_outline),
-              selectedIcon: Icon(Icons.person),
-              label: 'Profile'),
+            icon: Icon(Icons.person_outline),
+            selectedIcon: Icon(Icons.person),
+            label: 'Profile',
+          ),
         ],
       ),
     );
@@ -118,10 +126,7 @@ class _ArtisanHomeScreenState extends State<ArtisanHomeScreen> {
 }
 
 class _DashboardTab extends StatelessWidget {
-  const _DashboardTab({
-    required this.artisanName,
-    required this.onGoToProfile,
-  });
+  const _DashboardTab({required this.artisanName, required this.onGoToProfile});
 
   final String artisanName;
   final VoidCallback onGoToProfile;
@@ -169,7 +174,10 @@ class _DashboardTab extends StatelessWidget {
             ],
             flexibleSpace: FlexibleSpaceBar(
               titlePadding: const EdgeInsetsDirectional.only(
-                  start: 16, bottom: 16, end: 16),
+                start: 16,
+                bottom: 16,
+                end: 16,
+              ),
               title: Text(
                 '${Helpers.greeting()}, $artisanName',
                 style: const TextStyle(
@@ -243,12 +251,15 @@ class _DashboardTab extends StatelessWidget {
                       color: AppColors.error.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
-                          color: AppColors.error.withValues(alpha: 0.4)),
+                        color: AppColors.error.withValues(alpha: 0.4),
+                      ),
                     ),
                     child: Row(
                       children: [
-                        Icon(Icons.visibility_off_outlined,
-                            color: AppColors.error),
+                        Icon(
+                          Icons.visibility_off_outlined,
+                          color: AppColors.error,
+                        ),
                         const SizedBox(width: 12),
                         Expanded(
                           child: Text(
@@ -257,8 +268,9 @@ class _DashboardTab extends StatelessWidget {
                           ),
                         ),
                         TextButton(
-                            onPressed: onGoToProfile,
-                            child: const Text('Profile')),
+                          onPressed: onGoToProfile,
+                          child: const Text('Profile'),
+                        ),
                       ],
                     ),
                   ),
@@ -271,24 +283,28 @@ class _DashboardTab extends StatelessWidget {
                   childAspectRatio: 1.25,
                   children: [
                     StatCard(
-                        label: 'Pending Requests',
-                        value: '$pending',
-                        icon: Icons.pending_actions_rounded,
-                        color: AppColors.warning),
+                      label: 'Pending Requests',
+                      value: '$pending',
+                      icon: Icons.pending_actions_rounded,
+                      color: AppColors.warning,
+                    ),
                     StatCard(
-                        label: "Today's Jobs",
-                        value: '$todayJobs',
-                        icon: Icons.today_rounded,
-                        color: AppColors.info),
+                      label: "Today's Jobs",
+                      value: '$todayJobs',
+                      icon: Icons.today_rounded,
+                      color: AppColors.info,
+                    ),
                     StatCard(
-                        label: 'Total Earnings',
-                        value: Helpers.formatCurrency(artisan.totalEarnings),
-                        icon: Icons.payments_rounded),
+                      label: 'Total Earnings',
+                      value: Helpers.formatCurrency(artisan.totalEarnings),
+                      icon: Icons.payments_rounded,
+                    ),
                     StatCard(
-                        label: 'Completed Jobs',
-                        value: '${artisan.completedBookings}',
-                        icon: Icons.task_alt_rounded,
-                        color: AppColors.success),
+                      label: 'Completed Jobs',
+                      value: '${artisan.completedBookings}',
+                      icon: Icons.task_alt_rounded,
+                      color: AppColors.success,
+                    ),
                   ],
                 ),
                 const SizedBox(height: 16),
@@ -298,17 +314,21 @@ class _DashboardTab extends StatelessWidget {
                     child: Row(
                       children: [
                         RatingDisplay(
-                            rating: artisan.averageRating,
-                            reviewCount: artisan.totalReviews),
+                          rating: artisan.averageRating,
+                          reviewCount: artisan.totalReviews,
+                        ),
                         const Spacer(),
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
-                            Text('Average Rating',
-                                style: Theme.of(context).textTheme.bodySmall),
                             Text(
-                                '${artisan.averageRating.toStringAsFixed(1)} / 5',
-                                style: Theme.of(context).textTheme.titleLarge),
+                              'Average Rating',
+                              style: Theme.of(context).textTheme.bodySmall,
+                            ),
+                            Text(
+                              '${artisan.averageRating.toStringAsFixed(1)} / 5',
+                              style: Theme.of(context).textTheme.titleLarge,
+                            ),
                           ],
                         ),
                       ],
@@ -316,8 +336,10 @@ class _DashboardTab extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 16),
-                Text('Quick Actions',
-                    style: Theme.of(context).textTheme.titleMedium),
+                Text(
+                  'Quick Actions',
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 8,
@@ -326,8 +348,9 @@ class _DashboardTab extends StatelessWidget {
                     ActionChip(
                       avatar: const Icon(Icons.schedule, size: 18),
                       label: const Text('Availability'),
-                      onPressed: () => Navigator.of(context)
-                          .pushNamed(AppRoutes.availability),
+                      onPressed: () => Navigator.of(
+                        context,
+                      ).pushNamed(AppRoutes.availability),
                     ),
                     ActionChip(
                       avatar: const Icon(Icons.bar_chart, size: 18),
@@ -338,8 +361,9 @@ class _DashboardTab extends StatelessWidget {
                     ActionChip(
                       avatar: const Icon(Icons.build_circle_outlined, size: 18),
                       label: const Text('Services'),
-                      onPressed: () => Navigator.of(context)
-                          .pushNamed(AppRoutes.artisanServices),
+                      onPressed: () => Navigator.of(
+                        context,
+                      ).pushNamed(AppRoutes.artisanServices),
                     ),
                   ],
                 ),
@@ -347,8 +371,10 @@ class _DashboardTab extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('Recent Requests',
-                        style: Theme.of(context).textTheme.titleMedium),
+                    Text(
+                      'Recent Requests',
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
                     if (pending > 0) Chip(label: Text('$pending pending')),
                   ],
                 ),
@@ -383,10 +409,12 @@ class _BookingRequestTile extends StatelessWidget {
       child: ListTile(
         title: Text(booking.clientName),
         subtitle: Text(
-            '${booking.trade} · ${Helpers.formatDate(booking.preferredDate)}'),
+          '${booking.trade} · ${Helpers.formatDate(booking.preferredDate)}',
+        ),
         trailing: const StatusBadge(status: 'pending', compact: true),
-        onTap: () => Navigator.of(context)
-            .pushNamed(AppRoutes.bookingDetails, arguments: booking.id),
+        onTap: () => Navigator.of(
+          context,
+        ).pushNamed(AppRoutes.bookingDetails, arguments: booking.id),
       ),
     );
   }

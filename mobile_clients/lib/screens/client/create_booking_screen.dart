@@ -137,8 +137,12 @@ class _CreateBookingScreenState extends State<CreateBookingScreen> {
       final urls = <String>[];
       for (final file in _images) {
         try {
-          urls.add(await _storage.uploadBookingImage(
-              bookingId: created.id, file: file));
+          urls.add(
+            await _storage.uploadBookingImage(
+              bookingId: created.id,
+              file: file,
+            ),
+          );
         } catch (_) {
           // Skip a failed upload rather than losing the whole booking.
         }
@@ -169,14 +173,18 @@ class _CreateBookingScreenState extends State<CreateBookingScreen> {
           child: ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              Text('Select date', style: Theme.of(context).textTheme.titleMedium),
+              Text(
+                'Select date',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
               const SizedBox(height: 8),
               Card(
                 child: TableCalendar(
                   firstDay: DateTime.now(),
                   lastDay: DateTime.now().add(const Duration(days: 90)),
                   focusedDay: _focusedDay,
-                  selectedDayPredicate: (d) => _selectedDay != null && d.isSameDay(_selectedDay!),
+                  selectedDayPredicate: (d) =>
+                      _selectedDay != null && d.isSameDay(_selectedDay!),
                   onDaySelected: (selected, focused) {
                     setState(() {
                       _selectedDay = selected;
@@ -193,7 +201,10 @@ class _CreateBookingScreenState extends State<CreateBookingScreen> {
                       shape: BoxShape.circle,
                     ),
                   ),
-                  headerStyle: const HeaderStyle(formatButtonVisible: false, titleCentered: true),
+                  headerStyle: const HeaderStyle(
+                    formatButtonVisible: false,
+                    titleCentered: true,
+                  ),
                 ),
               ),
               const SizedBox(height: 20),
@@ -209,7 +220,9 @@ class _CreateBookingScreenState extends State<CreateBookingScreen> {
                     selected: selected,
                     onSelected: (_) => setState(() => _selectedTime = slot),
                     selectedColor: AppColors.primary,
-                    labelStyle: TextStyle(color: selected ? Colors.white : null),
+                    labelStyle: TextStyle(
+                      color: selected ? Colors.white : null,
+                    ),
                   );
                 }).toList(),
               ),
@@ -255,7 +268,10 @@ class _CreateBookingScreenState extends State<CreateBookingScreen> {
                 onChanged: (v) => setState(() => _isEmergency = v),
               ),
               const SizedBox(height: 8),
-              Text('Photos (optional)', style: Theme.of(context).textTheme.titleMedium),
+              Text(
+                'Photos (optional)',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
               const SizedBox(height: 8),
               Wrap(
                 spacing: 8,
@@ -266,7 +282,12 @@ class _CreateBookingScreenState extends State<CreateBookingScreen> {
                       children: [
                         ClipRRect(
                           borderRadius: BorderRadius.circular(8),
-                          child: Image.file(f, width: 72, height: 72, fit: BoxFit.cover),
+                          child: Image.file(
+                            f,
+                            width: 72,
+                            height: 72,
+                            fit: BoxFit.cover,
+                          ),
                         ),
                         Positioned(
                           top: 0,
@@ -274,8 +295,15 @@ class _CreateBookingScreenState extends State<CreateBookingScreen> {
                           child: GestureDetector(
                             onTap: () => setState(() => _images.remove(f)),
                             child: Container(
-                              decoration: const BoxDecoration(color: AppColors.error, shape: BoxShape.circle),
-                              child: const Icon(Icons.close, size: 16, color: Colors.white),
+                              decoration: const BoxDecoration(
+                                color: AppColors.error,
+                                shape: BoxShape.circle,
+                              ),
+                              child: const Icon(
+                                Icons.close,
+                                size: 16,
+                                color: Colors.white,
+                              ),
                             ),
                           ),
                         ),

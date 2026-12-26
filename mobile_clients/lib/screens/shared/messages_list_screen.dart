@@ -43,15 +43,21 @@ class _MessagesListScreenState extends State<MessagesListScreen> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(Icons.chat_bubble_outline,
-                            size: 64,
-                            color: Theme.of(context).colorScheme.outline),
+                        Icon(
+                          Icons.chat_bubble_outline,
+                          size: 64,
+                          color: Theme.of(context).colorScheme.outline,
+                        ),
                         const SizedBox(height: 16),
-                        Text('No messages yet',
-                            style: Theme.of(context).textTheme.titleMedium),
+                        Text(
+                          'No messages yet',
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
                         const SizedBox(height: 8),
-                        Text('Client conversations will appear here.',
-                            style: Theme.of(context).textTheme.bodySmall),
+                        Text(
+                          'Client conversations will appear here.',
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
                       ],
                     ),
                   ),
@@ -71,36 +77,52 @@ class _MessagesListScreenState extends State<MessagesListScreen> {
                   return Card(
                     child: ListTile(
                       leading: CircleAvatar(
-                        backgroundImage:
-                            photo != null ? NetworkImage(photo) : null,
-                        child:
-                            photo == null ? Text(Helpers.initials(name)) : null,
+                        backgroundImage: photo != null
+                            ? NetworkImage(photo)
+                            : null,
+                        child: photo == null
+                            ? Text(Helpers.initials(name))
+                            : null,
                       ),
-                      title: Text(name,
-                          style: TextStyle(
-                              fontWeight: unread > 0
-                                  ? FontWeight.w700
-                                  : FontWeight.w500)),
-                      subtitle: Text(conv.lastMessage,
-                          maxLines: 1, overflow: TextOverflow.ellipsis),
+                      title: Text(
+                        name,
+                        style: TextStyle(
+                          fontWeight: unread > 0
+                              ? FontWeight.w700
+                              : FontWeight.w500,
+                        ),
+                      ),
+                      subtitle: Text(
+                        conv.lastMessage,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                       trailing: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
-                          Text(timeago.format(conv.lastMessageAt),
-                              style: Theme.of(context).textTheme.bodySmall),
+                          Text(
+                            timeago.format(conv.lastMessageAt),
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
                           if (unread > 0)
                             Container(
                               margin: const EdgeInsets.only(top: 4),
                               padding: const EdgeInsets.symmetric(
-                                  horizontal: 8, vertical: 2),
+                                horizontal: 8,
+                                vertical: 2,
+                              ),
                               decoration: BoxDecoration(
                                 color: Theme.of(context).colorScheme.primary,
                                 borderRadius: BorderRadius.circular(12),
                               ),
-                              child: Text('$unread',
-                                  style: const TextStyle(
-                                      color: Colors.white, fontSize: 11)),
+                              child: Text(
+                                '$unread',
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 11,
+                                ),
+                              ),
                             ),
                         ],
                       ),

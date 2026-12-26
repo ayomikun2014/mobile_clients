@@ -36,9 +36,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           final stats = admin.stats;
 
           return Scaffold(
-            appBar: AppBar(
-              title: const Text('Admin Dashboard'),
-            ),
+            appBar: AppBar(title: const Text('Admin Dashboard')),
             drawer: const AdminDrawer(selected: AppRoutes.adminHome),
             body: admin.isLoading && stats == null
                 ? const Center(child: CircularProgressIndicator())
@@ -61,29 +59,41 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                               childAspectRatio: 1.3,
                               children: [
                                 StatCard(
-                                    label: 'Clients',
-                                    value: '${stats.totalClients}',
-                                    icon: Icons.people_outline,
-                                    onTap: () => Navigator.pushNamed(
-                                        context, AppRoutes.manageUsers)),
+                                  label: 'Clients',
+                                  value: '${stats.totalClients}',
+                                  icon: Icons.people_outline,
+                                  onTap: () => Navigator.pushNamed(
+                                    context,
+                                    AppRoutes.manageUsers,
+                                  ),
+                                ),
                                 StatCard(
-                                    label: 'Artisans',
-                                    value: '${stats.totalArtisans}',
-                                    icon: Icons.handyman_outlined,
-                                    onTap: () => Navigator.pushNamed(
-                                        context, AppRoutes.manageArtisans)),
+                                  label: 'Artisans',
+                                  value: '${stats.totalArtisans}',
+                                  icon: Icons.handyman_outlined,
+                                  onTap: () => Navigator.pushNamed(
+                                    context,
+                                    AppRoutes.manageArtisans,
+                                  ),
+                                ),
                                 StatCard(
-                                    label: 'Bookings',
-                                    value: '${stats.totalBookings}',
-                                    icon: Icons.calendar_month_outlined,
-                                    onTap: () => Navigator.pushNamed(
-                                        context, AppRoutes.adminAnalytics)),
+                                  label: 'Bookings',
+                                  value: '${stats.totalBookings}',
+                                  icon: Icons.calendar_month_outlined,
+                                  onTap: () => Navigator.pushNamed(
+                                    context,
+                                    AppRoutes.adminAnalytics,
+                                  ),
+                                ),
                                 StatCard(
-                                    label: 'Reviews',
-                                    value: '${stats.totalReviews}',
-                                    icon: Icons.star_outline,
-                                    onTap: () => Navigator.pushNamed(
-                                        context, AppRoutes.manageReviews)),
+                                  label: 'Reviews',
+                                  value: '${stats.totalReviews}',
+                                  icon: Icons.star_outline,
+                                  onTap: () => Navigator.pushNamed(
+                                    context,
+                                    AppRoutes.manageReviews,
+                                  ),
+                                ),
                               ],
                             ),
                           const SizedBox(height: 24),
@@ -104,9 +114,10 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                                           color: AppColors.primary,
                                           radius: 40,
                                           titleStyle: const TextStyle(
-                                              color: Colors.white,
-                                              fontWeight: FontWeight.w700,
-                                              fontSize: 12),
+                                            color: Colors.white,
+                                            fontWeight: FontWeight.w700,
+                                            fontSize: 12,
+                                          ),
                                         ),
                                         PieChartSectionData(
                                           value: stats.totalArtisans.toDouble(),
@@ -114,9 +125,10 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                                           color: AppColors.secondary,
                                           radius: 40,
                                           titleStyle: const TextStyle(
-                                              color: Colors.white,
-                                              fontWeight: FontWeight.w700,
-                                              fontSize: 12),
+                                            color: Colors.white,
+                                            fontWeight: FontWeight.w700,
+                                            fontSize: 12,
+                                          ),
                                         ),
                                         PieChartSectionData(
                                           value: stats.totalBookings.toDouble(),
@@ -124,9 +136,10 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                                           color: AppColors.info,
                                           radius: 40,
                                           titleStyle: const TextStyle(
-                                              color: Colors.white,
-                                              fontWeight: FontWeight.w700,
-                                              fontSize: 12),
+                                            color: Colors.white,
+                                            fontWeight: FontWeight.w700,
+                                            fontSize: 12,
+                                          ),
                                         ),
                                       ],
                                     ),
@@ -138,9 +151,10 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text('Pending Artisan Approvals',
-                                  style:
-                                      Theme.of(context).textTheme.titleMedium),
+                              Text(
+                                'Pending Artisan Approvals',
+                                style: Theme.of(context).textTheme.titleMedium,
+                              ),
                               if (stats != null)
                                 Chip(label: Text('${stats.pendingArtisans}')),
                             ],
@@ -150,12 +164,15 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                             const Card(
                               child: Padding(
                                 padding: EdgeInsets.all(24),
-                                child:
-                                    Center(child: Text('No pending approvals')),
+                                child: Center(
+                                  child: Text('No pending approvals'),
+                                ),
                               ),
                             )
                           else
-                            ...admin.pendingArtisans.take(5).map(
+                            ...admin.pendingArtisans
+                                .take(5)
+                                .map(
                                   (a) => Card(
                                     child: ListTile(
                                       title: Text(a.businessName),
@@ -169,54 +186,80 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                                   ),
                                 ),
                           const SizedBox(height: 24),
-                          Text('Quick Links',
-                              style: Theme.of(context).textTheme.titleMedium),
+                          Text(
+                            'Quick Links',
+                            style: Theme.of(context).textTheme.titleMedium,
+                          ),
                           const SizedBox(height: 8),
                           Wrap(
                             spacing: 8,
                             runSpacing: 8,
                             children: [
                               ActionChip(
-                                avatar:
-                                    const Icon(Icons.people_outline, size: 18),
+                                avatar: const Icon(
+                                  Icons.people_outline,
+                                  size: 18,
+                                ),
                                 label: const Text('Users'),
                                 onPressed: () => Navigator.pushNamed(
-                                    context, AppRoutes.manageUsers),
+                                  context,
+                                  AppRoutes.manageUsers,
+                                ),
                               ),
                               ActionChip(
-                                avatar: const Icon(Icons.handyman_outlined,
-                                    size: 18),
+                                avatar: const Icon(
+                                  Icons.handyman_outlined,
+                                  size: 18,
+                                ),
                                 label: const Text('Artisans'),
                                 onPressed: () => Navigator.pushNamed(
-                                    context, AppRoutes.manageArtisans),
+                                  context,
+                                  AppRoutes.manageArtisans,
+                                ),
                               ),
                               ActionChip(
-                                avatar: const Icon(Icons.category_outlined,
-                                    size: 18),
+                                avatar: const Icon(
+                                  Icons.category_outlined,
+                                  size: 18,
+                                ),
                                 label: const Text('Categories'),
                                 onPressed: () => Navigator.pushNamed(
-                                    context, AppRoutes.manageCategories),
+                                  context,
+                                  AppRoutes.manageCategories,
+                                ),
                               ),
                               ActionChip(
-                                avatar:
-                                    const Icon(Icons.star_outline, size: 18),
+                                avatar: const Icon(
+                                  Icons.star_outline,
+                                  size: 18,
+                                ),
                                 label: const Text('Reviews'),
                                 onPressed: () => Navigator.pushNamed(
-                                    context, AppRoutes.manageReviews),
+                                  context,
+                                  AppRoutes.manageReviews,
+                                ),
                               ),
                               ActionChip(
-                                avatar: const Icon(Icons.analytics_outlined,
-                                    size: 18),
+                                avatar: const Icon(
+                                  Icons.analytics_outlined,
+                                  size: 18,
+                                ),
                                 label: const Text('Analytics'),
                                 onPressed: () => Navigator.pushNamed(
-                                    context, AppRoutes.adminAnalytics),
+                                  context,
+                                  AppRoutes.adminAnalytics,
+                                ),
                               ),
                               ActionChip(
-                                avatar: const Icon(Icons.notifications_outlined,
-                                    size: 18),
+                                avatar: const Icon(
+                                  Icons.notifications_outlined,
+                                  size: 18,
+                                ),
                                 label: const Text('Notifications'),
                                 onPressed: () => Navigator.pushNamed(
-                                    context, AppRoutes.adminNotifications),
+                                  context,
+                                  AppRoutes.adminNotifications,
+                                ),
                               ),
                             ],
                           ),
@@ -233,12 +276,18 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
   Future<void> _approveArtisan(BuildContext context, String uid) async {
     final auth = context.read<AuthProvider>();
     final admin = context.read<AdminProvider>();
-    final ok = await admin.approveArtisan(uid,
-        adminId: auth.user!.uid, adminName: auth.user!.fullName);
+    final ok = await admin.approveArtisan(
+      uid,
+      adminId: auth.user!.uid,
+      adminName: auth.user!.fullName,
+    );
     if (context.mounted) {
       Helpers.showSnack(
-          context, ok ? 'Artisan approved' : admin.errorMessage ?? 'Failed',
-          isSuccess: ok, isError: !ok);
+        context,
+        ok ? 'Artisan approved' : admin.errorMessage ?? 'Failed',
+        isSuccess: ok,
+        isError: !ok,
+      );
     }
   }
 }

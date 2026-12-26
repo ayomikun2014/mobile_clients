@@ -10,11 +10,9 @@ import '../services/supabase_service.dart';
 
 /// Portfolio item management using Supabase and Supabase Storage.
 class PortfolioRepository {
-  PortfolioRepository({
-    SupabaseService? supabase,
-    StorageService? storage,
-  })  : _supabase = supabase ?? SupabaseService(),
-        _storage = storage ?? StorageService();
+  PortfolioRepository({SupabaseService? supabase, StorageService? storage})
+    : _supabase = supabase ?? SupabaseService(),
+      _storage = storage ?? StorageService();
 
   final SupabaseService _supabase;
   final StorageService _storage;
@@ -31,7 +29,9 @@ class PortfolioRepository {
   }
 
   Stream<List<PortfolioModel>> streamByArtisan(String artisanId) {
-    return _supabase.collectionStream(AppConfig.portfolioCollection).map((list) {
+    return _supabase.collectionStream(AppConfig.portfolioCollection).map((
+      list,
+    ) {
       return list
           .map(PortfolioModel.fromMap)
           .where((p) => p.artisanId == artisanId)
@@ -56,12 +56,17 @@ class PortfolioRepository {
     final uploaded = <String>[...imageUrls];
 
     for (final bytes in imageBytes) {
-      uploaded.add(await _storage.uploadPortfolioImageBytes(
-          artisanId: artisanId, bytes: bytes));
+      uploaded.add(
+        await _storage.uploadPortfolioImageBytes(
+          artisanId: artisanId,
+          bytes: bytes,
+        ),
+      );
     }
     for (final file in imageFiles) {
       uploaded.add(
-          await _storage.uploadPortfolioImage(artisanId: artisanId, file: file));
+        await _storage.uploadPortfolioImage(artisanId: artisanId, file: file),
+      );
     }
 
     if (uploaded.isEmpty) {
@@ -88,7 +93,10 @@ class PortfolioRepository {
   }
 
   Future<void> delete(String portfolioId) async {
-    final doc = await _supabase.getDoc(AppConfig.portfolioCollection, portfolioId);
+    final doc = await _supabase.getDoc(
+      AppConfig.portfolioCollection,
+      portfolioId,
+    );
     if (doc == null) return;
 
     final item = PortfolioModel.fromMap(doc, portfolioId);
@@ -108,8 +116,9 @@ class PortfolioRepository {
     // gallery on their public profile shows all of them.
     final urls = <String>[];
     for (final d in list) {
-      final many = List<String>.from(d['image_urls'] ?? const [])
-          .where((u) => u.isNotEmpty);
+      final many = List<String>.from(
+        d['image_urls'] ?? const [],
+      ).where((u) => u.isNotEmpty);
       if (many.isNotEmpty) {
         urls.addAll(many);
       } else {

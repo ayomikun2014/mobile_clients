@@ -38,10 +38,15 @@ class _MapViewScreenState extends State<MapViewScreen> {
     if (!location.hasLocation) {
       await location.fetchCurrentLocation();
     }
-    await artisanProvider.search(filter: const ArtisanSearchFilter(onlyApproved: false));
+    await artisanProvider.search(
+      filter: const ArtisanSearchFilter(onlyApproved: false),
+    );
   }
 
-  List<Marker> _buildMarkers(List<ArtisanModel> artisans, LocationProvider location) {
+  List<Marker> _buildMarkers(
+    List<ArtisanModel> artisans,
+    LocationProvider location,
+  ) {
     final markers = <Marker>[];
     final centerLat = location.latitude ?? 6.5244;
     final centerLng = location.longitude ?? 3.3792;
@@ -60,7 +65,11 @@ class _MapViewScreenState extends State<MapViewScreen> {
               border: Border.all(color: Colors.blueAccent, width: 2),
             ),
             child: const Center(
-              child: Icon(Icons.my_location, color: Colors.blueAccent, size: 22),
+              child: Icon(
+                Icons.my_location,
+                color: Colors.blueAccent,
+                size: 22,
+              ),
             ),
           ),
         ),
@@ -71,12 +80,17 @@ class _MapViewScreenState extends State<MapViewScreen> {
     for (int i = 0; i < artisans.length; i++) {
       final artisan = artisans[i];
       final lat = artisan.latitude ?? (centerLat + ((i % 5) * 0.012 - 0.024));
-      final lng = artisan.longitude ?? (centerLng + ((i / 5).floor() * 0.015 - 0.015));
+      final lng =
+          artisan.longitude ?? (centerLng + ((i / 5).floor() * 0.015 - 0.015));
 
       final isAvailable = artisan.isAvailable;
       final isSelected = _selectedArtisan?.uid == artisan.uid;
-      final displayName = artisan.businessName.isNotEmpty ? artisan.businessName : artisan.fullName;
-      final categoryIcon = Helpers.categoryIcon(artisan.categoryId.isNotEmpty ? artisan.categoryId : artisan.trade);
+      final displayName = artisan.businessName.isNotEmpty
+          ? artisan.businessName
+          : artisan.fullName;
+      final categoryIcon = Helpers.categoryIcon(
+        artisan.categoryId.isNotEmpty ? artisan.categoryId : artisan.trade,
+      );
 
       markers.add(
         Marker(
@@ -91,12 +105,17 @@ class _MapViewScreenState extends State<MapViewScreen> {
               children: [
                 // Name Tag Pill
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 3,
+                  ),
                   decoration: BoxDecoration(
                     color: isSelected ? AppColors.primary : Colors.white,
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
-                      color: isSelected ? AppColors.primary : AppColors.primary.withValues(alpha: 0.3),
+                      color: isSelected
+                          ? AppColors.primary
+                          : AppColors.primary.withValues(alpha: 0.3),
                       width: 1.5,
                     ),
                     boxShadow: const [
@@ -126,10 +145,7 @@ class _MapViewScreenState extends State<MapViewScreen> {
                   decoration: BoxDecoration(
                     color: isAvailable ? AppColors.success : AppColors.warning,
                     shape: BoxShape.circle,
-                    border: Border.all(
-                      color: Colors.white,
-                      width: 2,
-                    ),
+                    border: Border.all(color: Colors.white, width: 2),
                     boxShadow: const [
                       BoxShadow(
                         color: Colors.black26,
@@ -179,12 +195,11 @@ class _MapViewScreenState extends State<MapViewScreen> {
                 ),
                 children: [
                   TileLayer(
-                    urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                    urlTemplate:
+                        'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
                     userAgentPackageName: 'com.artisanhub.artisan_hub',
                   ),
-                  MarkerLayer(
-                    markers: _buildMarkers(artisans, location),
-                  ),
+                  MarkerLayer(markers: _buildMarkers(artisans, location)),
                 ],
               ),
               if (artisanProvider.isLoadingNearby || artisanProvider.isLoading)
@@ -251,10 +266,7 @@ class _ArtisanPreviewSheet extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          ArtisanCard(
-            artisan: artisan,
-            onTap: onDetails,
-          ),
+          ArtisanCard(artisan: artisan, onTap: onDetails),
           Container(
             color: Theme.of(context).cardColor,
             padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),

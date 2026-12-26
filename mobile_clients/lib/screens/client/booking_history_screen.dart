@@ -68,8 +68,7 @@ class _BookingHistoryScreenState extends State<BookingHistoryScreen> {
                   label: 'Unpaid',
                   count: unpaidCount,
                   selected: _statusFilter == _unpaidFilter,
-                  onTap: () =>
-                      setState(() => _statusFilter = _unpaidFilter),
+                  onTap: () => setState(() => _statusFilter = _unpaidFilter),
                 ),
                 ...AppConstants.bookingStatuses.map(
                   (s) => _FilterChip(
@@ -90,8 +89,9 @@ class _BookingHistoryScreenState extends State<BookingHistoryScreen> {
                       .where((b) => b.awaitsPaymentSettlement)
                       .toList();
                 } else if (_statusFilter != null) {
-                  bookings =
-                      bookings.where((b) => b.status == _statusFilter).toList();
+                  bookings = bookings
+                      .where((b) => b.status == _statusFilter)
+                      .toList();
                 }
 
                 if (provider.isLoading && bookings.isEmpty) {
@@ -104,9 +104,9 @@ class _BookingHistoryScreenState extends State<BookingHistoryScreen> {
                 Future<void> onRefresh() async {
                   final auth = context.read<AuthProvider>();
                   if (auth.user != null) {
-                    context
-                        .read<BookingProvider>()
-                        .listenClientBookings(auth.user!.uid);
+                    context.read<BookingProvider>().listenClientBookings(
+                      auth.user!.uid,
+                    );
                   }
                 }
 
@@ -143,7 +143,8 @@ class _BookingHistoryScreenState extends State<BookingHistoryScreen> {
                       showClientName: false,
                       currentUserId: context.read<AuthProvider>().user?.uid,
                       onTap: () => context.push(
-                          BookingDetailsScreen(bookingId: bookings[i].id)),
+                        BookingDetailsScreen(bookingId: bookings[i].id),
+                      ),
                     ),
                   ),
                 );

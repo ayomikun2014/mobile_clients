@@ -53,7 +53,9 @@ class _SplashScreenState extends State<SplashScreen> {
     try {
       await auth.ready.timeout(const Duration(seconds: 5));
     } on TimeoutException {
-      debugPrint('Auth state did not resolve in time; continuing as signed out.');
+      debugPrint(
+        'Auth state did not resolve in time; continuing as signed out.',
+      );
     }
 
     if (!mounted) return;
@@ -97,19 +99,21 @@ class _SplashScreenState extends State<SplashScreen> {
             children: [
               const Spacer(flex: 2),
               Container(
-                width: 96,
-                height: 96,
-                decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(28),
-                  border: Border.all(color: Colors.white.withValues(alpha: 0.25)),
-                ),
-                child: const Icon(
-                  Icons.handyman_rounded,
-                  size: 48,
-                  color: Colors.white,
-                ),
-              )
+                    width: 96,
+                    height: 96,
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.15),
+                      borderRadius: BorderRadius.circular(28),
+                      border: Border.all(
+                        color: Colors.white.withValues(alpha: 0.25),
+                      ),
+                    ),
+                    child: const Icon(
+                      Icons.handyman_rounded,
+                      size: 48,
+                      color: Colors.white,
+                    ),
+                  )
                   .animate()
                   .fadeIn(duration: 600.ms)
                   .scale(
@@ -120,26 +124,26 @@ class _SplashScreenState extends State<SplashScreen> {
                   ),
               const SizedBox(height: 28),
               Text(
-                AppConfig.appName,
-                style: GoogleFonts.plusJakartaSans(
-                  color: Colors.white,
-                  fontSize: 36,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: -0.5,
-                ),
-              )
+                    AppConfig.appName,
+                    style: GoogleFonts.plusJakartaSans(
+                      color: Colors.white,
+                      fontSize: 36,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: -0.5,
+                    ),
+                  )
                   .animate()
                   .fadeIn(delay: 300.ms, duration: 600.ms)
                   .slideY(begin: 0.3, end: 0, delay: 300.ms, duration: 600.ms),
               const SizedBox(height: 10),
               Text(
-                AppConfig.appTagline,
-                textAlign: TextAlign.center,
-                style: GoogleFonts.plusJakartaSans(
-                  color: Colors.white.withValues(alpha: 0.88),
-                  fontSize: 15,
-                ),
-              )
+                    AppConfig.appTagline,
+                    textAlign: TextAlign.center,
+                    style: GoogleFonts.plusJakartaSans(
+                      color: Colors.white.withValues(alpha: 0.88),
+                      fontSize: 15,
+                    ),
+                  )
                   .animate()
                   .fadeIn(delay: 500.ms, duration: 600.ms)
                   .slideY(begin: 0.2, end: 0, delay: 500.ms, duration: 600.ms),
@@ -151,9 +155,7 @@ class _SplashScreenState extends State<SplashScreen> {
                   strokeWidth: 2.5,
                   color: Colors.white.withValues(alpha: 0.9),
                 ),
-              )
-                  .animate(onPlay: (c) => c.repeat())
-                  .fadeIn(delay: 800.ms),
+              ).animate(onPlay: (c) => c.repeat()).fadeIn(delay: 800.ms),
               const SizedBox(height: 48),
             ],
           ),

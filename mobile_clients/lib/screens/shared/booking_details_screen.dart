@@ -52,7 +52,8 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
     double? initial,
   }) async {
     final controller = TextEditingController(
-        text: initial != null ? initial.toStringAsFixed(0) : '');
+      text: initial != null ? initial.toStringAsFixed(0) : '',
+    );
     String? errorText;
 
     final amount = await showDialog<double>(
@@ -72,8 +73,9 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
           ),
           actions: [
             TextButton(
-                onPressed: () => Navigator.pop(ctx),
-                child: const Text('Cancel')),
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('Cancel'),
+            ),
             ElevatedButton(
               onPressed: () {
                 final value = double.tryParse(controller.text.trim());
@@ -102,14 +104,16 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
         title: const Text('Cancel booking'),
         content: TextField(
           controller: reasonController,
-          decoration:
-              const InputDecoration(hintText: 'Reason for cancellation'),
+          decoration: const InputDecoration(
+            hintText: 'Reason for cancellation',
+          ),
           maxLines: 2,
         ),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Back')),
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Back'),
+          ),
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, true),
             style: ElevatedButton.styleFrom(backgroundColor: AppColors.error),
@@ -122,10 +126,10 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
       return;
 
     final ok = await context.read<BookingProvider>().cancelBooking(
-          booking.id,
-          reason: reasonController.text.trim(),
-          cancelledById: context.read<AuthProvider>().user?.uid,
-        );
+      booking.id,
+      reason: reasonController.text.trim(),
+      cancelledById: context.read<AuthProvider>().user?.uid,
+    );
     if (mounted) {
       Helpers.showSnack(
         context,
@@ -138,11 +142,17 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
   }
 
   Future<void> _artisanAction(
-      Future<bool> Function() action, String successMsg) async {
+    Future<bool> Function() action,
+    String successMsg,
+  ) async {
     final ok = await action();
     if (mounted) {
-      Helpers.showSnack(context, ok ? successMsg : 'Action failed',
-          isError: !ok, isSuccess: ok);
+      Helpers.showSnack(
+        context,
+        ok ? successMsg : 'Action failed',
+        isError: !ok,
+        isSuccess: ok,
+      );
       if (ok) context.read<BookingProvider>().loadBooking(widget.bookingId);
     }
   }
@@ -184,16 +194,20 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
               StatusBadge(status: booking.status, label: booking.statusLabel),
               if (booking.isEmergency) ...[
                 const SizedBox(width: 8),
-                const Icon(Icons.emergency_rounded,
-                    color: AppColors.error, size: 18),
+                const Icon(
+                  Icons.emergency_rounded,
+                  color: AppColors.error,
+                  size: 18,
+                ),
               ],
             ],
           ),
           const SizedBox(height: 16),
           _DetailTile(
-              icon: Icons.handyman_outlined,
-              label: 'Service',
-              value: booking.trade),
+            icon: Icons.handyman_outlined,
+            label: 'Service',
+            value: booking.trade,
+          ),
           _DetailTile(
             icon: Icons.business_outlined,
             label: isClient ? 'Artisan' : 'Client',
@@ -205,18 +219,21 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
             value: Helpers.formatDate(booking.preferredDate),
           ),
           _DetailTile(
-              icon: Icons.access_time,
-              label: 'Time',
-              value: booking.preferredTime),
+            icon: Icons.access_time,
+            label: 'Time',
+            value: booking.preferredTime,
+          ),
           _DetailTile(
-              icon: Icons.location_on_outlined,
-              label: 'Address',
-              value: booking.address),
+            icon: Icons.location_on_outlined,
+            label: 'Address',
+            value: booking.address,
+          ),
           if (booking.description.isNotEmpty)
             _DetailTile(
-                icon: Icons.description_outlined,
-                label: 'Description',
-                value: booking.description),
+              icon: Icons.description_outlined,
+              label: 'Description',
+              value: booking.description,
+            ),
           if (booking.estimatedCost != null)
             _DetailTile(
               icon: Icons.payments_outlined,
@@ -243,8 +260,11 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Icon(Icons.photo_library_outlined,
-                    size: 20, color: AppColors.primary),
+                const Icon(
+                  Icons.photo_library_outlined,
+                  size: 20,
+                  color: AppColors.primary,
+                ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
@@ -270,8 +290,10 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
             const SizedBox(height: 12),
           ],
           const SizedBox(height: 20),
-          Text('Status timeline',
-              style: Theme.of(context).textTheme.titleMedium),
+          Text(
+            'Status timeline',
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
           const SizedBox(height: 12),
           _StatusTimeline(currentStatus: booking.status),
           const SizedBox(height: 24),
@@ -341,31 +363,38 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
               Icon(icon, color: tone),
               const SizedBox(width: 10),
               Expanded(
-                child: Text(heading,
-                    style: theme.textTheme.titleSmall
-                        ?.copyWith(fontWeight: FontWeight.w700)),
+                child: Text(
+                  heading,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
               ),
               Text(
                 Helpers.formatCurrency(booking.amountDue),
-                style: theme.textTheme.titleMedium
-                    ?.copyWith(fontWeight: FontWeight.w800),
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
               ),
             ],
           ),
           if (proposal != null) ...[
             const SizedBox(height: 10),
-            Text('Agreed price: ${Helpers.formatCurrency(agreed)}',
-                style: theme.textTheme.bodySmall),
-            Text('Client proposes: ${Helpers.formatCurrency(proposal)}',
-                style: theme.textTheme.bodyMedium
-                    ?.copyWith(fontWeight: FontWeight.w700)),
+            Text(
+              'Agreed price: ${Helpers.formatCurrency(agreed)}',
+              style: theme.textTheme.bodySmall,
+            ),
+            Text(
+              'Client proposes: ${Helpers.formatCurrency(proposal)}',
+              style: theme.textTheme.bodyMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
           ],
           if (booking.isPaid && booking.paymentMethod != null) ...[
             const SizedBox(height: 6),
             Text(
-              booking.paidWithCash
-                  ? 'Paid in cash'
-                  : 'Paid online',
+              booking.paidWithCash ? 'Paid in cash' : 'Paid online',
               style: theme.textTheme.bodySmall,
             ),
           ],
@@ -476,9 +505,9 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                 height: 42,
                 icon: Icons.check_rounded,
                 onPressed: () => _artisanAction(
-                  () => context
-                      .read<BookingProvider>()
-                      .acceptProposedPrice(booking.id),
+                  () => context.read<BookingProvider>().acceptProposedPrice(
+                    booking.id,
+                  ),
                   'New price approved',
                 ),
               ),
@@ -490,9 +519,9 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                 height: 42,
                 variant: CustomButtonVariant.outlined,
                 onPressed: () => _artisanAction(
-                  () => context
-                      .read<BookingProvider>()
-                      .declineProposedPrice(booking.id),
+                  () => context.read<BookingProvider>().declineProposedPrice(
+                    booking.id,
+                  ),
                   'Kept the original price',
                 ),
               ),
@@ -528,9 +557,11 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
     if (amount == null || !mounted) return;
 
     await _artisanAction(
-      () => context
-          .read<BookingProvider>()
-          .proposePrice(booking.id, amount: amount, proposedBy: uid),
+      () => context.read<BookingProvider>().proposePrice(
+        booking.id,
+        amount: amount,
+        proposedBy: uid,
+      ),
       'Price sent for approval',
     );
   }
@@ -548,9 +579,11 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
     if (uid == null) return;
 
     await _artisanAction(
-      () => context
-          .read<BookingProvider>()
-          .proposePrice(booking.id, amount: amount, proposedBy: uid),
+      () => context.read<BookingProvider>().proposePrice(
+        booking.id,
+        amount: amount,
+        proposedBy: uid,
+      ),
       'Price sent — waiting for the artisan to approve',
     );
   }
@@ -575,14 +608,17 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
               child: Row(
                 children: [
                   Expanded(
-                    child: Text('How would you like to pay?',
-                        style: Theme.of(ctx).textTheme.titleMedium),
+                    child: Text(
+                      'How would you like to pay?',
+                      style: Theme.of(ctx).textTheme.titleMedium,
+                    ),
                   ),
-                  Text(Helpers.formatCurrency(booking.amountDue),
-                      style: Theme.of(ctx)
-                          .textTheme
-                          .titleMedium
-                          ?.copyWith(fontWeight: FontWeight.w800)),
+                  Text(
+                    Helpers.formatCurrency(booking.amountDue),
+                    style: Theme.of(ctx).textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -595,8 +631,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
             ListTile(
               leading: const Icon(Icons.payments_outlined),
               title: const Text('Cash'),
-              subtitle:
-                  const Text('Cash on completion or manual transfer'),
+              subtitle: const Text('Cash on completion or manual transfer'),
               onTap: () => Navigator.pop(ctx, PaymentMethods.cash),
             ),
             const SizedBox(height: 8),
@@ -631,8 +666,9 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
     }
 
     // Online: pull the artisan in so the Transfer tab can show bank details.
-    final artisan =
-        await context.read<ArtisanProvider>().fetchArtisan(booking.artisanId);
+    final artisan = await context.read<ArtisanProvider>().fetchArtisan(
+      booking.artisanId,
+    );
     if (!mounted) return;
 
     final result = await PaymentGatewayDialog.show(
@@ -674,9 +710,11 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
     if (uid == null) return;
 
     await _artisanAction(
-      () => context
-          .read<BookingProvider>()
-          .confirmCashPayment(booking.id, amount: amount, confirmedBy: uid),
+      () => context.read<BookingProvider>().confirmCashPayment(
+        booking.id,
+        amount: amount,
+        confirmedBy: uid,
+      ),
       'Payment confirmed',
     );
   }
@@ -711,28 +749,31 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                   mustRespond
                       ? 'Reschedule requested'
                       : 'Reschedule request sent',
-                  style: Theme.of(context)
-                      .textTheme
-                      .titleSmall
-                      ?.copyWith(fontWeight: FontWeight.w700),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
                 ),
               ),
             ],
           ),
           const SizedBox(height: 10),
           Text(
-              'Current: ${Helpers.formatDate(booking.preferredDate)} at ${booking.preferredTime}',
-              style: Theme.of(context).textTheme.bodySmall),
-          Text('Proposed: $proposedLabel',
-              style: Theme.of(context)
-                  .textTheme
-                  .bodyMedium
-                  ?.copyWith(fontWeight: FontWeight.w700)),
+            'Current: ${Helpers.formatDate(booking.preferredDate)} at ${booking.preferredTime}',
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+          Text(
+            'Proposed: $proposedLabel',
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700),
+          ),
           if (booking.rescheduleNote != null &&
               booking.rescheduleNote!.isNotEmpty) ...[
             const SizedBox(height: 6),
-            Text('Note: ${booking.rescheduleNote}',
-                style: Theme.of(context).textTheme.bodySmall),
+            Text(
+              'Note: ${booking.rescheduleNote}',
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
           ],
           const SizedBox(height: 14),
           if (mustRespond)
@@ -744,9 +785,10 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                     height: 42,
                     icon: Icons.check_rounded,
                     onPressed: () => _artisanAction(
-                      () => context
-                          .read<BookingProvider>()
-                          .acceptReschedule(booking.id, respondedBy: uid),
+                      () => context.read<BookingProvider>().acceptReschedule(
+                        booking.id,
+                        respondedBy: uid,
+                      ),
                       'New time confirmed',
                     ),
                   ),
@@ -758,9 +800,10 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                     height: 42,
                     variant: CustomButtonVariant.outlined,
                     onPressed: () => _artisanAction(
-                      () => context
-                          .read<BookingProvider>()
-                          .declineReschedule(booking.id, respondedBy: uid),
+                      () => context.read<BookingProvider>().declineReschedule(
+                        booking.id,
+                        respondedBy: uid,
+                      ),
                       'Reschedule declined — original time kept',
                     ),
                   ),
@@ -869,12 +912,14 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
               builder: (ctx) => AlertDialog(
                 title: const Text('Reject booking'),
                 content: TextField(
-                    controller: reason,
-                    decoration: const InputDecoration(hintText: 'Reason')),
+                  controller: reason,
+                  decoration: const InputDecoration(hintText: 'Reason'),
+                ),
                 actions: [
                   TextButton(
-                      onPressed: () => Navigator.pop(ctx),
-                      child: const Text('Back')),
+                    onPressed: () => Navigator.pop(ctx),
+                    child: const Text('Back'),
+                  ),
                   ElevatedButton(
                     onPressed: () => Navigator.pop(ctx, true),
                     child: const Text('Reject'),
@@ -924,7 +969,9 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
         CustomButton(
           label: 'Start Job',
           onPressed: () => _artisanAction(
-              () => provider.startProgress(booking.id), 'Job started'),
+            () => provider.startProgress(booking.id),
+            'Job started',
+          ),
         ),
       ],
       if (booking.isInProgress) ...[
@@ -1025,11 +1072,13 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
           ),
           actions: [
             TextButton(
-                onPressed: () => Navigator.pop(ctx),
-                child: const Text('Cancel')),
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('Cancel'),
+            ),
             ElevatedButton(
-                onPressed: () => Navigator.pop(ctx, true),
-                child: const Text('Save')),
+              onPressed: () => Navigator.pop(ctx, true),
+              child: const Text('Save'),
+            ),
           ],
         ),
       ),
@@ -1040,12 +1089,12 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
       if (uid == null) return;
       await _artisanAction(
         () => context.read<BookingProvider>().proposeReschedule(
-              booking.id,
-              newDate: newDate!,
-              newTime: newTime!,
-              proposedBy: uid,
-              note: noteController.text.isEmpty ? null : noteController.text,
-            ),
+          booking.id,
+          newDate: newDate!,
+          newTime: newTime!,
+          proposedBy: uid,
+          note: noteController.text.isEmpty ? null : noteController.text,
+        ),
         'Reschedule request sent — waiting for approval',
       );
     }
@@ -1054,8 +1103,11 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
 }
 
 class _DetailTile extends StatelessWidget {
-  const _DetailTile(
-      {required this.icon, required this.label, required this.value});
+  const _DetailTile({
+    required this.icon,
+    required this.label,
+    required this.value,
+  });
 
   final IconData icon;
   final String label;
@@ -1111,7 +1163,8 @@ class _StatusTimeline extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final currentIdx = _index(currentStatus);
-    final isTerminalBad = currentStatus == AppConstants.bookingRejected ||
+    final isTerminalBad =
+        currentStatus == AppConstants.bookingRejected ||
         currentStatus == AppConstants.bookingCancelled;
 
     if (isTerminalBad) {
@@ -1155,8 +1208,8 @@ class _StatusTimeline extends StatelessWidget {
                 child: Text(
                   _steps[i].replaceAll('_', ' ').toUpperCase(),
                   style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                        color: done ? AppColors.primary : null,
-                      ),
+                    color: done ? AppColors.primary : null,
+                  ),
                 ),
               ),
             ),

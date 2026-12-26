@@ -11,7 +11,7 @@ import '../utils/error_messages.dart';
 /// Portfolio grid management for artisans.
 class PortfolioProvider extends ChangeNotifier {
   PortfolioProvider({PortfolioRepository? repository})
-      : _repository = repository ?? PortfolioRepository();
+    : _repository = repository ?? PortfolioRepository();
 
   final PortfolioRepository _repository;
   StreamSubscription<List<PortfolioModel>>? _subscription;
@@ -26,16 +26,18 @@ class PortfolioProvider extends ChangeNotifier {
 
   void listen(String artisanId) {
     _subscription?.cancel();
-    _subscription = _repository.streamByArtisan(artisanId).listen(
-      (list) {
-        _items = list;
-        notifyListeners();
-      },
-      onError: (Object e) {
-        _errorMessage = AppError.message(e);
-        notifyListeners();
-      },
-    );
+    _subscription = _repository
+        .streamByArtisan(artisanId)
+        .listen(
+          (list) {
+            _items = list;
+            notifyListeners();
+          },
+          onError: (Object e) {
+            _errorMessage = AppError.message(e);
+            notifyListeners();
+          },
+        );
   }
 
   /// Adds one portfolio item carrying one or more photos.

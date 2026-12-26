@@ -10,11 +10,9 @@ import '../services/supabase_service.dart';
 
 /// Handles Supabase Authentication and user profile document creation.
 class AuthRepository {
-  AuthRepository({
-    SupabaseClient? client,
-    SupabaseService? supabaseService,
-  })  : _client = client ?? Supabase.instance.client,
-        _supabase = supabaseService ?? SupabaseService();
+  AuthRepository({SupabaseClient? client, SupabaseService? supabaseService})
+    : _client = client ?? Supabase.instance.client,
+      _supabase = supabaseService ?? SupabaseService();
 
   final SupabaseClient _client;
   final SupabaseService _supabase;
@@ -162,7 +160,11 @@ class AuthRepository {
 
     try {
       await _supabase.setDoc(AppConfig.usersCollection, uid, user.toMap());
-      await _supabase.setDoc(AppConfig.artisansCollection, uid, artisan.toMap());
+      await _supabase.setDoc(
+        AppConfig.artisansCollection,
+        uid,
+        artisan.toMap(),
+      );
     } catch (e) {
       debugPrint('Artisan profile write: $e');
     }
@@ -190,13 +192,18 @@ class AuthRepository {
 
     if (data == null) {
       final metaName = meta['full_name'] as String? ?? '';
-      final metaRole = (meta['role'] as String?) ??
-          (email.trim().toLowerCase().contains('admin') ? AppConstants.roleAdmin : AppConstants.roleClient);
+      final metaRole =
+          (meta['role'] as String?) ??
+          (email.trim().toLowerCase().contains('admin')
+              ? AppConstants.roleAdmin
+              : AppConstants.roleClient);
 
       final newUser = UserModel(
         uid: uid,
         email: res.user?.email ?? email.trim(),
-        fullName: metaName.isNotEmpty ? metaName : (res.user?.email?.split('@').first ?? 'User'),
+        fullName: metaName.isNotEmpty
+            ? metaName
+            : (res.user?.email?.split('@').first ?? 'User'),
         phone: meta['phone'] as String? ?? '',
         role: metaRole,
         createdAt: now,
@@ -212,7 +219,9 @@ class AuthRepository {
       final existingName = (data['full_name'] as String? ?? '').trim();
       if (existingName.isEmpty) {
         final metaName = meta['full_name'] as String? ?? '';
-        final fallbackName = metaName.isNotEmpty ? metaName : (res.user?.email?.split('@').first ?? 'User');
+        final fallbackName = metaName.isNotEmpty
+            ? metaName
+            : (res.user?.email?.split('@').first ?? 'User');
         data['full_name'] = fallbackName;
         data['updated_at'] = now.toIso8601String();
         try {
@@ -295,14 +304,10 @@ class AuthRepository {
 
   /// Update FCM token on the user document.
   Future<void> updateFcmToken(String uid, String? token) async {
-    await _supabase.updateDoc(
-      AppConfig.usersCollection,
-      uid,
-      {
-        'fcm_token': token,
-        'updated_at': DateTime.now().toIso8601String(),
-      },
-    );
+    await _supabase.updateDoc(AppConfig.usersCollection, uid, {
+      'fcm_token': token,
+      'updated_at': DateTime.now().toIso8601String(),
+    });
   }
 
   /// Update client profile fields in both users and clients tables.

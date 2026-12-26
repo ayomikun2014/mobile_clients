@@ -10,7 +10,7 @@ import '../utils/error_messages.dart';
 /// Storage helper using Supabase Storage buckets.
 class StorageService {
   StorageService({SupabaseClient? client})
-      : _client = client ?? Supabase.instance.client;
+    : _client = client ?? Supabase.instance.client;
 
   final SupabaseClient _client;
   final _uuid = const Uuid();
@@ -59,7 +59,9 @@ class StorageService {
     final fileName = '${_uuid.v4()}.$filenameExtension';
     final path = '$artisanId/$fileName';
     try {
-      await _client.storage.from(portfolioBucket).uploadBinary(
+      await _client.storage
+          .from(portfolioBucket)
+          .uploadBinary(
             path,
             bytes,
             fileOptions: FileOptions(
@@ -144,7 +146,9 @@ class StorageService {
     required File file,
   }) async {
     try {
-      await _client.storage.from(bucketName).upload(
+      await _client.storage
+          .from(bucketName)
+          .upload(
             path,
             file,
             fileOptions: FileOptions(

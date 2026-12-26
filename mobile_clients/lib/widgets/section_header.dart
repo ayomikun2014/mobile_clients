@@ -25,12 +25,7 @@ class SectionHeader extends StatelessWidget {
       padding: padding ?? EdgeInsets.zero,
       child: Row(
         children: [
-          Expanded(
-            child: Text(
-              title,
-              style: theme.textTheme.titleLarge,
-            ),
-          ),
+          Expanded(child: Text(title, style: theme.textTheme.titleLarge)),
           if (onAction != null)
             TextButton(
               onPressed: onAction,

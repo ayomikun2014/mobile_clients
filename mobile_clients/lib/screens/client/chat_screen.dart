@@ -111,12 +111,12 @@ class _ChatScreenState extends State<ChatScreen> {
 
     try {
       final ok = await context.read<MessageProvider>().sendMessage(
-            conversationId: _conversationId!,
-            senderId: auth.user!.uid,
-            senderName: auth.clientProfile?.fullName ?? auth.user!.fullName,
-            receiverId: widget.otherUserId,
-            text: text,
-          );
+        conversationId: _conversationId!,
+        senderId: auth.user!.uid,
+        senderName: auth.clientProfile?.fullName ?? auth.user!.fullName,
+        receiverId: widget.otherUserId,
+        text: text,
+      );
 
       if (ok) {
         if (_scrollController.hasClients) {
@@ -151,7 +151,10 @@ class _ChatScreenState extends State<ChatScreen> {
             ),
             const SizedBox(width: 12),
             Expanded(
-              child: Text(widget.otherUserName, overflow: TextOverflow.ellipsis),
+              child: Text(
+                widget.otherUserName,
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
           ],
         ),
@@ -168,7 +171,9 @@ class _ChatScreenState extends State<ChatScreen> {
                 final messages = provider.activeMessages;
 
                 if (messages.isEmpty) {
-                  return const Center(child: Text('No messages yet. Say hello!'));
+                  return const Center(
+                    child: Text('No messages yet. Say hello!'),
+                  );
                 }
 
                 return ListView.builder(
@@ -181,11 +186,18 @@ class _ChatScreenState extends State<ChatScreen> {
                     final isMe = msg.senderId == userId;
 
                     return Align(
-                      alignment: isMe ? Alignment.centerRight : Alignment.centerLeft,
+                      alignment: isMe
+                          ? Alignment.centerRight
+                          : Alignment.centerLeft,
                       child: Container(
                         margin: const EdgeInsets.only(bottom: 8),
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                        constraints: BoxConstraints(maxWidth: context.screenSize.width * 0.75),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 10,
+                        ),
+                        constraints: BoxConstraints(
+                          maxWidth: context.screenSize.width * 0.75,
+                        ),
                         decoration: BoxDecoration(
                           color: isMe
                               ? AppColors.primary
@@ -196,11 +208,14 @@ class _ChatScreenState extends State<ChatScreen> {
                             bottomLeft: Radius.circular(isMe ? 16 : 4),
                             bottomRight: Radius.circular(isMe ? 4 : 16),
                           ),
-                          border: isMe ? null : Border.all(color: AppColors.lightBorder),
+                          border: isMe
+                              ? null
+                              : Border.all(color: AppColors.lightBorder),
                         ),
                         child: Column(
-                          crossAxisAlignment:
-                              isMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+                          crossAxisAlignment: isMe
+                              ? CrossAxisAlignment.end
+                              : CrossAxisAlignment.start,
                           children: [
                             Text(
                               msg.text,
@@ -215,7 +230,9 @@ class _ChatScreenState extends State<ChatScreen> {
                                 fontSize: 10,
                                 color: isMe
                                     ? Colors.white70
-                                    : Theme.of(context).textTheme.bodySmall?.color,
+                                    : Theme.of(
+                                        context,
+                                      ).textTheme.bodySmall?.color,
                               ),
                             ),
                           ],
@@ -238,7 +255,10 @@ class _ChatScreenState extends State<ChatScreen> {
                       decoration: InputDecoration(
                         hintText: 'Type a message…',
                         filled: true,
-                        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 10,
+                        ),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(24),
                           borderSide: BorderSide.none,
@@ -252,7 +272,9 @@ class _ChatScreenState extends State<ChatScreen> {
                   IconButton.filled(
                     onPressed: _send,
                     icon: const Icon(Icons.send_rounded),
-                    style: IconButton.styleFrom(backgroundColor: AppColors.primary),
+                    style: IconButton.styleFrom(
+                      backgroundColor: AppColors.primary,
+                    ),
                   ),
                 ],
               ),

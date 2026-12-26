@@ -9,7 +9,7 @@ import '../utils/error_messages.dart';
 /// In-app notification list and unread badge count.
 class NotificationProvider extends ChangeNotifier {
   NotificationProvider({NotificationRepository? repository})
-      : _repository = repository ?? NotificationRepository();
+    : _repository = repository ?? NotificationRepository();
 
   final NotificationRepository _repository;
   StreamSubscription<List<NotificationModel>>? _notificationsSub;
@@ -29,26 +29,30 @@ class NotificationProvider extends ChangeNotifier {
     _notificationsSub?.cancel();
     _unreadSub?.cancel();
 
-    _notificationsSub = _repository.streamUserNotifications(userId).listen(
-      (list) {
-        _notifications = list;
-        notifyListeners();
-      },
-      onError: (Object e) {
-        _errorMessage = AppError.message(e);
-        notifyListeners();
-      },
-    );
+    _notificationsSub = _repository
+        .streamUserNotifications(userId)
+        .listen(
+          (list) {
+            _notifications = list;
+            notifyListeners();
+          },
+          onError: (Object e) {
+            _errorMessage = AppError.message(e);
+            notifyListeners();
+          },
+        );
 
-    _unreadSub = _repository.streamUnreadCount(userId).listen(
-      (count) {
-        _unreadCount = count;
-        notifyListeners();
-      },
-      onError: (Object e) {
-        debugPrint('Unread count stream error: $e');
-      },
-    );
+    _unreadSub = _repository
+        .streamUnreadCount(userId)
+        .listen(
+          (count) {
+            _unreadCount = count;
+            notifyListeners();
+          },
+          onError: (Object e) {
+            debugPrint('Unread count stream error: $e');
+          },
+        );
   }
 
   Future<bool> markRead(String notificationId) async {

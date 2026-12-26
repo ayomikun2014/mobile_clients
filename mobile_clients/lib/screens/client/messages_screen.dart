@@ -69,13 +69,17 @@ class _MessagesScreenState extends State<MessagesScreen> {
 
                       return ListTile(
                         leading: ProfileAvatar(
-                            imageUrl: otherPhoto, name: otherName, radius: 24),
+                          imageUrl: otherPhoto,
+                          name: otherName,
+                          radius: 24,
+                        ),
                         title: Text(
                           otherName,
                           style: TextStyle(
-                              fontWeight: unread > 0
-                                  ? FontWeight.w700
-                                  : FontWeight.normal),
+                            fontWeight: unread > 0
+                                ? FontWeight.w700
+                                : FontWeight.normal,
+                          ),
                         ),
                         subtitle: Text(
                           conv.lastMessage,
@@ -94,7 +98,9 @@ class _MessagesScreenState extends State<MessagesScreen> {
                               const SizedBox(height: 4),
                               Container(
                                 padding: const EdgeInsets.symmetric(
-                                    horizontal: 6, vertical: 2),
+                                  horizontal: 6,
+                                  vertical: 2,
+                                ),
                                 decoration: BoxDecoration(
                                   color: AppColors.primary,
                                   borderRadius: BorderRadius.circular(10),
@@ -102,7 +108,9 @@ class _MessagesScreenState extends State<MessagesScreen> {
                                 child: Text(
                                   '$unread',
                                   style: const TextStyle(
-                                      color: Colors.white, fontSize: 11),
+                                    color: Colors.white,
+                                    fontSize: 11,
+                                  ),
                                 ),
                               ),
                             ],

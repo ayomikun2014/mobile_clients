@@ -9,7 +9,7 @@ import '../utils/error_messages.dart';
 /// Booking creation, status updates, and live lists for clients/artisans.
 class BookingProvider extends ChangeNotifier {
   BookingProvider({BookingRepository? repository})
-      : _repository = repository ?? BookingRepository();
+    : _repository = repository ?? BookingRepository();
 
   final BookingRepository _repository;
   StreamSubscription<List<BookingModel>>? _bookingsSubscription;
@@ -29,30 +29,34 @@ class BookingProvider extends ChangeNotifier {
 
   void listenClientBookings(String clientId) {
     _bookingsSubscription?.cancel();
-    _bookingsSubscription = _repository.streamClientBookings(clientId).listen(
-      (bookings) {
-        _clientBookings = bookings;
-        notifyListeners();
-      },
-      onError: (Object e) {
-        _errorMessage = AppError.message(e);
-        notifyListeners();
-      },
-    );
+    _bookingsSubscription = _repository
+        .streamClientBookings(clientId)
+        .listen(
+          (bookings) {
+            _clientBookings = bookings;
+            notifyListeners();
+          },
+          onError: (Object e) {
+            _errorMessage = AppError.message(e);
+            notifyListeners();
+          },
+        );
   }
 
   void listenArtisanBookings(String artisanId) {
     _bookingsSubscription?.cancel();
-    _bookingsSubscription = _repository.streamArtisanBookings(artisanId).listen(
-      (bookings) {
-        _artisanBookings = bookings;
-        notifyListeners();
-      },
-      onError: (Object e) {
-        _errorMessage = AppError.message(e);
-        notifyListeners();
-      },
-    );
+    _bookingsSubscription = _repository
+        .streamArtisanBookings(artisanId)
+        .listen(
+          (bookings) {
+            _artisanBookings = bookings;
+            notifyListeners();
+          },
+          onError: (Object e) {
+            _errorMessage = AppError.message(e);
+            notifyListeners();
+          },
+        );
   }
 
   Future<BookingModel?> createBooking(BookingModel booking) async {
@@ -79,17 +83,24 @@ class BookingProvider extends ChangeNotifier {
 
   /// Attaches uploaded photo urls to a booking after it has been created.
   Future<bool> attachImages(String bookingId, List<String> urls) async {
-    return _runAction(bookingId, () => _repository.attachImages(bookingId, urls));
+    return _runAction(
+      bookingId,
+      () => _repository.attachImages(bookingId, urls),
+    );
   }
 
   Future<bool> acceptBooking(String bookingId, {double? estimatedCost}) async {
-    return _runAction(bookingId,
-        () => _repository.accept(bookingId, estimatedCost: estimatedCost));
+    return _runAction(
+      bookingId,
+      () => _repository.accept(bookingId, estimatedCost: estimatedCost),
+    );
   }
 
   Future<bool> rejectBooking(String bookingId, {required String reason}) async {
     return _runAction(
-        bookingId, () => _repository.reject(bookingId, reason: reason));
+      bookingId,
+      () => _repository.reject(bookingId, reason: reason),
+    );
   }
 
   Future<bool> startProgress(String bookingId) async {
@@ -98,15 +109,24 @@ class BookingProvider extends ChangeNotifier {
 
   Future<bool> completeBooking(String bookingId, {double? finalCost}) async {
     return _runAction(
-        bookingId, () => _repository.complete(bookingId, finalCost: finalCost));
+      bookingId,
+      () => _repository.complete(bookingId, finalCost: finalCost),
+    );
   }
 
-  Future<bool> cancelBooking(String bookingId,
-      {required String reason, String? cancelledById}) async {
+  Future<bool> cancelBooking(
+    String bookingId, {
+    required String reason,
+    String? cancelledById,
+  }) async {
     return _runAction(
+      bookingId,
+      () => _repository.cancel(
         bookingId,
-        () => _repository.cancel(bookingId,
-            reason: reason, cancelledById: cancelledById));
+        reason: reason,
+        cancelledById: cancelledById,
+      ),
+    );
   }
 
   /// Propose a new slot. Waits on the other party to accept or decline.
@@ -129,41 +149,56 @@ class BookingProvider extends ChangeNotifier {
     );
   }
 
-  Future<bool> acceptReschedule(String bookingId,
-      {required String respondedBy}) async {
+  Future<bool> acceptReschedule(
+    String bookingId, {
+    required String respondedBy,
+  }) async {
     return _runAction(
-        bookingId,
-        () =>
-            _repository.acceptReschedule(bookingId, respondedBy: respondedBy));
+      bookingId,
+      () => _repository.acceptReschedule(bookingId, respondedBy: respondedBy),
+    );
   }
 
-  Future<bool> declineReschedule(String bookingId,
-      {required String respondedBy}) async {
+  Future<bool> declineReschedule(
+    String bookingId, {
+    required String respondedBy,
+  }) async {
     return _runAction(
-        bookingId,
-        () =>
-            _repository.declineReschedule(bookingId, respondedBy: respondedBy));
+      bookingId,
+      () => _repository.declineReschedule(bookingId, respondedBy: respondedBy),
+    );
   }
 
   // ── Price negotiation ──────────────────────────────────────────────────
 
   /// Client counters the artisan's quote; blocks payment until answered.
-  Future<bool> proposePrice(String bookingId,
-      {required double amount, required String proposedBy}) async {
+  Future<bool> proposePrice(
+    String bookingId, {
+    required double amount,
+    required String proposedBy,
+  }) async {
     return _runAction(
+      bookingId,
+      () => _repository.proposePrice(
         bookingId,
-        () => _repository.proposePrice(bookingId,
-            amount: amount, proposedBy: proposedBy));
+        amount: amount,
+        proposedBy: proposedBy,
+      ),
+    );
   }
 
   Future<bool> acceptProposedPrice(String bookingId) async {
     return _runAction(
-        bookingId, () => _repository.acceptProposedPrice(bookingId));
+      bookingId,
+      () => _repository.acceptProposedPrice(bookingId),
+    );
   }
 
   Future<bool> declineProposedPrice(String bookingId) async {
     return _runAction(
-        bookingId, () => _repository.declineProposedPrice(bookingId));
+      bookingId,
+      () => _repository.declineProposedPrice(bookingId),
+    );
   }
 
   // ── Payment ────────────────────────────────────────────────────────────
@@ -175,17 +210,28 @@ class BookingProvider extends ChangeNotifier {
     required double amount,
   }) async {
     return _runAction(bookingId, () async {
-      await _repository.recordPayment(bookingId,
-          method: method, channel: channel, amount: amount);
+      await _repository.recordPayment(
+        bookingId,
+        method: method,
+        channel: channel,
+        amount: amount,
+      );
     });
   }
 
-  Future<bool> confirmCashPayment(String bookingId,
-      {required double amount, required String confirmedBy}) async {
+  Future<bool> confirmCashPayment(
+    String bookingId, {
+    required double amount,
+    required String confirmedBy,
+  }) async {
     return _runAction(
+      bookingId,
+      () => _repository.confirmCashPayment(
         bookingId,
-        () => _repository.confirmCashPayment(bookingId,
-            amount: amount, confirmedBy: confirmedBy));
+        amount: amount,
+        confirmedBy: confirmedBy,
+      ),
+    );
   }
 
   Future<void> loadBooking(String id) async {
@@ -203,19 +249,21 @@ class BookingProvider extends ChangeNotifier {
 
   void listenSingleBooking(String bookingId) {
     _singleBookingSubscription?.cancel();
-    _singleBookingSubscription = _repository.streamBooking(bookingId).listen(
-      (booking) {
-        if (booking != null) {
-          _selectedBooking = booking;
-          _refreshBookingInLists(bookingId);
-          notifyListeners();
-        }
-      },
-      onError: (Object e) {
-        _errorMessage = AppError.message(e);
-        notifyListeners();
-      },
-    );
+    _singleBookingSubscription = _repository
+        .streamBooking(bookingId)
+        .listen(
+          (booking) {
+            if (booking != null) {
+              _selectedBooking = booking;
+              _refreshBookingInLists(bookingId);
+              notifyListeners();
+            }
+          },
+          onError: (Object e) {
+            _errorMessage = AppError.message(e);
+            notifyListeners();
+          },
+        );
   }
 
   void stopListeningSingleBooking() {
@@ -224,7 +272,9 @@ class BookingProvider extends ChangeNotifier {
   }
 
   Future<bool> _runAction(
-      String bookingId, Future<void> Function() action) async {
+    String bookingId,
+    Future<void> Function() action,
+  ) async {
     _isLoading = true;
     _errorMessage = null;
     notifyListeners();

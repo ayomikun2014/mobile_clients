@@ -7,13 +7,15 @@ import '../services/supabase_service.dart';
 /// In-app notification persistence and read-state management using Supabase.
 class NotificationRepository {
   NotificationRepository({SupabaseService? supabase})
-      : _supabase = supabase ?? SupabaseService();
+    : _supabase = supabase ?? SupabaseService();
 
   final SupabaseService _supabase;
   final _uuid = const Uuid();
 
   Stream<List<NotificationModel>> streamUserNotifications(String userId) {
-    return _supabase.collectionStream(AppConfig.notificationsCollection).map((list) {
+    return _supabase.collectionStream(AppConfig.notificationsCollection).map((
+      list,
+    ) {
       return list
           .map(NotificationModel.fromMap)
           .where((n) => n.userId == userId)
@@ -23,9 +25,9 @@ class NotificationRepository {
   }
 
   Stream<int> streamUnreadCount(String userId) {
-    return streamUserNotifications(userId).map(
-      (list) => list.where((n) => !n.isRead).length,
-    );
+    return streamUserNotifications(
+      userId,
+    ).map((list) => list.where((n) => !n.isRead).length);
   }
 
   Future<NotificationModel> create(NotificationModel notification) async {
@@ -40,12 +42,20 @@ class NotificationRepository {
       data: notification.data,
       createdAt: notification.createdAt,
     );
-    await _supabase.setDoc(AppConfig.notificationsCollection, id, model.toMap());
+    await _supabase.setDoc(
+      AppConfig.notificationsCollection,
+      id,
+      model.toMap(),
+    );
     return model;
   }
 
   Future<void> markRead(String notificationId) async {
-    await _supabase.updateDoc(AppConfig.notificationsCollection, notificationId, {'is_read': true});
+    await _supabase.updateDoc(
+      AppConfig.notificationsCollection,
+      notificationId,
+      {'is_read': true},
+    );
   }
 
   Future<void> markAllRead(String userId) async {
@@ -59,12 +69,17 @@ class NotificationRepository {
 
     for (final doc in unread) {
       final id = (doc['id'] ?? doc['uid']).toString();
-      await _supabase.updateDoc(AppConfig.notificationsCollection, id, {'is_read': true});
+      await _supabase.updateDoc(AppConfig.notificationsCollection, id, {
+        'is_read': true,
+      });
     }
   }
 
   Future<void> delete(String notificationId) async {
-    await _supabase.deleteDoc(AppConfig.notificationsCollection, notificationId);
+    await _supabase.deleteDoc(
+      AppConfig.notificationsCollection,
+      notificationId,
+    );
   }
 
   Future<void> deleteAllForUser(String userId) async {

@@ -15,7 +15,10 @@ class FirebaseSetupScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: AppConfig.appName,
-      theme: ThemeData(useMaterial3: true, colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primary)),
+      theme: ThemeData(
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primary),
+      ),
       home: Scaffold(
         body: SafeArea(
           child: Padding(
@@ -26,7 +29,11 @@ class FirebaseSetupScreen extends StatelessWidget {
                 const SizedBox(height: 24),
                 Row(
                   children: [
-                    Icon(Icons.warning_amber_rounded, color: AppColors.warning, size: 36),
+                    Icon(
+                      Icons.warning_amber_rounded,
+                      color: AppColors.warning,
+                      size: 36,
+                    ),
                     const SizedBox(width: 12),
                     Text(
                       'Firebase Not Configured',
@@ -49,15 +56,17 @@ class FirebaseSetupScreen extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: AppColors.error.withValues(alpha: 0.08),
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: AppColors.error.withValues(alpha: 0.3)),
+                        border: Border.all(
+                          color: AppColors.error.withValues(alpha: 0.3),
+                        ),
                       ),
                       child: Text(
                         // The raw text is for whoever is wiring the project
                         // up; anyone else gets the plain-English version.
                         kDebugMode ? error.toString() : AppError.message(error),
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              fontFamily: 'monospace',
-                            ),
+                          fontFamily: 'monospace',
+                        ),
                       ),
                     ),
                   ),
@@ -68,7 +77,9 @@ class FirebaseSetupScreen extends StatelessWidget {
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 const SizedBox(height: 8),
-                const Text('1. Create a Firebase project at console.firebase.google.com'),
+                const Text(
+                  '1. Create a Firebase project at console.firebase.google.com',
+                ),
                 const Text('2. Run: flutterfire configure'),
                 const Text('3. Update lib/firebase/firebase_options.dart'),
                 const Text('4. Enable Auth, Firestore, Storage, and Messaging'),

@@ -60,7 +60,7 @@ class ArtisanSearchFilter {
 /// CRUD and search operations for artisan profiles using Supabase.
 class ArtisanRepository {
   ArtisanRepository({SupabaseService? supabase})
-      : _supabase = supabase ?? SupabaseService();
+    : _supabase = supabase ?? SupabaseService();
 
   final SupabaseService _supabase;
 
@@ -78,7 +78,11 @@ class ArtisanRepository {
   }
 
   Future<void> create(ArtisanModel artisan) async {
-    await _supabase.setDoc(AppConfig.artisansCollection, artisan.uid, artisan.toMap());
+    await _supabase.setDoc(
+      AppConfig.artisansCollection,
+      artisan.uid,
+      artisan.toMap(),
+    );
   }
 
   Future<void> update(String uid, Map<String, dynamic> data) async {
@@ -103,13 +107,20 @@ class ArtisanRepository {
     final filters = <QueryFilter>[];
 
     if (filter.onlyApproved) {
-      filters.add(const QueryFilter(field: 'status', isEqualTo: AppConstants.artisanApproved));
+      filters.add(
+        const QueryFilter(
+          field: 'status',
+          isEqualTo: AppConstants.artisanApproved,
+        ),
+      );
     }
     if (filter.trade != null && filter.trade!.isNotEmpty) {
       filters.add(QueryFilter(field: 'trade', isEqualTo: filter.trade));
     }
     if (filter.categoryId != null && filter.categoryId!.isNotEmpty) {
-      filters.add(QueryFilter(field: 'category_id', isEqualTo: filter.categoryId));
+      filters.add(
+        QueryFilter(field: 'category_id', isEqualTo: filter.categoryId),
+      );
     }
     if (filter.city != null && filter.city!.isNotEmpty) {
       filters.add(QueryFilter(field: 'city', isEqualTo: filter.city));
@@ -138,10 +149,14 @@ class ArtisanRepository {
     }
 
     if (filter.minRating != null) {
-      results = results.where((a) => a.averageRating >= filter.minRating!).toList();
+      results = results
+          .where((a) => a.averageRating >= filter.minRating!)
+          .toList();
     }
     if (filter.minExperience != null) {
-      results = results.where((a) => a.yearsOfExperience >= filter.minExperience!).toList();
+      results = results
+          .where((a) => a.yearsOfExperience >= filter.minExperience!)
+          .toList();
     }
     if (filter.minPrice != null) {
       results = results.where((a) {
@@ -204,7 +219,12 @@ class ArtisanRepository {
   Future<List<ArtisanModel>> getTopRated({int limit = 10}) async {
     final list = await _supabase.queryCollection(
       AppConfig.artisansCollection,
-      filters: [const QueryFilter(field: 'status', isEqualTo: AppConstants.artisanApproved)],
+      filters: [
+        const QueryFilter(
+          field: 'status',
+          isEqualTo: AppConstants.artisanApproved,
+        ),
+      ],
       orderByField: 'rating_avg',
       descending: true,
       limit: limit,
@@ -215,7 +235,12 @@ class ArtisanRepository {
   Future<List<ArtisanModel>> getPopular({int limit = 10}) async {
     final list = await _supabase.queryCollection(
       AppConfig.artisansCollection,
-      filters: [const QueryFilter(field: 'status', isEqualTo: AppConstants.artisanApproved)],
+      filters: [
+        const QueryFilter(
+          field: 'status',
+          isEqualTo: AppConstants.artisanApproved,
+        ),
+      ],
       orderByField: 'completed_bookings',
       descending: true,
       limit: limit,
@@ -246,7 +271,9 @@ class ArtisanRepository {
   }
 
   Stream<List<ArtisanModel>> streamPendingArtisans() {
-    return _supabase.collectionStream(AppConfig.artisansCollection).map(
+    return _supabase
+        .collectionStream(AppConfig.artisansCollection)
+        .map(
           (list) => list
               .map(ArtisanModel.fromMap)
               .where((a) => a.status == AppConstants.artisanPending)
